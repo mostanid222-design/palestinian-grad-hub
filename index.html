@@ -5619,6 +5619,7 @@ ${document.getElementById('dk-invite-msg').value}
   <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
+  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -5905,6 +5906,247 @@ ${document.getElementById('dk-invite-msg').value}
 })();
 </script>
 <!-- END MOSTAFA UNIFIED SUITE WIDGET -->
+
+
+<!-- MOSTAFA POWER TOOLS v2 -->
+<style id="ms-pt-styles">
+  .ms-pt-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+  .ms-pt-tab { flex:1; background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+  .ms-pt-tab.ms-pt-active { background:#a78bfa; color:#04131c; border-color:#a78bfa; }
+  #ms-pt-toast { position:fixed; bottom:70px; left:16px; z-index:99999; background:#062130; border:1.5px solid #a78bfa; color:#fff; padding:8px 14px; border-radius:12px; font-size:12.5px; font-weight:800; display:none; box-shadow:0 10px 25px rgba(0,0,0,.45); }
+</style>
+<div id="ms-pt-toast" class="ms-no-print"></div>
+
+<!-- Power Tools Modal -->
+<div id="ms-tools-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:620px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">✨ أدوات إضافية — منصة الباحث الفلسطيني</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-tools-modal">✕</button>
+    </div>
+    
+<div class="ms-pt-tabs">
+  <button type="button" class="ms-pt-tab ms-pt-active" data-pt="grad-sample">📐 حاسبة العينة</button>
+  <button type="button" class="ms-pt-tab" data-pt="grad-phrases">📚 عبارات أكاديمية</button>
+  <button type="button" class="ms-pt-tab" data-pt="grad-corr">✅ تعديلات المناقشة</button>
+</div>
+
+<div id="pt-grad-sample" class="ms-pt-pane">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+    <input id="ms-gs-N" type="number" class="ms-input" value="1200" placeholder="حجم مجتمع الدراسة N (اتركه 0 لمجتمع غير محدد)" />
+    <select id="ms-gs-conf" class="ms-input" style="direction:rtl;">
+      <option value="1.96">مستوى ثقة 95% (Z = 1.96)</option>
+      <option value="2.58">مستوى ثقة 99% (Z = 2.58)</option>
+    </select>
+    <select id="ms-gs-err" class="ms-input" style="direction:rtl;">
+      <option value="0.05">هامش خطأ 5% (d = 0.05)</option>
+      <option value="0.03">هامش خطأ 3% (d = 0.03)</option>
+      <option value="0.01">هامش خطأ 1% (d = 0.01)</option>
+    </select>
+    <button type="button" class="ms-btn" id="ms-gs-calc">احسب العينة الآن</button>
+  </div>
+  <div id="ms-gs-badge" style="font-size:15px;font-weight:900;color:#c4b5fd;margin-bottom:6px;"></div>
+  <textarea id="ms-gs-text" rows="5" class="ms-input" style="direction:rtl;font-family:inherit;line-height:1.6;"></textarea>
+  <button type="button" class="ms-btn" id="ms-gs-copy" style="margin-top:8px;">📋 نسخ الفقرة لفصل المنهجية</button>
+</div>
+
+<div id="pt-grad-phrases" class="ms-pt-pane" style="display:none;">
+  <select id="ms-gp-cat" class="ms-input" style="direction:rtl;margin-bottom:8px;">
+    <option value="lit">تقديم الدراسات السابقة</option>
+    <option value="comp">المقارنة والربط بين الآراء</option>
+    <option value="disc">مناقشة النتائج وتفسيرها</option>
+    <option value="rec">التوصيات والخاتمة</option>
+    <option value="en">Academic English Phrases</option>
+  </select>
+  <div id="ms-gp-list" style="max-height:240px;overflow-y:auto;"></div>
+</div>
+
+<div id="pt-grad-corr" class="ms-pt-pane" style="display:none;">
+  <div style="display:grid;grid-template-columns:1fr 90px;gap:8px;margin-bottom:8px;">
+    <input id="ms-gc-note" class="ms-input" style="direction:rtl;" placeholder="ملاحظة عضو لجنة المناقشة..." />
+    <input id="ms-gc-page" class="ms-input" style="direction:rtl;" placeholder="صـ / فصل" />
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:10px;align-items:center;justify-content:space-between;">
+    <button type="button" class="ms-btn" id="ms-gc-add">+ إضافة ملاحظة</button>
+    <span id="ms-gc-prog" style="font-size:12px;font-weight:800;color:#c4b5fd;">الإنجاز: 0%</span>
+    <button type="button" class="ms-btn-sec" id="ms-gc-csv">📊 تصدير CSV</button>
+  </div>
+  <div id="ms-gc-list" style="max-height:210px;overflow-y:auto;"></div>
+</div>
+
+  </div>
+</div>
+
+<!-- Backup / Restore Modal -->
+<div id="ms-backup-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">💾 النسخ الاحتياطي واستعادة البيانات</h3>
+      <button type="button" class="ms-close" data-pt-close="ms-backup-modal">✕</button>
+    </div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">احفظ كل بياناتك المحفوظة في هذه المنصة بملف صغير على جوالك لاستعادتها لاحقاً على أي جهاز آخر.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button type="button" class="ms-btn" id="ms-bk-export">⬇ تنزيل نسخة احتياطية (.json)</button>
+      <label class="ms-btn-sec" style="cursor:pointer;">⬆ استعادة من ملف<input id="ms-bk-import" type="file" accept=".json" style="display:none;" /></label>
+    </div>
+  </div>
+</div>
+
+<script id="ms-power-tools-script">
+(function(){
+  if (window.__MS_POWER_TOOLS__) return;
+  window.__MS_POWER_TOOLS__ = true;
+  const LIVE_URL = "https://mostanid222-design.github.io/palestinian-grad-hub/";
+  const PLATFORM_KEY = "grad";
+  const PLATFORM_NAME = "منصة الباحث الفلسطيني";
+
+  function ptToast(msg) {
+    const t = document.getElementById("ms-pt-toast");
+    if (!t) return;
+    t.textContent = msg; t.style.display = "block";
+    clearTimeout(t._id); t._id = setTimeout(() => { t.style.display = "none"; }, 2600);
+  }
+  function copyStr(txt, msg) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => ptToast(msg)).catch(() => fbCopy(txt, msg));
+    } else fbCopy(txt, msg);
+  }
+  function fbCopy(txt, msg) {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); ptToast(msg); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function speakText(text) {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
+    window.speechSynthesis.speak(u);
+  }
+
+  // Open/Close modals
+  document.getElementById("ms-tools-pill").addEventListener("click", () => document.getElementById("ms-tools-modal").classList.add("ms-open"));
+  document.getElementById("ms-backup-pill").addEventListener("click", () => document.getElementById("ms-backup-modal").classList.add("ms-open"));
+  document.querySelectorAll("[data-pt-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.ptClose).classList.remove("ms-open")));
+
+  // Smart Share button (WhatsApp + Clipboard)
+  document.getElementById("ms-share-pill").addEventListener("click", () => {
+    const msg = `جرب ${PLATFORM_NAME} — مجانية 100% وتعمل بدون إنترنت (إعداد مصطفى الشافعي):\n${LIVE_URL}`;
+    copyStr(msg, "تم نسخ رسالة المشاركة بالرابط الكامل!");
+    if (navigator.share) {
+      navigator.share({ title: PLATFORM_NAME, text: msg, url: LIVE_URL }).catch(()=>{});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    }
+  });
+
+  // Backup Export & Import
+  document.getElementById("ms-bk-export").addEventListener("click", () => {
+    const dump = {};
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); dump[k] = localStorage.getItem(k); } } catch(e) {}
+    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mostafa_${PLATFORM_KEY}_backup.json`; a.click();
+    ptToast("تم تنزيل النسخة الاحتياطية بنجاح!");
+  });
+  document.getElementById("ms-bk-import").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const obj = JSON.parse(rd.result);
+        Object.entries(obj).forEach(([k, v]) => localStorage.setItem(k, String(v)));
+        ptToast("تمت استعادة البيانات! جارٍ تحديث الصفحة...");
+        setTimeout(() => location.reload(), 900);
+      } catch(err) { ptToast("ملف النسخة الاحتياطية غير صالح."); }
+    };
+    rd.readAsText(f);
+  });
+
+  // Tabs inside Power Tools modal
+  document.querySelectorAll(".ms-pt-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ms-pt-tab").forEach(b => b.classList.remove("ms-pt-active"));
+      btn.classList.add("ms-pt-active");
+      document.querySelectorAll(".ms-pt-pane").forEach(p => p.style.display = "none");
+      const target = document.getElementById("pt-" + btn.dataset.pt);
+      if (target) target.style.display = "block";
+    });
+  });
+
+  
+  // === Grad Hub Power Tools ===
+  function calcSample() {
+    const N = Number(document.getElementById("ms-gs-N").value) || 0;
+    const Z = Number(document.getElementById("ms-gs-conf").value) || 1.96;
+    const d = Number(document.getElementById("ms-gs-err").value) || 0.05;
+    const p = 0.5;
+    let n = 0, formulaName = "";
+    if (N > 0) {
+      const num = N * p * (1 - p);
+      const den = ((N - 1) * (d * d / (Z * Z))) + (p * (1 - p));
+      n = Math.ceil(num / den);
+      formulaName = "معادلة ستيفن ثومبسون (Steven Thompson, 2012) للمجتمعات المحددة";
+    } else {
+      n = Math.ceil((Z * Z * p * (1 - p)) / (d * d));
+      formulaName = "معادلة كوكران (Cochran) للمجتمعات غير المحددة";
+    }
+    const confPct = Z === 2.58 ? "99%" : "95%";
+    document.getElementById("ms-gs-badge").textContent = `حجم العينة المطلوب: n = ${n} مفردة`;
+    document.getElementById("ms-gs-text").value =
+      `تم تحديد حجم عينة الدراسة بالاعتماد على ${formulaName}، وذلك عند مستوى ثقة (${confPct}) المقابل للقيمة المعيارية (Z = ${Z})، وبهامش خطأ مقبول (d = ${d})، وبافتراض أقصى تباين ممكن لنسبة توفر الخاصية (p = 0.50)${N > 0 ? `، لمجتمع دراسة يبلغ حجمه (N = ${N})` : ""}؛ وبالتطبيق الرياضي بلغ الحد الأدنى لحجم العينة الممثلة للدراسة (n = ${n}) مفردة.`;
+  }
+  document.getElementById("ms-gs-calc").addEventListener("click", calcSample);
+  document.getElementById("ms-gs-copy").addEventListener("click", () => copyStr(document.getElementById("ms-gs-text").value, "تم نسخ فقرة حجم العينة!"));
+  calcSample();
+
+  const PHRASES = {
+    lit: ["هدفت دراسة (فلان، 2024) إلى استقصاء أثر...", "تناولت الأدبيات السابقة هذا المتغير من زوايا متعددة، أبرزها...", "تشير نتائج الدراسات الحديثة إلى وجود علاقة ذات دلالة إحصائية بين...", "على الرغم من تعدد الدراسات التي عالجت الموضوع، إلا أن هناك فجوة بحثية في..."],
+    comp: ["تتفق الدراسة الحالية مع دراسة (فلان، 2023) من حيث المنهجية، إلا أنها تختلف عنها في...", "في المقابل، أشارت نتائج دراسة أخرى إلى اتجاه مغاير يُعزى إلى...", "ومما يميّز هذه الدراسة عن سابقاتها تركيزها على البيئة الفلسطينية في ظل..."],
+    disc: ["يُعزى هذا الارتفاع في المتوسط الحسابي إلى عدة عوامل واقعية، أبرزها...", "تنسجم هذه النتيجة مع الإطار النظري الذي يفترض أن...", "يمكن تفسير عدم وجود فروق ذات دلالة إحصائية تبعاً لمتغير (...) بأن..."],
+    rec: ["في ضوء النتائج التي توصلت إليها الدراسة، يوصي الباحث بما يلي:", "ضرورة تبنّي سياسات عملية قابلة للتطبيق لتعزيز...", "يقترح الباحث إجراء دراسات مستقبلية تتناول أثر متغيرات وسيطة أخرى مثل..."],
+    en: ["Previous studies have consistently demonstrated a significant relationship between...", "However, a notable gap remains in the literature regarding...", "These findings align with prior research suggesting that...", "Future research should investigate the longitudinal impact of..."]
+  };
+  function renderPhrases() {
+    const cat = document.getElementById("ms-gp-cat").value;
+    const box = document.getElementById("ms-gp-list");
+    box.innerHTML = (PHRASES[cat] || []).map((t, i) => `<div class="ms-v-row" style="cursor:pointer;" data-phrase="${i}"><span>${t}</span><span style="color:#c4b5fd;font-size:11px;">📋 نسخ</span></div>`).join("");
+    box.querySelectorAll("[data-phrase]").forEach(el => el.addEventListener("click", () => copyStr(PHRASES[cat][Number(el.dataset.phrase)], "تم نسخ العبارة الأكاديمية!")));
+  }
+  document.getElementById("ms-gp-cat").addEventListener("change", renderPhrases);
+  renderPhrases();
+
+  const CORR_KEY = "ms_grad_corrections_v1";
+  let corrs = [];
+  try { corrs = JSON.parse(localStorage.getItem(CORR_KEY) || "[]"); } catch(e) {}
+  function saveCorrs() { try { localStorage.setItem(CORR_KEY, JSON.stringify(corrs)); } catch(e) {} }
+  function renderCorrs() {
+    const done = corrs.filter(c => c.done).length;
+    const pct = corrs.length ? Math.round((done / corrs.length) * 100) : 0;
+    document.getElementById("ms-gc-prog").textContent = `الإنجاز: ${pct}% (${done}/${corrs.length})`;
+    const list = document.getElementById("ms-gc-list");
+    if (!corrs.length) { list.innerHTML = '<div style="text-align:center;color:#94a3b8;font-size:12px;padding:16px;">أضف أول ملاحظة من لجنة المناقشة لمتابعة إنجازها.</div>'; return; }
+    list.innerHTML = corrs.map((c, i) => `<div class="ms-v-row"><label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;"><input type="checkbox" data-ci="${i}" ${c.done ? "checked" : ""}/><span style="${c.done ? "text-decoration:line-through;color:#94a3b8;" : ""}">${c.note} <small style="color:#c4b5fd;">(${c.page || "عام"})</small></span></label><button type="button" class="ms-close" data-cdel="${i}" style="width:24px;height:24px;font-size:11px;">✕</button></div>`).join("");
+    list.querySelectorAll("[data-ci]").forEach(cb => cb.addEventListener("change", () => { corrs[Number(cb.dataset.ci)].done = cb.checked; saveCorrs(); renderCorrs(); }));
+    list.querySelectorAll("[data-cdel]").forEach(b => b.addEventListener("click", () => { corrs.splice(Number(b.dataset.cdel), 1); saveCorrs(); renderCorrs(); }));
+  }
+  document.getElementById("ms-gc-add").addEventListener("click", () => {
+    const note = document.getElementById("ms-gc-note").value.trim();
+    if (!note) return;
+    corrs.unshift({ note, page: document.getElementById("ms-gc-page").value.trim(), done: false });
+    document.getElementById("ms-gc-note").value = ""; document.getElementById("ms-gc-page").value = "";
+    saveCorrs(); renderCorrs();
+  });
+  document.getElementById("ms-gc-csv").addEventListener("click", () => {
+    const rows = [["الملاحظة","الصفحة/الفصل","الحالة"], ...corrs.map(c => [c.note.replace(/,/g," "), c.page, c.done ? "تم التعديل" : "قيد التعديل"])];
+    const csv = '\uFEFF' + rows.map(r => r.join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"})); a.download = "defense_corrections.csv"; a.click();
+  });
+  renderCorrs();
+
+})();
+</script>
+<!-- END MOSTAFA POWER TOOLS v2 -->
 
 </body>
 </html>

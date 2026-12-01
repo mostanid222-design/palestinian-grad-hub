@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pal-grad-hub-v12';
+const CACHE_NAME = 'pal-grad-hub-v13';
 const CORE_ASSETS = ['./index.html', './ngo.html', './app.js', './manifest.json'];
 
 self.addEventListener('install', (event) => {
