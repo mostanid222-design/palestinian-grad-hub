@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f4c5c" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="بوابة العمل المؤسسي" />
   <title>بوابة العمل المؤسسي | NGO & Youth Institutional Hub</title>
   <style>
     :root {
@@ -444,9 +448,287 @@
     .org-node-title { font-size: 13px; font-weight: 800; }
     .org-node-sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
 
+  
+    /* ===== v2 Offline Center & Lite Mode ===== */
+    .offline-pill-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px;
+      background: var(--emerald-50); color: var(--emerald-800);
+      border: 1px solid #a7f3d0; font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .offline-pill-btn:hover { background: #d1fae5; transform: translateY(-1px); }
+    .offline-pill-btn.is-offline { background: var(--amber-100); color: var(--amber-800); border-color: #fcd34d; }
+    .offline-pill-btn .dot-live {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-600);
+      display: inline-block; box-shadow: 0 0 0 3px rgba(5,150,105,0.18);
+    }
+    .offline-pill-btn.is-offline .dot-live { background: var(--amber-500); box-shadow: 0 0 0 3px rgba(245,158,11,0.22); }
+
+    body.lite-mode * {
+      animation: none !important; transition: none !important;
+      backdrop-filter: none !important; box-shadow: none !important;
+    }
+
+    .offline-bar {
+      display: none; background: #92400e; color: #fffbeb;
+      font-size: 12px; font-weight: 700; padding: 6px 16px; text-align: center;
+    }
+    body.browser-offline .offline-bar { display: block; }
+
+    /* ===== v2 Gaza Pulse & Statistics Hub ===== */
+    .gp-hero {
+      background: linear-gradient(135deg, #0c3b46 0%, #0f4c5c 55%, #0f766e 100%);
+      color: #ffffff; border-radius: var(--radius-lg); padding: 22px;
+      margin-bottom: 16px; box-shadow: var(--shadow-md); position: relative; overflow: hidden;
+    }
+    .gp-hero::after {
+      content: ''; position: absolute; left: -40px; bottom: -40px; width: 180px; height: 180px;
+      border-radius: 50%; background: rgba(255,255,255,0.06); pointer-events: none;
+    }
+    .gp-hero-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .gp-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+      font-size: 11px; font-weight: 700; color: #ccfbf1;
+    }
+    .gp-hero h2 { font-size: 22px; font-weight: 800; margin: 8px 0 4px; line-height: 1.35; }
+    .gp-hero p { font-size: 13px; color: #e2f1f1; max-width: 780px; }
+    .gp-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .gp-btn-light {
+      padding: 8px 13px; border-radius: 10px; background: #ffffff; color: #0c3b46;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255,255,255,0.4); transition: transform 0.15s ease;
+    }
+    .gp-btn-light:hover { transform: translateY(-1px); background: #f0fdfa; }
+    .gp-btn-ghost {
+      padding: 8px 13px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #ffffff;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .gp-btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+    .gp-kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .gp-kpi-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 4px;
+      border-top: 4px solid var(--brand-700);
+    }
+    .gp-kpi-card.warn { border-top-color: #d97706; }
+    .gp-kpi-card.danger { border-top-color: #dc2626; }
+    .gp-kpi-card.blue { border-top-color: #2563eb; }
+    .gp-kpi-val { font-size: 24px; font-weight: 900; color: var(--slate-900); line-height: 1.2; direction: ltr; text-align: right; }
+    [dir="ltr"] .gp-kpi-val { text-align: left; }
+    .gp-kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--slate-700); }
+    .gp-kpi-src { font-size: 11px; color: var(--slate-500); margin-top: auto; }
+
+    .gp-subnav {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+      background: #fff; padding: 8px; border-radius: 12px; border: 1px solid var(--slate-200);
+    }
+    .gp-sub-btn {
+      padding: 8px 14px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      color: var(--slate-600); background: transparent; border: 1px solid transparent;
+    }
+    .gp-sub-btn.active { background: var(--brand-800); color: #fff; }
+    .gp-sub-btn:hover:not(.active) { background: var(--slate-100); color: var(--slate-900); }
+
+    .gp-charts-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px; margin-bottom: 18px;
+    }
+    .gp-chart-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 16px; box-shadow: var(--shadow-sm);
+    }
+    .gp-chart-title { font-size: 14px; font-weight: 800; color: var(--slate-900); margin-bottom: 2px; }
+    .gp-chart-sub { font-size: 11.5px; color: var(--slate-500); margin-bottom: 12px; }
+    .gp-hbar-list { display: flex; flex-direction: column; gap: 9px; }
+    .gp-hbar-row { display: flex; flex-direction: column; gap: 3px; }
+    .gp-hbar-meta { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--slate-700); gap: 8px; }
+    .gp-hbar-track { width: 100%; height: 10px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
+    .gp-hbar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .gp-gauge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .gp-gauge-item {
+      border: 1px solid var(--slate-200); border-radius: 10px; padding: 10px;
+      text-align: center; background: var(--slate-50);
+    }
+    .gp-gauge-pct { font-size: 20px; font-weight: 900; margin: 4px 0 2px; direction: ltr; }
+    .gp-gauge-lbl { font-size: 11.5px; font-weight: 700; color: var(--slate-700); line-height: 1.35; }
+    .gp-gauge-note { font-size: 10px; color: var(--slate-500); margin-top: 3px; }
+
+    .gp-filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+    .gp-chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: #fff; color: var(--slate-700); border: 1px solid var(--slate-300);
+    }
+    .gp-chip.active { background: var(--brand-800); color: #fff; border-color: var(--brand-800); }
+    .gp-search {
+      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--slate-300); font-size: 13px; background: #fff;
+    }
+
+    .gp-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+    .gp-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 15px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+    }
+    .gp-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .gp-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: var(--brand-50); color: var(--brand-800); border: 1px solid var(--brand-100);
+    }
+    .gp-tag.warn { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .gp-tag.danger { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .gp-tag.blue { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .gp-date { font-size: 11px; color: var(--slate-500); font-weight: 700; white-space: nowrap; }
+    .gp-card h4 { font-size: 14px; font-weight: 800; color: var(--slate-900); line-height: 1.4; }
+    .gp-card p { font-size: 12.5px; color: var(--slate-700); line-height: 1.6; }
+    .gp-stat-list { margin: 0; padding: 0 18px; font-size: 12px; color: var(--slate-700); }
+    .gp-stat-list li { margin-bottom: 4px; }
+    .gp-tip {
+      background: #f0fdfa; border-right: 3px solid var(--brand-700); padding: 8px 10px;
+      border-radius: 8px; font-size: 11.5px; color: #0c3b46; font-weight: 600;
+    }
+    [dir="ltr"] .gp-tip { border-right: none; border-left: 3px solid var(--brand-700); }
+    .gp-card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--slate-100); }
+    .gp-mini-btn {
+      padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--slate-200); background: var(--slate-50); color: var(--slate-700);
+    }
+    .gp-mini-btn:hover { background: var(--brand-50); border-color: var(--brand-600); color: var(--brand-800); }
+    .gp-mini-btn.saved { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+    .gp-add-box {
+      background: #f8fafc; border: 1px dashed var(--slate-300); border-radius: 12px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .gp-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .gp-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--slate-300);
+      font-size: 12.5px; background: #fff;
+    }
+
+    .dir-live-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+      padding: 10px 12px; background: #ffffff; border: 1px solid var(--slate-200);
+      border-radius: 12px; align-items: center; justify-content: space-between;
+    }
+    .dir-stat-pill {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--slate-100); color: var(--slate-800);
+    }
+
+    /* Offline Modal */
+    .off-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.58); z-index: 95;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .off-modal {
+      background: #fff; border-radius: 16px; max-width: 620px; width: 100%;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+      border: 1px solid var(--slate-200);
+    }
+    .off-modal-head {
+      background: linear-gradient(135deg, #0c3b46, #0f766e); color: #fff;
+      padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+      border-radius: 16px 16px 0 0;
+    }
+    .off-modal-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .off-file-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px; border-radius: 8px; background: var(--slate-50);
+      border: 1px solid var(--slate-200); font-size: 12px;
+    }
+    .off-ok { color: #059669; font-weight: 800; }
+    .off-miss { color: #d97706; font-weight: 800; }
+    .off-act-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+    .off-act-btn {
+      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--slate-300); background: #fff; color: var(--slate-800);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .off-act-btn.primary { background: var(--brand-800); color: #fff; border-color: var(--brand-800); }
+    .off-act-btn.primary:hover { background: var(--brand-900); }
+    .off-act-btn:hover:not(.primary) { background: var(--slate-100); }
+    .svg-tooltip {
+      position: fixed; pointer-events: none; background: #0f172a; color: #fff;
+      font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px;
+      z-index: 120; box-shadow: 0 8px 24px rgba(0,0,0,0.22); max-width: 240px;
+    }
+    @media print {
+      .site-header, .gp-hero-actions, .gp-subnav, .gp-filter-bar, .gp-add-box, .dev-profile-banner { display: none !important; }
+      body { background: #fff !important; }
+    }
+
+  
+    /* ===== v2.1 Header & RTL Overflow Fix ===== */
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .container { max-width: 1260px; width: 100%; margin: 0 auto; padding: 0 14px; }
+    .header-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 0; min-height: auto;
+    }
+    .brand-box { flex-shrink: 0; }
+    .header-actions { flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+    .desktop-nav {
+      order: 3; width: 100%; flex-wrap: wrap; justify-content: flex-start;
+      gap: 4px; padding: 5px; background: var(--slate-100); border-radius: 12px;
+      border: 1px solid var(--slate-200);
+    }
+    .desktop-nav .nav-btn[data-tab="gaza-pulse"] {
+      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    }
+    .desktop-nav .nav-btn[data-tab="gaza-pulse"].active {
+      background: #0f4c5c; color: #ffffff; border-color: #0f4c5c;
+    }
+    .mobile-nav .nav-btn[data-tab="gaza-pulse"] {
+      background: #fef3c7; color: #92400e; border-color: #fcd34d;
+    }
+    .mobile-nav .nav-btn[data-tab="gaza-pulse"].active {
+      background: #0f4c5c; color: #ffffff; border-color: #0f4c5c;
+    }
+    .gp-spotlight-card {
+      background: linear-gradient(135deg, #0c3b46 0%, #0f4c5c 60%, #0f766e 100%);
+      color: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px;
+      box-shadow: var(--shadow-md); border: 1px solid rgba(255,255,255,0.12);
+    }
+    .gp-spot-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 10px;
+    }
+    .gp-spot-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .gp-spot-kpi {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; padding: 8px 10px;
+    }
+    .gp-spot-kpi strong { display: block; font-size: 18px; font-weight: 900; direction: ltr; text-align: right; color: #fef08a; }
+    [dir="ltr"] .gp-spot-kpi strong { text-align: left; }
+    .gp-spot-kpi span { font-size: 11px; color: #e2f1f1; font-weight: 600; }
+    .gp-spot-news {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px;
+    }
+    .gp-spot-news-item {
+      background: rgba(255,255,255,0.09); border-radius: 9px; padding: 8px 10px;
+      font-size: 11.5px; color: #f8fafc; line-height: 1.5; border-right: 3px solid #f59e0b;
+    }
+    [dir="ltr"] .gp-spot-news-item { border-right: none; border-left: 3px solid #f59e0b; }
+    @media (min-width: 900px) {
+      .desktop-nav { display: flex; }
+      .menu-toggle, .mobile-nav { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
+  <div id="browser-offline-bar" class="offline-bar">📡 أنت الآن بدون إنترنت — المنصة تعمل 100% من الذاكرة المحلية مع كافة بيانات وإحصائيات غزة!</div>
 
   <!-- Header -->
   <header class="site-header">
@@ -469,13 +751,14 @@
           <div>
             <div class="brand-title" data-i18n="brandTitle">بوابة العمل المؤسسي</div>
             <div class="brand-sub">
-              <span class="offline-pill">● <span data-i18n="offlineReady">يعمل بدون إنترنت</span></span>
+              <button type="button" id="btn-offline-center" class="offline-pill-btn" title="مركز العمل بدون إنترنت والنسخ الاحتياطي"><span class="dot-live"></span><span id="offline-status-text" data-i18n="offlineReady">أوفلاين جاهز 100%</span></button>
             </div>
           </div>
         </div>
 
         <nav class="desktop-nav" aria-label="Main Navigation">
           <button type="button" data-tab="directory" class="nav-btn active" data-i18n="navDirectory">دليل المؤسسات</button>
+          <button type="button" data-tab="gaza-pulse" class="nav-btn" data-i18n="navGazaPulse">📊 أخبار وإحصائيات غزة</button>
           <button type="button" data-tab="governance" class="nav-btn" data-i18n="navGovernance">الحوكمة والقوانين</button>
           <button type="button" data-tab="jobs" class="nav-btn" data-i18n="navJobs">المسميات الوظيفية</button>
           <button type="button" data-tab="payroll" class="nav-btn" data-i18n="navPayroll">الرواتب والشكاوى</button>
@@ -489,6 +772,7 @@
         <div class="header-actions">
           <button type="button" id="btn-open-ai" class="lang-btn" style="background:#f5f3ff; color:#5b21b6; border-color:#ddd6fe;" title="مساعد الذكاء الاصطناعي">🤖 <span>الذكاء الاصطناعي</span></button>
           <button type="button" id="btn-open-tts" class="lang-btn" style="background:#ecfdf5; color:#065f46; border-color:#a7f3d0;" title="النطق الصوتي عربي وإنجليزي">🔊 <span>نطق</span></button>
+          <button type="button" id="btn-open-offline-modal" class="lang-btn" style="background:#ecfdf5; color:#065f46; border-color:#6ee7b7;" title="مركز الأوفلاين والنسخ الاحتياطي">📶 <span data-i18n="btnOffline">أوفلاين</span></button>
           <button type="button" id="btn-lang-toggle" class="lang-btn">🌐 <span id="lang-btn-label">English</span></button>
           <button type="button" id="mobile-menu-btn" class="menu-toggle" aria-label="Menu">☰</button>
         </div>
@@ -496,6 +780,7 @@
 
       <div id="mobile-nav" class="mobile-nav hidden">
         <button type="button" data-tab="directory" class="nav-btn active" data-i18n="navDirectory">دليل المؤسسات</button>
+          <button type="button" data-tab="gaza-pulse" class="nav-btn" data-i18n="navGazaPulse">📊 أخبار وإحصائيات غزة</button>
         <button type="button" data-tab="governance" class="nav-btn" data-i18n="navGovernance">الحوكمة والقوانين</button>
         <button type="button" data-tab="jobs" class="nav-btn" data-i18n="navJobs">المسميات الوظيفية</button>
         <button type="button" data-tab="payroll" class="nav-btn" data-i18n="navPayroll">الرواتب والشكاوى</button>
@@ -536,6 +821,8 @@
     <!-- TAB 1: DIRECTORY (44+ ACTIVE, SUSPENDED & CLOSED ORGS)        -->
     <!-- ============================================================= -->
     <section id="tab-directory" class="tab-panel active">
+      <div id="dir-live-strip" class="dir-live-strip"></div>
+      <div id="gp-home-spotlight" class="gp-spotlight-card"></div>
       <div class="kpi-grid kpi-grid-5" style="margin-bottom:14px;">
         <div class="kpi-card"><div id="stat-total" class="num">0</div><div class="lbl" data-i18n="kpiTotal">إجمالي المؤسسات</div></div>
         <div class="kpi-card"><div id="stat-intl" class="num">0</div><div class="lbl" data-i18n="kpiIntl">دولية وأممية</div></div>
@@ -613,6 +900,132 @@
     <!-- ============================================================= -->
     <!-- TAB 2: GOVERNANCE, RIGHTS, DUTIES, STATS & TIPS               -->
     <!-- ============================================================= -->
+    
+    <section id="tab-gaza-pulse" class="tab-panel">
+      <div class="gp-hero">
+        <div class="gp-hero-top">
+          <div>
+            <span class="gp-badge" id="gp-snapshot-badge">📡 محدث أوفلاين • لقطة البيانات الموثقة: ديسمبر 2026</span>
+            <h2 data-i18n="gpHeroTitle">مركز أخبار وتحديثات وإحصائيات قطاع غزة للمؤسسات والعاملين</h2>
+            <p data-i18n="gpHeroSub">لوحة موثقة تعمل 100% بدون إنترنت، تجمع أحدث تقارير أوتشا (OCHA)، نظام تتبع التمويل الإنساني (FTS)، شبكة المنظمات الأهلية (PNGO)، والمجموعات القطاعية لمساعدة المؤسسات والفرق الميدانية في التخطيط والمنح والتقارير.</p>
+          </div>
+        </div>
+        <div class="gp-hero-actions">
+          <button type="button" class="gp-btn-light" id="btn-gp-offline-save">📥 <span data-i18n="gpSaveOffline">حفظ للعمل بدون إنترنت</span></button>
+          <button type="button" class="gp-btn-ghost" id="btn-gp-export-csv">📊 <span data-i18n="gpExportCsv">تصدير الإحصائيات (CSV)</span></button>
+          <button type="button" class="gp-btn-ghost" id="btn-gp-print">🖨️ <span data-i18n="gpPrintBrief">طباعة نشرة غزة</span></button>
+          <button type="button" class="gp-btn-ghost" id="btn-gp-copy-brief">📋 <span data-i18n="gpCopyBrief">نسخ ملخص واتساب</span></button>
+        </div>
+      </div>
+
+      <!-- KPI Snapshot -->
+      <div id="gp-kpi-grid" class="gp-kpi-grid"></div>
+
+      <!-- Sub Navigation -->
+      <div class="gp-subnav" role="tablist">
+        <button type="button" class="gp-sub-btn active" data-gp-sub="news" data-i18n="gpSubNews">📰 الأخبار والتحديثات</button>
+        <button type="button" class="gp-sub-btn" data-gp-sub="charts" data-i18n="gpSubCharts">📈 الرسوم البيانية والتمويل</button>
+        <button type="button" class="gp-sub-btn" data-gp-sub="clusters" data-i18n="gpSubClusters">🧭 استجابة القطاعات</button>
+        <button type="button" class="gp-sub-btn" data-gp-sub="internal" data-i18n="gpSubInternal">🏛️ إحصائيات المنصة</button>
+      </div>
+
+      <!-- SUB 1: NEWS & UPDATES -->
+      <div id="gp-pane-news" class="gp-pane">
+        <div class="gp-filter-bar">
+          <input type="search" id="gp-news-search" class="gp-search" placeholder="ابحث في أخبار غزة، المنظمات، التمويل، أو التقارير..." />
+          <button type="button" class="gp-mini-btn" id="btn-gp-toggle-add" style="padding:8px 12px; background:var(--brand-50); border-color:var(--brand-600); color:var(--brand-800);">➕ إضافة تحديث محلي</button>
+        </div>
+        <div id="gp-news-filters" class="gp-filter-bar"></div>
+
+        <div id="gp-add-news-box" class="gp-add-box hidden">
+          <div style="font-size:13px; font-weight:800; color:var(--slate-900); margin-bottom:8px;">➕ إضافة خبر أو تحديث ميداني (يُحفظ محلياً بدون إنترنت)</div>
+          <div class="gp-form-grid">
+            <input type="text" id="gp-new-title" class="gp-input" placeholder="عنوان الخبر أو التحديث *" />
+            <select id="gp-new-cat" class="gp-input">
+              <option value="winter">طوارئ وشتاء</option>
+              <option value="un">تقارير أممية</option>
+              <option value="funding">تمويل ومانحون</option>
+              <option value="civil">بيانات وشبكات أهلية</option>
+              <option value="legal">قوانين وتسجيل</option>
+            </select>
+            <input type="date" id="gp-new-date" class="gp-input" />
+            <input type="text" id="gp-new-source" class="gp-input" placeholder="المصدر (مثال: فريقنا / OCHA / بلدية)" />
+          </div>
+          <textarea id="gp-new-body" class="gp-input" rows="2" placeholder="ملخص التحديث والتفاصيل المهمة للمؤسسات والعاملين... *"></textarea>
+          <div class="flex gap-2 mt-2" style="margin-top:8px;">
+            <button type="button" id="btn-gp-save-news" class="gp-mini-btn" style="background:var(--brand-800); color:#fff; border-color:var(--brand-800); padding:7px 14px;">💾 حفظ التحديث محلياً</button>
+            <button type="button" id="btn-gp-export-news" class="gp-mini-btn">📤 تصدير الأخبار JSON</button>
+            <button type="button" id="btn-gp-import-news-trigger" class="gp-mini-btn">📥 استيراد JSON</button>
+            <input type="file" id="gp-import-news-file" accept=".json" class="hidden" />
+          </div>
+        </div>
+
+        <div id="gp-news-list" class="gp-cards-grid"></div>
+      </div>
+
+      <!-- SUB 2: CHARTS & FUNDING -->
+      <div id="gp-pane-charts" class="gp-pane hidden">
+        <div class="gp-charts-grid">
+          <div class="gp-chart-card">
+            <div class="gp-chart-title" data-i18n="gpChartTrendTitle">تطور التمويل الإنساني المُبلَّغ عنه (2016–2026)</div>
+            <div class="gp-chart-sub" data-i18n="gpChartTrendSub">بالمليار دولار أمريكي — المصدر: OCHA FTS (تحديث 20 ديسمبر 2026)</div>
+            <div id="gp-svg-funding-trend" style="width:100%; overflow-x:auto;"></div>
+          </div>
+          <div class="gp-chart-card">
+            <div class="gp-chart-title" data-i18n="gpChartGapsTitle">مؤشرات الفجوات والاحتياج الحرج في غزة (%)</div>
+            <div class="gp-chart-sub" data-i18n="gpChartGapsSub">المصادر: مجموعات المأوى، المياه، المواقع، WHO، PCBS، وFTS (2026)</div>
+            <div id="gp-gauges-grid" class="gp-gauge-grid"></div>
+          </div>
+        </div>
+        <div class="gp-charts-grid">
+          <div class="gp-chart-card">
+            <div class="gp-chart-title" data-i18n="gpChartUnTitle">أبرز وكالات الأمم المتحدة المموَّلة في 2026</div>
+            <div class="gp-chart-sub" data-i18n="gpChartUnSub">بالمليون دولار أمريكي ونسبة من إجمالي التمويل — OCHA FTS</div>
+            <div id="gp-bars-un" class="gp-hbar-list"></div>
+          </div>
+          <div class="gp-chart-card">
+            <div class="gp-chart-title" data-i18n="gpChartPartnersTitle">أبرز الجهات الدولية والمنظمات المموَّلة في 2026</div>
+            <div class="gp-chart-sub" data-i18n="gpChartPartnersSub">بالمليون دولار أمريكي — OCHA FTS (20 ديسمبر 2026)</div>
+            <div id="gp-bars-partners" class="gp-hbar-list"></div>
+          </div>
+        </div>
+        <div class="gp-chart-card" style="margin-bottom:16px;">
+          <div class="gp-chart-title">ملاحظة مهنية حول دقة البيانات ومصادرها</div>
+          <p style="font-size:12.5px; color:var(--slate-600); line-height:1.65;">
+            كافة الأرقام المعروضة مستمدة من تقارير <strong>مكتب الأمم المتحدة لتنسيق الشؤون الإنسانية (OCHA oPt)</strong> لشهور أغسطس–ديسمبر 2026، ونظام تتبع التمويل الإنساني (<strong>FTS</strong> تحديث 20 ديسمبر 2026)، و<strong>شبكة المنظمات الأهلية الفلسطينية (PNGO)</strong>، وتُحفظ هذه اللقطة بالكامل داخل المتصفح لتعمل بدون إنترنت. يمكن للمؤسسات استخدامها في إعداد المقترحات (Proposals)، التقارير الدورية، ومراجعات الاحتياج الميداني.
+          </p>
+        </div>
+      </div>
+
+      <!-- SUB 3: CLUSTERS -->
+      <div id="gp-pane-clusters" class="gp-pane hidden">
+        <div id="gp-cluster-filters" class="gp-filter-bar"></div>
+        <div id="gp-cluster-grid" class="gp-cards-grid"></div>
+      </div>
+
+      <!-- SUB 4: INTERNAL PLATFORM STATS -->
+      <div id="gp-pane-internal" class="gp-pane hidden">
+        <div id="gp-internal-kpis" class="gp-kpi-grid"></div>
+        <div class="gp-charts-grid">
+          <div class="gp-chart-card">
+            <div class="gp-chart-title">توزيع المؤسسات المسجلة في الدليل حسب الفئة</div>
+            <div class="gp-chart-sub">محسوب تلقائياً من قاعدة بيانات المنصة المحلية</div>
+            <div id="gp-internal-cats" class="gp-hbar-list"></div>
+          </div>
+          <div class="gp-chart-card">
+            <div class="gp-chart-title">توزيع المؤسسات حسب حالة التشغيل والمنطقة</div>
+            <div class="gp-chart-sub">تشمل المؤسسات الفاعلة والمقيدة/المغلقة للأغراض التوثيقية</div>
+            <div id="gp-internal-regions" class="gp-hbar-list"></div>
+          </div>
+        </div>
+        <div class="gp-chart-card">
+          <div class="gp-chart-title">أبرز القطاعات الممثَّلة داخل دليل المنصة</div>
+          <div class="gp-chart-sub">يساعد العاملين على تحديد فجوات الشراكة والفرص القطاعية</div>
+          <div id="gp-internal-sectors" class="gp-hbar-list"></div>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-governance" class="tab-panel">
       <div class="card flex flex-wrap items-center justify-between gap-4" style="margin-bottom:16px;">
         <div>
@@ -1039,13 +1452,8 @@
 
         <div class="flex flex-col gap-3">
           <div class="card flex flex-wrap items-center justify-between gap-2" style="padding:12px 16px;">
-            <span style="font-size:12.5px; font-weight:700; color:var(--slate-600);" data-i18n="livePreview">معاينة المستند والهوية البصرية</span>
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="segmented" style="padding:2px;" aria-label="اتجاه المعاينة والطباعة">
-                <button type="button" id="btn-orient-portrait" class="seg-btn active" style="padding:5px 10px;font-size:12px;">📄 عمودي</button>
-                <button type="button" id="btn-orient-landscape" class="seg-btn" style="padding:5px 10px;font-size:12px;">🖼️ أفقي</button>
-              </div>
-              <button type="button" id="btn-fullscreen-preview" class="btn btn-soft btn-sm" title="معاينة كاملة للتصميم والصور">🔍 معاينة كاملة</button>
+            <span style="font-size:12.5px; font-weight:700; color:var(--slate-600);" data-i18n="livePreview">معاينة المستند المباشرة</span>
+            <div class="flex flex-wrap gap-2">
               <button type="button" id="btn-copy-doc" class="btn btn-soft btn-sm" data-i18n="copyText">نسخ النص</button>
               <button type="button" id="btn-download-word" class="btn btn-blue btn-sm" data-i18n="downloadWord">تحميل Word</button>
               <button type="button" id="btn-print-doc" class="btn btn-primary btn-sm" data-i18n="printPdf">طباعة / PDF</button>
@@ -1608,6 +2016,50 @@
     </div>
   </div>
 
+  
+  <!-- v2 Offline Control Center Modal -->
+  <div id="offline-center-modal" class="off-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="off-modal-title">
+    <div class="off-modal">
+      <div class="off-modal-head">
+        <div>
+          <h3 id="off-modal-title" style="font-size:16px; font-weight:800;">📶 مركز العمل بدون إنترنت والنسخ الاحتياطي</h3>
+          <div style="font-size:11.5px; opacity:0.9;">تشغيل كامل بدون نت • تخزين محلي آمن • وضع الإنترنت الضعيف</div>
+        </div>
+        <button type="button" id="btn-close-offline-modal" style="color:#fff; font-size:20px; padding:4px 8px;">✕</button>
+      </div>
+      <div class="off-modal-body">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; padding:10px 12px; border-radius:10px; background:#f0fdfa; border:1px solid #99f6e4;">
+          <div>
+            <div style="font-size:12.5px; font-weight:800; color:#0c3b46;" id="off-net-state">جاري فحص الاتصال...</div>
+            <div style="font-size:11px; color:#0f766e;" id="off-sw-state">حالة Service Worker: جاري التحقق...</div>
+          </div>
+          <span style="font-size:11px; font-weight:800; color:#065f46; background:#d1fae5; padding:4px 9px; border-radius:999px;" id="off-storage-size">—</span>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--slate-800); margin-bottom:6px;">ملفات المنصة المخزَّنة للعمل بدون إنترنت:</div>
+          <div id="off-files-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="off-act-grid">
+          <button type="button" class="off-act-btn primary" id="btn-off-cache-now">📥 حفظ وتفعيل أوفلاين كامل</button>
+          <button type="button" class="off-act-btn" id="btn-off-install-pwa">📲 تثبيت التطبيق على الجهاز</button>
+          <button type="button" class="off-act-btn" id="btn-off-lite-toggle">⚡ الوضع الخفيف: متوقف</button>
+          <button type="button" class="off-act-btn" id="btn-off-backup-json">💾 نسخ احتياطي شامل (JSON)</button>
+          <button type="button" class="off-act-btn" id="btn-off-restore-trigger">📂 استعادة نسخة احتياطية</button>
+          <button type="button" class="off-act-btn" id="btn-off-refresh-cache">🔄 تحديث ذاكرة الملفات</button>
+        </div>
+        <input type="file" id="off-restore-file" accept=".json" class="hidden" />
+
+        <div style="font-size:11.5px; color:var(--slate-600); background:var(--slate-50); padding:10px 12px; border-radius:10px; border:1px solid var(--slate-200); line-height:1.6;">
+          <strong>كيف تعمل المنصة بدون إنترنت 100%؟</strong><br />
+          جميع البيانات (119+ مؤسسة، أخبار وإحصائيات غزة، القوانين، حاسبة الرواتب، القوالب، والرسوم البيانية) مدمجة داخل التطبيق نفسه دون أي مكتبات خارجية. عند فتحها مرة واحدة على الهاتف أو الكمبيوتر وتفعيل الحفظ أعلاه، تعمل بالكامل حتى في وضع الطيران.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="gp-svg-tooltip" class="svg-tooltip hidden"></div>
+
   <div id="toast" class="toast hidden"><span style="color:#34d399;">✓</span><span id="toast-msg"></span></div>
 
   <script>
@@ -1617,7 +2069,7 @@
     const I18N = {
       ar: {
         brandTitle: 'بوابة العمل المؤسسي', offlineReady: 'يعمل بدون إنترنت',
-        navDirectory: 'دليل المؤسسات', navGovernance: 'الحوكمة والقوانين', navJobs: 'المسميات الوظيفية',
+        navDirectory: 'دليل المؤسسات', navGazaPulse: '📊 أخبار وإحصائيات غزة', btnOffline: 'أوفلاين', gpHeroTitle: 'مركز أخبار وتحديثات وإحصائيات قطاع غزة للمؤسسات والعاملين', gpHeroSub: 'لوحة موثقة تعمل 100% بدون إنترنت، تجمع أحدث تقارير أوتشا (OCHA)، نظام تتبع التمويل (FTS)، شبكة المنظمات الأهلية (PNGO)، والمجموعات القطاعية لمساعدة المؤسسات والفرق الميدانية.', gpSaveOffline: 'حفظ للعمل بدون إنترنت', gpExportCsv: 'تصدير الإحصائيات (CSV)', gpPrintBrief: 'طباعة نشرة غزة', gpCopyBrief: 'نسخ ملخص واتساب', gpSubNews: '📰 الأخبار والتحديثات', gpSubCharts: '📈 الرسوم البيانية والتمويل', gpSubClusters: '🧭 استجابة القطاعات', gpSubInternal: '🏛️ إحصائيات المنصة', gpChartTrendTitle: 'تطور التمويل الإنساني المُبلَّغ عنه (2016–2026)', gpChartTrendSub: 'بالمليار دولار أمريكي — المصدر: OCHA FTS (20 ديسمبر 2026)', gpChartGapsTitle: 'مؤشرات الفجوات والاحتياج الحرج في غزة (%)', gpChartGapsSub: 'المصادر: مجموعات المأوى، المياه، المواقع، WHO، PCBS، وFTS (2026)', gpChartUnTitle: 'أبرز وكالات الأمم المتحدة المموَّلة في 2026', gpChartUnSub: 'بالمليون دولار أمريكي ونسبة من الإجمالي — OCHA FTS', gpChartPartnersTitle: 'أبرز الجهات الدولية والمنظمات المموَّلة في 2026', gpChartPartnersSub: 'بالمليون دولار أمريكي — OCHA FTS (20 ديسمبر 2026)', navGovernance: 'الحوكمة والقوانين', navJobs: 'المسميات الوظيفية',
         navPayroll: 'الرواتب والشكاوى', navDocuments: 'التقارير والترويسة', navStartups: '🚀 المشاريع والتمويل', navEmails: 'مساعد الإيميل', navSocial: 'منصات التواصل', navKnowledge: '📚 المرجع والأدوات',
         uploadPhoto: 'تغيير / رفع صورتي', devBadge: '✦ إعداد وتطوير • منصة تعمل 100% بدون إنترنت',
         devName: 'مصطفى نضال مصطفى الشافعي', devBio: 'أخصائي عمل مؤسسي وإدارة مشاريع ومتابعة وتقييم (MEAL) — دير البلح، قطاع غزة، فلسطين',
@@ -1676,7 +2128,7 @@
       },
       en: {
         brandTitle: 'Institutional & NGO Hub', offlineReady: 'Works Offline',
-        navDirectory: 'Directory', navGovernance: 'Governance', navJobs: 'Job Titles',
+        navDirectory: 'Directory', navGazaPulse: '📊 Gaza Stats & News', btnOffline: 'Offline', gpHeroTitle: 'Gaza Strip NGO Updates, News & Statistics Hub', gpHeroSub: '100% offline-ready dashboard aggregating verified OCHA SitReps, FTS funding data, PNGO statements, and cluster response indicators for institutions and field staff.', gpSaveOffline: 'Save Full Offline', gpExportCsv: 'Export Stats (CSV)', gpPrintBrief: 'Print Gaza Brief', gpCopyBrief: 'Copy WhatsApp Brief', gpSubNews: '📰 News & Updates', gpSubCharts: '📈 Funding & Charts', gpSubClusters: '🧭 Cluster Response', gpSubInternal: '🏛️ Platform Stats', gpChartTrendTitle: 'Reported Humanitarian Funding Trend (2016–2026)', gpChartTrendSub: 'US$ Billions — Source: OCHA FTS (20 Dec 2026)', gpChartGapsTitle: 'Critical Gaza Response Gaps (%)', gpChartGapsSub: 'Sources: Shelter, WASH, Site Mgmt, WHO, PCBS & FTS (2026)', gpChartUnTitle: 'Top Funded UN Agencies (2026)', gpChartUnSub: 'US$ Millions & % share — OCHA FTS', gpChartPartnersTitle: 'Top Funded INGOs & Partners (2026)', gpChartPartnersSub: 'US$ Millions — OCHA FTS (20 Dec 2026)', navGovernance: 'Governance', navJobs: 'Job Titles',
         navPayroll: 'Payroll & FCRM', navDocuments: 'Reports & Letterhead', navStartups: '🚀 Grants & Startups', navEmails: 'Email Studio', navSocial: 'Social Media', navKnowledge: '📚 Reference & Tools',
         uploadPhoto: 'Upload / Change Photo', devBadge: '✦ Developed By • 100% Offline-First Platform',
         devName: 'Mostafa Nidal M. Alshafie', devBio: 'Institutional Work, Project Management & MEAL Specialist — Deir al-Balah, Gaza Strip, Palestine',
@@ -2034,7 +2486,7 @@
       document.querySelectorAll('[data-i18n]').forEach(el => { if (dict[el.dataset.i18n]) el.textContent = dict[el.dataset.i18n]; });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { if (dict[el.dataset.i18nPlaceholder]) el.placeholder = dict[el.dataset.i18nPlaceholder]; });
       renderDirectory(); renderGovernance(); renderJobs(); renderSalary(); renderFcrmPreview(); renderFcrmLog();
-      populateDocTemplates(true); renderEmailPreview(); renderSocialPreview(); renderSocialCalendar(); renderFeedbackHistory();
+      populateDocTemplates(true); renderEmailPreview(); renderSocialPreview(); renderSocialCalendar(); renderFeedbackHistory(); if (typeof renderDirectoryLiveStrip === 'function') { renderDirectoryLiveStrip(); renderGazaPulseAll(); }
     }
 
     function switchTab(tabId) {
@@ -3515,1318 +3967,784 @@
       applyLanguage();
     }
 
-    document.addEventListener('DOMContentLoaded', init);
-  </script>
-
-  <script>if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
-
-<!-- ==================== VIP CANVA-STYLE STORE & JAWWAL PAY ACTIVATION ==================== -->
-<style id="vipStoreStyles">
-  .vip-fab-btn {
-    position: fixed; bottom: 22px; left: 22px; z-index: 9990;
-    display: inline-flex; align-items: center; gap: 8px;
-    background: linear-gradient(135deg, #0f4c5c 0%, #0f766e 55%, #b45309 100%);
-    color: #fff; border: 2px solid #fbbf24; border-radius: 999px;
-    padding: 11px 18px; font-weight: 800; font-size: 13.5px; cursor: pointer;
-    box-shadow: 0 10px 28px rgba(15, 76, 92, 0.35);
-    font-family: inherit; transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-  .vip-fab-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 76, 92, 0.45); }
-  .vip-fab-badge {
-    background: #fbbf24; color: #0f172a; font-size: 11px; font-weight: 900;
-    padding: 2px 7px; border-radius: 999px;
-  }
-  .vip-overlay {
-    position: fixed; inset: 0; z-index: 10050; background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center;
-    padding: 14px; direction: rtl;
-  }
-  .vip-overlay.open { display: flex; }
-  .vip-modal {
-    background: #ffffff; color: #0f172a; width: 100%; max-width: 960px; max-height: 92vh;
-    border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); border: 1px solid #e2e8f0;
-  }
-  .vip-modal-head {
-    background: linear-gradient(135deg, #0c3b46 0%, #0f4c5c 60%, #0f766e 100%);
-    color: #fff; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  }
-  .vip-modal-head h2 { margin: 0; font-size: 18px; font-weight: 900; }
-  .vip-modal-head p { margin: 4px 0 0; font-size: 12.5px; color: #cbd5e1; }
-  .vip-close-btn {
-    background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-    width: 36px; height: 36px; border-radius: 10px; font-size: 18px; font-weight: 900; cursor: pointer;
-  }
-  .vip-modal-body { padding: 18px 20px; overflow-y: auto; flex: 1; background: #f8fafc; }
-  .vip-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px;
-  }
-  .vip-card {
-    background: #fff; border-radius: 16px; border: 1.5px solid #e2e8f0; overflow: hidden;
-    display: flex; flex-direction: column; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .vip-card:hover { transform: translateY(-3px); border-color: #f59e0b; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1); }
-  .vip-card-preview {
-    height: 118px; padding: 14px; position: relative; display: flex; flex-direction: column; justify-content: space-between;
-    color: #fff; overflow: hidden;
-  }
-  .vip-price-tag {
-    position: absolute; top: 10px; left: 10px; background: #fbbf24; color: #0f172a;
-    font-weight: 900; font-size: 13px; padding: 4px 10px; border-radius: 999px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  }
-  .vip-status-tag {
-    display: inline-flex; align-items: center; gap: 4px; width: fit-content;
-    background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255,255,255,0.3);
-    font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
-  }
-  .vip-status-tag.unlocked { background: #10b981; border-color: #6ee7b7; color: #fff; }
-  .vip-card-body { padding: 13px 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .vip-card-title { font-size: 14.5px; font-weight: 900; color: #0f172a; margin: 0; }
-  .vip-card-desc { font-size: 12px; color: #475569; line-height: 1.55; margin: 0; flex: 1; }
-  .vip-action-btn {
-    width: 100%; border: none; border-radius: 10px; padding: 9px 12px; font-weight: 800;
-    font-size: 12.5px; cursor: pointer; font-family: inherit; transition: opacity 0.15s;
-  }
-  .vip-action-btn.buy { background: linear-gradient(135deg, #0f4c5c, #0f766e); color: #fff; }
-  .vip-action-btn.use { background: #10b981; color: #fff; }
-  .vip-action-btn:hover { opacity: 0.92; }
-  .vip-pay-box {
-    background: #fff; border: 1.5px solid #fbbf24; border-radius: 16px; padding: 16px; margin-top: 14px;
-  }
-  .vip-jpay-row {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    background: #fefce8; border: 1px dashed #d97706; border-radius: 12px; padding: 12px 14px; margin: 10px 0;
-  }
-  .vip-jpay-num { font-size: 20px; font-weight: 900; color: #0f4c5c; letter-spacing: 1px; direction: ltr; }
-  .vip-code-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .vip-code-input {
-    flex: 1 1 180px; padding: 10px 12px; border-radius: 10px; border: 1.5px solid #cbd5e1;
-    font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; direction: ltr;
-  }
-  .vip-footer-bar {
-    padding: 10px 20px; background: #f1f5f9; border-top: 1px solid #e2e8f0;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: #64748b;
-  }
-  .vip-owner-link { background: none; border: none; color: #64748b; font-size: 11.5px; cursor: pointer; text-decoration: underline; }
-  /* Live VIP Theme Overrides when user activates a Canva VIP design */
-  body.vip-theme-gold .cv-sheet, body.vip-theme-gold #a4-preview, body.vip-theme-gold .doc-paper {
-    border: 3px double #b45309 !important; box-shadow: 0 12px 32px rgba(180, 83, 9, 0.16) !important;
-  }
-  body.vip-theme-royal .cv-sheet, body.vip-theme-royal #a4-preview, body.vip-theme-royal .doc-paper {
-    border-top: 10px solid #0f4c5c !important; border-bottom: 6px solid #f59e0b !important;
-  }
-  body.vip-theme-modern .cv-sheet, body.vip-theme-modern #a4-preview, body.vip-theme-modern .doc-paper {
-    border-right: 12px solid #0f766e !important;
-  }
-</style>
-
-<button type="button" class="vip-fab-btn" id="btnOpenVipStore" aria-label="نماذج وتصاميم VIP المدفوعة">
-  <span>👑 نماذج وتصاميم VIP</span>
-  <span class="vip-fab-badge">3–20 ₪</span>
-</button>
-
-<div class="vip-overlay" id="vipStoreOverlay" role="dialog" aria-modal="true" aria-label="متجر النماذج والتصاميم الاحترافية VIP">
-  <div class="vip-modal">
-    <div class="vip-modal-head">
-      <div>
-        <h2>👑 نماذج وتصاميم VIP الاحترافية — بوابة العمل المؤسسي</h2>
-        <p>تصاميم فاخرة بأسلوب Canva بأسعار رمزية (3 – 20 شيكل) • الدفع عبر Jawwal Pay وتفعيل فوري بكود خاص</p>
-      </div>
-      <button type="button" class="vip-close-btn" id="btnCloseVipStore">✕</button>
-    </div>
-
-    <div class="vip-modal-body">
-      <div class="vip-grid" id="vipCardsGrid"></div>
-
-      <div class="vip-pay-box" id="vipPayBox" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-          <strong style="font-size:15px;color:#0f4c5c;" id="vipSelectedTitle">اختر نموذجاً للبدء</strong>
-          <span class="vip-fab-badge" style="font-size:13px;padding:4px 12px;" id="vipSelectedPrice">0 ₪</span>
-        </div>
-
-        <div class="vip-jpay-row">
-          <div>
-            <div style="font-size:12px;font-weight:800;color:#92400e;">1️⃣ حوّل المبلغ عبر جوال بي (Jawwal Pay) إلى الرقم:</div>
-            <div class="vip-jpay-num">0599179811</div>
-            <div style="font-size:11.5px;color:#475569;margin-top:2px;">رقم طلبك المرجعي: <strong id="vipOrderRef" style="color:#0f172a;direction:ltr;display:inline-block;">ORD-0000</strong></div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" class="vip-action-btn buy" style="width:auto;padding:8px 14px;" id="btnCopyJpayNum">📋 نسخ الرقم</button>
-            <a href="#" target="_blank" rel="noopener noreferrer" class="vip-action-btn use" style="width:auto;padding:8px 14px;text-decoration:none;display:inline-flex;align-items:center;" id="btnSendVipReceipt">💬 أرسل الإيصال على واتساب لاستلام الكود</a>
-          </div>
-        </div>
-
-        <div style="font-size:12px;font-weight:800;color:#334155;margin-top:6px;">2️⃣ بعد استلام كود التفعيل على جوالك، أدخله هنا لفتح النموذج فوراً مدى الحياة على جهازك:</div>
-        <div class="vip-code-row">
-          <input type="text" class="vip-code-input" id="inpVipActCode" placeholder="مثال: VIP-XXXX-XXXX" />
-          <button type="button" class="vip-action-btn buy" style="width:auto;padding:10px 20px;" id="btnVerifyVipCode">🔓 تفعيل النموذج</button>
-        </div>
-        <div id="vipVerifyMsg" style="font-size:12.5px;font-weight:700;margin-top:8px;"></div>
-      </div>
-
-      <!-- Private Owner Code Generator (PIN protected) -->
-      <div class="vip-pay-box" id="vipOwnerBox" style="display:none;border-color:#0f4c5c;background:#f0fdfa;">
-        <strong style="font-size:14px;color:#0f4c5c;">🔐 مولّد أكواد التفعيل (خاص بمالك المنصة فقط)</strong>
-        <div class="vip-code-row" style="margin-top:8px;">
-          <input type="password" class="vip-code-input" id="inpOwnerPin" placeholder="الرمز السري للمالك" style="max-width:160px;" />
-          <input type="text" class="vip-code-input" id="inpOwnerOrderRef" placeholder="رقم طلب العميل (مثال: ORD-4821)" />
-          <select id="selOwnerItem" style="padding:9px;border-radius:10px;border:1.5px solid #cbd5e1;font-weight:700;font-size:12.5px;"></select>
-          <button type="button" class="vip-action-btn buy" style="width:auto;padding:9px 16px;" id="btnGenOwnerCode">⚡ توليد الكود</button>
-        </div>
-        <div id="ownerGenOut" style="margin-top:10px;font-size:13.5px;font-weight:900;color:#0f4c5c;direction:ltr;"></div>
-      </div>
-    </div>
-
-    <div class="vip-footer-bar">
-      <span>💡 التحويل يتم عبر تطبيق <strong>Jawwal Pay</strong> إلى <strong>0599179811</strong> ويصلك كود التفعيل مباشرة على واتساب بدون إنترنت لاحقاً.</span>
-      <button type="button" class="vip-owner-link" id="btnToggleOwnerGen">🔑 مولّد الأكواد (للمالك)</button>
-    </div>
-  </div>
-</div>
-
-<script>
-(function initVipCanvaStore() {
-  const PLATFORM_KEY = 'ngo';
-  const JPAY_NUMBER = '0599179811';
-  const WA_NUMBER = '972599179811';
-  const OWNER_PIN = '2026';
-  const STORAGE_KEY = 'mostafa_vip_unlocked_' + PLATFORM_KEY;
-  const ORDER_KEY = 'mostafa_vip_order_' + PLATFORM_KEY;
-
-  const VIP_ITEMS = [
-    { id: 'ngo_un_letter', title: 'ترويسة رسمية عالمية (UN / ISO Letterhead)', price: 3, icon: '🌐', gradient: 'linear-gradient(135deg,#0f4c5c,#0284c7)', themeClass: 'vip-theme-royal', desc: 'ترويسة رسمية بمعايير الأمم المتحدة والمنظمات الدولية (UN/INGO Standard) جاهزة للطباعة والـ Word.' },
-    { id: 'ngo_sphere_id', title: 'بطاقة ميدانية عالمية (Sphere / INGO ID Card)', price: 5, icon: '🪪', gradient: 'linear-gradient(135deg,#0c3b46,#0f766e)', themeClass: 'vip-theme-modern', desc: 'تصميم بطاقة تعريف موظف ومتطوع عالمية تدعم الوضع العمودي والأفقي مع مساحة باركود وشعار.' },
-    { id: 'ngo_cmyk_card', title: 'كارت أعمال تنفيذي وجهين (Canva Pro CMYK)', price: 8, icon: '💳', gradient: 'linear-gradient(135deg,#0f172a,#b45309)', themeClass: 'vip-theme-gold', desc: 'بطاقة أعمال احترافية بمعايير الطباعة العالمية (300 DPI CMYK) للمدراء والمنسقين.' },
-    { id: 'ngo_donor_cover', title: 'غلاف مقترح وتقرير أثر للمانحين (UNDP / EU)', price: 12, icon: '📑', gradient: 'linear-gradient(135deg,#1e3a8a,#0f766e)', themeClass: 'vip-theme-royal', desc: 'غلاف تنفيذي فاخر لمقترحات المشاريع وتقارير الأثر السنوية الموجهة للجهات المانحة الدولية.' },
-    { id: 'ngo_summit_rollup', title: 'رول أب وبوستر مؤتمرات عالمي (Global Roll-Up)', price: 15, icon: '🖼️', gradient: 'linear-gradient(135deg,#4c1d95,#0f4c5c)', themeClass: 'vip-theme-modern', desc: 'تصميم إعلاني فاخر للمؤتمرات وورش العمل والحملات المجتمعية بدقة عالية.' },
-    { id: 'ALL_VIP', title: 'الباقة المؤسسية العالمية الشاملة VIP', price: 20, icon: '👑', gradient: 'linear-gradient(135deg,#0c3b46,#0f766e,#d97706)', themeClass: 'vip-theme-gold', desc: 'فتح جميع القوالب العالمية للترويسات والهوية البصرية والمطبوعات الفاخرة مدى الحياة.' }
-  ];
-
-  function getUnlocked() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; }
-  }
-  function saveUnlocked(arr) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(new Set(arr)))); } catch (e) {}
-  }
-  function getOrderRef() {
-    try {
-      let ref = localStorage.getItem(ORDER_KEY);
-      if (!ref) {
-        ref = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
-        localStorage.setItem(ORDER_KEY, ref);
-      }
-      return ref;
-    } catch (e) { return 'ORD-2026'; }
-  }
-
-  // Deterministic activation code generator (verified 100% offline)
-  function computeVipCode(orderRef, itemId) {
-    const raw = (String(orderRef).trim().toUpperCase() + '|' + String(itemId).trim().toUpperCase() + '|MS-GAZA-VIP-2026');
-    let h1 = 5381, h2 = 2166136261;
-    for (let i = 0; i < raw.length; i++) {
-      const c = raw.charCodeAt(i);
-      h1 = ((h1 << 5) + h1 + c) >>> 0;
-      h2 = (Math.imul(h2 ^ c, 16777619)) >>> 0;
-    }
-    const p1 = (h1 % 1679616).toString(36).toUpperCase().padStart(4, '0');
-    const p2 = (h2 % 1679616).toString(36).toUpperCase().padStart(4, '0');
-    return 'VIP-' + p1 + '-' + p2;
-  }
-
-  let selectedItem = null;
-  const overlay = document.getElementById('vipStoreOverlay');
-  const grid = document.getElementById('vipCardsGrid');
-  const payBox = document.getElementById('vipPayBox');
-  const ownerBox = document.getElementById('vipOwnerBox');
-  const selOwnerItem = document.getElementById('selOwnerItem');
-
-  function applyVipVisual(item) {
-    document.body.classList.remove('vip-theme-gold', 'vip-theme-royal', 'vip-theme-modern');
-    if (item && item.themeClass) document.body.classList.add(item.themeClass);
-    const msg = document.getElementById('vipVerifyMsg');
-    if (msg) {
-      msg.style.color = '#059669';
-      msg.textContent = '✅ تم تفعيل وتطبيق التصميم الفاخر: ' + item.title;
-    }
-  }
-
-  function renderVipCards() {
-    if (!grid) return;
-    const unlocked = getUnlocked();
-    const hasAll = unlocked.includes('ALL_VIP');
-    grid.innerHTML = VIP_ITEMS.map(it => {
-      const isOpen = hasAll || unlocked.includes(it.id);
-      return '<div class="vip-card">' +
-        '<div class="vip-card-preview" style="background:' + it.gradient + ';">' +
-          '<span class="vip-price-tag">' + it.price + ' ₪</span>' +
-          '<span class="vip-status-tag ' + (isOpen ? 'unlocked' : '') + '">' + (isOpen ? '🔓 مفعّل لديك' : '👑 تصميم VIP') + '</span>' +
-          '<div style="font-size:26px;line-height:1;">' + it.icon + '</div>' +
-        '</div>' +
-        '<div class="vip-card-body">' +
-          '<h3 class="vip-card-title">' + it.title + '</h3>' +
-          '<p class="vip-card-desc">' + it.desc + '</p>' +
-          '<button type="button" class="vip-action-btn ' + (isOpen ? 'use' : 'buy') + '" data-vip-id="' + it.id + '">' +
-            (isOpen ? '✨ تطبيق التصميم الآن' : '🔒 فتح النموذج — ' + it.price + ' شيكل') +
-          '</button>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-
-    grid.querySelectorAll('[data-vip-id]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-vip-id');
-        const it = VIP_ITEMS.find(x => x.id === id);
-        if (!it) return;
-        const cur = getUnlocked();
-        if (cur.includes('ALL_VIP') || cur.includes(it.id)) {
-          applyVipVisual(it);
-          overlay.classList.remove('open');
-          return;
-        }
-        selectedItem = it;
-        const ref = getOrderRef();
-        document.getElementById('vipSelectedTitle').textContent = it.title;
-        document.getElementById('vipSelectedPrice').textContent = it.price + ' شيكل';
-        document.getElementById('vipOrderRef').textContent = ref;
-        const waText = encodeURIComponent(
-          'مرحباً أ. مصطفى، قمت بتحويل مبلغ ' + it.price + ' شيكل عبر جوال بي (0599179811) لتفعيل نموذج VIP:\n' +
-          '• المنصة: بوابة العمل المؤسسي\n' +
-          '• النموذج: ' + it.title + '\n' +
-          '• رقم الطلب: ' + ref + '\n' +
-          'أرجو إرسال كود التفعيل.'
-        );
-        document.getElementById('btnSendVipReceipt').href = 'https://wa.me/' + WA_NUMBER + '?text=' + waText;
-        document.getElementById('vipVerifyMsg').textContent = '';
-        document.getElementById('inpVipActCode').value = '';
-        payBox.style.display = 'block';
-        payBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-    });
-  }
-
-  if (selOwnerItem) {
-    selOwnerItem.innerHTML = VIP_ITEMS.map(it => '<option value="' + it.id + '">' + it.title + ' (' + it.price + ' ₪)</option>').join('');
-  }
-
-  document.getElementById('btnOpenVipStore').addEventListener('click', () => {
-    renderVipCards();
-    overlay.classList.add('open');
-  });
-  document.getElementById('btnCloseVipStore').addEventListener('click', () => overlay.classList.remove('open'));
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('open'); });
-
-  document.getElementById('btnCopyJpayNum').addEventListener('click', () => {
-    if (navigator.clipboard) navigator.clipboard.writeText(JPAY_NUMBER).catch(() => {});
-    const btn = document.getElementById('btnCopyJpayNum');
-    btn.textContent = '✅ تم النسخ: ' + JPAY_NUMBER;
-    setTimeout(() => { btn.textContent = '📋 نسخ الرقم'; }, 2200);
-  });
-
-  document.getElementById('btnVerifyVipCode').addEventListener('click', () => {
-    if (!selectedItem) return;
-    const entered = (document.getElementById('inpVipActCode').value || '').trim().toUpperCase();
-    const ref = getOrderRef();
-    const expectedItem = computeVipCode(ref, selectedItem.id);
-    const expectedAll = computeVipCode(ref, 'ALL_VIP');
-    const msg = document.getElementById('vipVerifyMsg');
-
-    if (entered === expectedAll) {
-      saveUnlocked(getUnlocked().concat(['ALL_VIP']));
-      renderVipCards();
-      applyVipVisual(selectedItem);
-      msg.style.color = '#059669';
-      msg.textContent = '🎉 تم تفعيل الباقة الشاملة VIP بالكامل على جهازك!';
-    } else if (entered === expectedItem) {
-      saveUnlocked(getUnlocked().concat([selectedItem.id]));
-      renderVipCards();
-      applyVipVisual(selectedItem);
-      msg.style.color = '#059669';
-      msg.textContent = '🎉 تم تفعيل النموذج بنجاح! يمكنك استخدامه الآن بحرية.';
-    } else {
-      msg.style.color = '#dc2626';
-      msg.textContent = '❌ الكود غير صحيح لهذا الطلب (' + ref + '). تأكد من نسخه كما وصلك على واتساب.';
-    }
-  });
-
-  document.getElementById('btnToggleOwnerGen').addEventListener('click', () => {
-    ownerBox.style.display = ownerBox.style.display === 'none' ? 'block' : 'none';
-  });
-
-  document.getElementById('btnGenOwnerCode').addEventListener('click', () => {
-    const pin = (document.getElementById('inpOwnerPin').value || '').trim();
-    const out = document.getElementById('ownerGenOut');
-    if (pin !== OWNER_PIN) {
-      out.style.color = '#dc2626';
-      out.textContent = '❌ الرمز السري غير صحيح';
-      return;
-    }
-    const ref = (document.getElementById('inpOwnerOrderRef').value || '').trim().toUpperCase();
-    const itemId = selOwnerItem.value;
-    if (!ref) {
-      out.style.color = '#dc2626';
-      out.textContent = 'أدخل رقم طلب العميل أولاً (مثل ORD-4821)';
-      return;
-    }
-    const code = computeVipCode(ref, itemId);
-    out.style.color = '#0f4c5c';
-    out.textContent = 'كود التفعيل الجاهز للنسخ: ' + code;
-  });
-})();
-</script>
-
-
-<!-- ==================== PORTRAIT / LANDSCAPE & FULLSCREEN PREVIEW MODULE ==================== -->
-<style id="ngoOrientStyles">
-  #doc-preview-printable.orient-portrait {
-    max-width: 794px !important;
-    min-height: 540px;
-    margin-inline: auto;
-    transition: all 0.22s ease;
-  }
-  #doc-preview-printable.orient-landscape {
-    max-width: 100% !important;
-    width: 100% !important;
-    min-height: 430px;
-    aspect-ratio: 297 / 210;
-    margin-inline: auto;
-    transition: all 0.22s ease;
-  }
-  #doc-preview-printable.orient-landscape .lh-body,
-  #doc-preview-printable.orient-landscape .brand-grid-auto {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-    align-items: start;
-  }
-  #doc-preview-printable img {
-    max-width: 100%;
-    height: auto;
-    cursor: zoom-in;
-  }
-  body.vip-theme-gold #doc-preview-printable {
-    border: 4px double #b45309 !important;
-    box-shadow: 0 14px 36px rgba(180, 83, 9, 0.18) !important;
-    background: linear-gradient(180deg, #fffdf7 0%, #ffffff 100%) !important;
-  }
-  body.vip-theme-royal #doc-preview-printable {
-    border-top: 12px solid #0f4c5c !important;
-    border-bottom: 6px solid #f59e0b !important;
-    box-shadow: 0 14px 34px rgba(15, 76, 92, 0.16) !important;
-  }
-  body.vip-theme-modern #doc-preview-printable {
-    border-right: 14px solid #0f766e !important;
-    border-left: 2px solid #cbd5e1 !important;
-    box-shadow: 0 14px 32px rgba(15, 118, 110, 0.15) !important;
-  }
-  .ngo-fullprev-overlay {
-    position: fixed; inset: 0; z-index: 10060; background: rgba(15, 23, 42, 0.84);
-    backdrop-filter: blur(6px); display: none; flex-direction: column; padding: 14px; direction: rtl;
-  }
-  .ngo-fullprev-overlay.open { display: flex; }
-  .ngo-fullprev-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    background: #0f4c5c; color: #fff; padding: 10px 16px; border-radius: 14px 14px 0 0;
-  }
-  .ngo-fullprev-stage {
-    flex: 1; overflow: auto; background: #e2e8f0; padding: 20px; border-radius: 0 0 14px 14px;
-    display: flex; align-items: flex-start; justify-content: center;
-  }
-  .ngo-fullprev-sheet {
-    background: #fff; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.28);
-    padding: 24px; transition: width 0.2s ease;
-  }
-  .ngo-fullprev-sheet.portrait { width: min(794px, 100%); }
-  .ngo-fullprev-sheet.landscape { width: min(1123px, 100%); }
-</style>
-
-<div class="ngo-fullprev-overlay" id="ngoFullPrevOverlay" role="dialog" aria-modal="true" aria-label="معاينة كاملة للتصميم والهوية البصرية">
-  <div class="ngo-fullprev-bar">
-    <strong style="font-size:14.5px;">🔍 معاينة كاملة — الهوية البصرية والصور والمطبوعات</strong>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-      <button type="button" id="btnFullPortrait" class="btn btn-sm" style="background:#fff;color:#0f4c5c;font-weight:800;">📄 وضع عمودي</button>
-      <button type="button" id="btnFullLandscape" class="btn btn-sm" style="background:rgba(255,255,255,0.18);color:#fff;font-weight:800;">🖼️ وضع أفقي</button>
-      <button type="button" id="btnCloseFullPrev" class="btn btn-sm" style="background:#ef4444;color:#fff;font-weight:800;">✕ إغلاق</button>
-    </div>
-  </div>
-  <div class="ngo-fullprev-stage">
-    <div class="ngo-fullprev-sheet portrait" id="ngoFullPrevSheet"></div>
-  </div>
-</div>
-
-<script>
-(function initNgoOrientationAndPreview() {
-  const preview = document.getElementById('doc-preview-printable');
-  const btnP = document.getElementById('btn-orient-portrait');
-  const btnL = document.getElementById('btn-orient-landscape');
-  const btnFull = document.getElementById('btn-fullscreen-preview');
-  const fullOverlay = document.getElementById('ngoFullPrevOverlay');
-  const fullSheet = document.getElementById('ngoFullPrevSheet');
-  const btnFullP = document.getElementById('btnFullPortrait');
-  const btnFullL = document.getElementById('btnFullLandscape');
-  const btnFullClose = document.getElementById('btnCloseFullPrev');
-  const dimW = document.getElementById('doc-dim-w');
-  const dimH = document.getElementById('doc-dim-h');
-
-  let currentOrient = 'portrait';
-  let dynPrintStyle = document.getElementById('ngoDynPageOrientStyle');
-  if (!dynPrintStyle) {
-    dynPrintStyle = document.createElement('style');
-    dynPrintStyle.id = 'ngoDynPageOrientStyle';
-    document.head.appendChild(dynPrintStyle);
-  }
-
-  function setOrientation(mode) {
-    currentOrient = mode === 'landscape' ? 'landscape' : 'portrait';
-    if (preview) {
-      preview.classList.remove('orient-portrait', 'orient-landscape');
-      preview.classList.add('orient-' + currentOrient);
-    }
-    if (btnP && btnL) {
-      btnP.classList.toggle('active', currentOrient === 'portrait');
-      btnL.classList.toggle('active', currentOrient === 'landscape');
-    }
-    if (dimW && dimH) {
-      const w = parseFloat(dimW.value) || 210;
-      const h = parseFloat(dimH.value) || 297;
-      if (currentOrient === 'landscape' && w < h) { dimW.value = h; dimH.value = w; }
-      if (currentOrient === 'portrait' && w > h) { dimW.value = h; dimH.value = w; }
-    }
-    dynPrintStyle.textContent = '@media print { @page { size: ' + currentOrient + '; margin: 10mm; } }';
-    if (fullSheet) {
-      fullSheet.classList.remove('portrait', 'landscape');
-      fullSheet.classList.add(currentOrient);
-    }
-    if (btnFullP && btnFullL) {
-      btnFullP.style.background = currentOrient === 'portrait' ? '#fff' : 'rgba(255,255,255,0.18)';
-      btnFullP.style.color = currentOrient === 'portrait' ? '#0f4c5c' : '#fff';
-      btnFullL.style.background = currentOrient === 'landscape' ? '#fff' : 'rgba(255,255,255,0.18)';
-      btnFullL.style.color = currentOrient === 'landscape' ? '#0f4c5c' : '#fff';
-    }
-  }
-
-  function openFullscreenPreview(customImgSrc) {
-    if (!fullOverlay || !fullSheet) return;
-    if (customImgSrc) {
-      fullSheet.innerHTML = '<div style="text-align:center;"><img src="' + customImgSrc + '" style="max-width:100%;max-height:75vh;border-radius:10px;object-fit:contain;" /></div>';
-    } else if (preview) {
-      fullSheet.innerHTML = preview.innerHTML;
-    }
-    setOrientation(currentOrient);
-    fullOverlay.classList.add('open');
-  }
-
-  if (btnP) btnP.addEventListener('click', () => setOrientation('portrait'));
-  if (btnL) btnL.addEventListener('click', () => setOrientation('landscape'));
-  if (btnFull) btnFull.addEventListener('click', () => openFullscreenPreview(null));
-  if (btnFullP) btnFullP.addEventListener('click', () => setOrientation('portrait'));
-  if (btnFullL) btnFullL.addEventListener('click', () => setOrientation('landscape'));
-  if (btnFullClose) btnFullClose.addEventListener('click', () => fullOverlay.classList.remove('open'));
-  if (fullOverlay) fullOverlay.addEventListener('click', (e) => { if (e.target === fullOverlay) fullOverlay.classList.remove('open'); });
-
-  // Allow clicking any image inside preview to open fullscreen zoom in Portrait/Landscape
-  if (preview) {
-    preview.addEventListener('click', (e) => {
-      if (e.target && e.target.tagName === 'IMG' && e.target.src) {
-        openFullscreenPreview(e.target.src);
-      }
-    });
-  }
-
-  setOrientation('portrait');
-})();
-</script>
-
-
-<!-- MOSTAFA UNIFIED SUITE WIDGET (Clicks + Live Visitors + Voice TTS + Offline PWA + Admin Sync) -->
-<style id="ms-suite-styles">
-  .ms-no-print { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; direction: rtl; }
-  @media print { .ms-no-print { display: none !important; } }
-  #ms-broadcast-bar {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 99990;
-    background: linear-gradient(90deg, #065f46, #047857); color: #fff;
-    padding: 8px 16px; font-size: 13px; font-weight: 700;
-    display: none; align-items: center; justify-content: center; gap: 12px;
-    box-shadow: 0 4px 16px rgba(0,0,0,.3);
-  }
-  #ms-broadcast-bar.ms-urgent { background: linear-gradient(90deg, #b45309, #d97706); }
-  #ms-broadcast-bar.ms-jobs { background: linear-gradient(90deg, #0369a1, #0284c7); }
-  #ms-broadcast-close { background: rgba(255,255,255,.2); border: 0; color: #fff; border-radius: 6px; padding: 2px 8px; cursor: pointer; font-weight: 800; }
-  #ms-dock {
-    position: fixed; bottom: 14px; left: 14px; z-index: 99980;
-    display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center; gap: 5px; scrollbar-width: none;
-    background: rgba(6, 22, 36, 0.92); border: 1.5px solid #38bdf8;
-    border-radius: 999px; padding: 5px 10px; color: #f8fafc;
-    box-shadow: 0 10px 28px rgba(0,0,0,.45); backdrop-filter: blur(10px);
-    max-width: calc(100vw - 24px);
-  }
-  .ms-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
-    color: #f8fafc; border-radius: 999px; padding: 5px 10px;
-    font-size: 12px; font-weight: 700; cursor: pointer; transition: .15s;
-    white-space: nowrap;
-  }
-  .ms-pill:hover { background: rgba(255,255,255,.18); }
-  .ms-pill.ms-active { background: #38bdf8; color: #04131c; border-color: #38bdf8; }
-  .ms-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; box-shadow: 0 0 8px #34d399; }
-  .ms-modal-bg {
-    position: fixed; inset: 0; z-index: 99995; background: rgba(2, 8, 20, .75);
-    backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px;
-  }
-  .ms-modal-bg.ms-open { display: flex; }
-  .ms-modal {
-    width: 100%; max-width: 560px; max-height: 86vh; overflow-y: auto;
-    background: #081c2c; border: 1.5px solid #38bdf8; border-radius: 22px;
-    padding: 20px; color: #f1f5f9; box-shadow: 0 24px 60px rgba(0,0,0,.6);
-  }
-  .ms-modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); padding-bottom: 10px; }
-  .ms-modal-title { font-size: 16px; font-weight: 800; margin: 0; color: #fff; }
-  .ms-close { background: rgba(255,255,255,.1); border: 0; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-weight: 900; }
-  .ms-v-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 12.5px; }
-  .ms-btn { background: #38bdf8; color: #04131c; border: 0; border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
-  .ms-btn-sec { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
-  .ms-input { width: 100%; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 8px 10px; color: #fff; font-size: 12px; direction: ltr; box-sizing: border-box; }
-</style>
-
-<div id="ms-broadcast-bar" class="ms-no-print">
-  <span id="ms-broadcast-msg"></span>
-  <button id="ms-broadcast-close" type="button">✕</button>
-</div>
-
-<div id="ms-dock" class="ms-no-print" aria-label="شريط الأدوات الذكي">
-  <button id="ms-clicks-pill" type="button" class="ms-pill" title="إجمالي النقرات على المنصة">
-    <span>🖱️</span><span id="ms-clicks-val">640</span>
-  </button>
-  <button id="ms-visitors-pill" type="button" class="ms-pill" title="عرض من هم الزوار الآن">
-    <span class="ms-dot"></span><span>الزوار الآن:</span><strong id="ms-online-val">1</strong>
-  </button>
-  <button id="ms-voice-pill" type="button" class="ms-pill" title="الناطق الصوتي الذكي">
-    <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
-  </button>
-  <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-articles-pill" type="button" class="ms-pill" title="مقالات عملية وقصص نجاح"><span>📖</span><span>مقالات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
-  <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
-    <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
-  </button>
-</div>
-
-<!-- Live Visitors Modal -->
-<div id="ms-visitors-modal" class="ms-modal-bg ms-no-print">
-  <div class="ms-modal">
-    <div class="ms-modal-head">
-      <h3 class="ms-modal-title">🟢 من هم الزوار الآن — بوابة العمل المؤسسي</h3>
-      <button type="button" class="ms-close" data-ms-close="ms-visitors-modal">✕</button>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;font-size:12px;">
-      <span class="ms-pill">نقرات هذه المنصة: <strong id="ms-m-clicks">0</strong></span>
-      <span class="ms-pill">نقراتك في هذه الجلسة: <strong id="ms-m-myclicks">0</strong></span>
-      <span class="ms-pill" id="ms-offline-status">📶 جاري فحص وضع الأوفلاين...</span>
-    </div>
-    <div id="ms-visitors-list"></div>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
-      <a href="https://mostanid222-design.github.io/mostafa-ats-cv/admin.html" target="_blank" rel="noopener" class="ms-btn-sec">🎛️ لوحة تحكم المسؤول</a>
-      <button type="button" id="ms-toggle-fb-cfg" class="ms-btn-sec">⚡ ربط Firebase</button>
-    </div>
-    <div id="ms-fb-cfg-box" style="display:none;margin-top:10px;background:rgba(0,0,0,.25);padding:10px;border-radius:12px;">
-      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:6px;">رابط قاعدة Firebase Realtime Database (لتفعيل الزوار الحقيقيين لحظياً):</div>
-      <div style="display:flex;gap:6px;">
-        <input id="ms-fb-input" class="ms-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-        <button id="ms-fb-save" type="button" class="ms-btn">حفظ</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Voice TTS Modal -->
-<div id="ms-voice-modal" class="ms-modal-bg ms-no-print">
-  <div class="ms-modal">
-    <div class="ms-modal-head">
-      <h3 class="ms-modal-title">🔊 الناطق الصوتي الذكي (عربي / إنجليزي)</h3>
-      <button type="button" class="ms-close" data-ms-close="ms-voice-modal">✕</button>
-    </div>
-    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">يعمل الناطق الصوتي مباشرة من متصفحك حتى بدون إنترنت لمساعدتك في قراءة التعليمات ومراجعة المحتوى.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-      <button id="ms-read-page-btn" type="button" class="ms-btn">▶ اقرأ القسم الظاهر الآن</button>
-      <button id="ms-read-sel-btn" type="button" class="ms-btn-sec">📝 اقرأ النص المحدد</button>
-      <button id="ms-stop-voice-btn" type="button" class="ms-btn-sec">⏹ إيقاف</button>
-    </div>
-    <label style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;margin-bottom:12px;">
-      <span>👆 وضع «انطق عند الضغط» (قراءة الأزرار والعناوين تلقائياً)</span>
-      <input id="ms-tap-speak" type="checkbox" style="width:18px;height:18px;" />
-    </label>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;">
-      <span>سرعة الصوت: <strong id="ms-rate-lbl">1.0x</strong></span>
-      <input id="ms-rate-slider" type="range" min="0.7" max="1.4" step="0.1" value="1.0" style="flex:1;" />
-    </div>
-  </div>
-</div>
-
-<script id="ms-suite-script">
-(function(){
-  if (window.__MS_SUITE_LOADED__) return;
-  window.__MS_SUITE_LOADED__ = true;
-
-  const PLATFORM = "ngo";
-  const PLATFORM_LABEL = "بوابة العمل المؤسسي";
-  const BASE_CLICKS = 640;
-  const CLICK_KEY = "ms_clicks_" + PLATFORM;
-  const FB_KEY = "mostafa_firebase_url";
-  const SID = "v_" + Math.random().toString(36).slice(2, 10);
-
-  let myClicks = 0;
-  let totalClicks = BASE_CLICKS;
-  try {
-    const saved = Number(localStorage.getItem(CLICK_KEY));
-    if (saved && saved > totalClicks) totalClicks = saved;
-  } catch(e) {}
-
-  let fbUrl = "";
-  try { fbUrl = (localStorage.getItem(FB_KEY) || "").replace(/\/+$/, ""); } catch(e) {}
-
-  const deviceLabel = /iPhone|iPad/i.test(navigator.userAgent) ? "جوال iPhone/iPad"
-    : /Android/i.test(navigator.userAgent) ? "جوال Android" : "حاسوب";
-  const tzLabel = (function(){
-    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Gaza"; } catch(e) { return "Palestine"; }
-  })();
-
-  let liveVisitors = [{
-    id: SID, platform: PLATFORM, section: PLATFORM_LABEL,
-    location: tzLabel.includes("Gaza") || tzLabel.includes("Hebron") ? "فلسطين (جلستك الحالية)" : tzLabel,
-    device: deviceLabel, clicks: 0, lastSeen: Date.now(), isSelf: true
-  }];
-
-  function updateUI() {
-    const cv = document.getElementById("ms-clicks-val");
-    const mc = document.getElementById("ms-m-clicks");
-    const mm = document.getElementById("ms-m-myclicks");
-    const ov = document.getElementById("ms-online-val");
-    if (cv) cv.textContent = totalClicks.toLocaleString("en-US");
-    if (mc) mc.textContent = totalClicks.toLocaleString("en-US");
-    if (mm) mm.textContent = myClicks.toLocaleString("en-US");
-    const active = liveVisitors.filter(v => (Date.now() - (v.lastSeen || 0)) < 5 * 60 * 1000);
-    if (ov) ov.textContent = Math.max(1, active.length);
-    const list = document.getElementById("ms-visitors-list");
-    if (list) {
-      const pNames = { ats: "منصة ATS", ngo: "بوابة العمل المؤسسي", grad: "الباحث الفلسطيني" };
-      list.innerHTML = (active.length ? active : liveVisitors).map(v => `
-        <div class="ms-v-row">
-          <div>
-            <span class="ms-dot"></span>
-            <strong style="margin-right:6px;">${pNames[v.platform] || v.platform}</strong>
-            <span style="color:#94a3b8;margin-right:6px;">• ${v.section || "تصفح عام"}</span>
-          </div>
-          <div style="color:#cbd5e1;font-size:11.5px;">
-            📍 ${v.location || "فلسطين"} &nbsp;|&nbsp; 💻 ${v.device || "متصفح"} &nbsp;|&nbsp; 🖱️ ${v.clicks || 0}
-          </div>
-        </div>`).join("");
-    }
-  }
-
-  function getActiveSectionName() {
-    const h = document.querySelector("h1, h2, .active");
-    return (h && h.textContent ? h.textContent.trim().slice(0, 36) : PLATFORM_LABEL);
-  }
-
-  function syncFirebase(incrementClick) {
-    if (!fbUrl || !fbUrl.startsWith("https://")) return;
-    const payload = {
-      platform: PLATFORM,
-      section: getActiveSectionName(),
-      location: tzLabel,
-      device: deviceLabel,
-      clicks: myClicks,
-      lastSeen: Date.now()
-    };
-    fetch(fbUrl + "/presence/" + SID + ".json", { method: "PUT", body: JSON.stringify(payload) }).catch(()=>{});
-    if (incrementClick) {
-      fetch(fbUrl + "/clicks/" + PLATFORM + ".json")
-        .then(r => r.json())
-        .then(n => {
-          const next = Math.max(totalClicks, (Number(n) || 0) + 1);
-          totalClicks = next;
-          try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(e) {}
-          updateUI();
-          return fetch(fbUrl + "/clicks/" + PLATFORM + ".json", { method: "PUT", body: JSON.stringify(next) });
-        }).catch(()=>{});
-    }
-  }
-
-  function pullFirebase() {
-    if (!fbUrl || !fbUrl.startsWith("https://")) return;
-    fetch(fbUrl + "/.json").then(r => r.json()).then(data => {
-      if (!data) return;
-      if (data.clicks && Number(data.clicks[PLATFORM]) > totalClicks) {
-        totalClicks = Number(data.clicks[PLATFORM]);
-        try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(e) {}
-      }
-      if (data.presence) {
-        liveVisitors = Object.entries(data.presence).map(([id, v]) => Object.assign({ id }, v));
-      }
-      if (data.config && data.config.banner && data.config.banner.active && data.config.banner.text) {
-        const bar = document.getElementById("ms-broadcast-bar");
-        const msg = document.getElementById("ms-broadcast-msg");
-        if (bar && msg) {
-          msg.textContent = "📢 " + data.config.banner.text;
-          bar.className = "ms-no-print " + (data.config.banner.type === "urgent" ? "ms-urgent" : data.config.banner.type === "jobs" ? "ms-jobs" : "");
-          bar.style.display = "flex";
-        }
-      }
-      updateUI();
-    }).catch(()=>{});
-  }
-
-  // Count every click across the platform
-  let clickDebounce = 0;
-  document.addEventListener("click", (e) => {
-    myClicks++;
-    totalClicks++;
-    try { localStorage.setItem(CLICK_KEY, String(totalClicks)); } catch(err) {}
-    liveVisitors[0].clicks = myClicks;
-    liveVisitors[0].lastSeen = Date.now();
-    updateUI();
-
-    const now = Date.now();
-    if (now - clickDebounce > 1200) {
-      clickDebounce = now;
-      syncFirebase(true);
-    }
-
-    // Tap-to-speak mode
-    const tapBox = document.getElementById("ms-tap-speak");
-    if (tapBox && tapBox.checked && !e.target.closest("#ms-dock, .ms-modal")) {
-      const el = e.target.closest("button, a, h1, h2, h3, label, [role='tab']") || e.target;
-      const txt = (el && el.innerText ? el.innerText.trim() : "").slice(0, 140);
-      if (txt) speakText(txt);
-    }
-  }, true);
-
-  // Voice TTS Engine (Arabic / English auto-detect)
-  let voiceRate = 1.0;
-  function speakText(text) {
-    if (!("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const hasArabic = /[\u0600-\u06FF]/.test(text);
-    u.lang = hasArabic ? "ar-SA" : "en-US";
-    u.rate = voiceRate;
-    const pill = document.getElementById("ms-voice-pill");
-    if (pill) pill.classList.add("ms-active");
-    u.onend = u.onerror = () => { if (pill) pill.classList.remove("ms-active"); };
-    window.speechSynthesis.speak(u);
-  }
-
-  // Modal controls
-  function openModal(id) { const m = document.getElementById(id); if (m) m.classList.add("ms-open"); }
-  function closeModal(id) { const m = document.getElementById(id); if (m) m.classList.remove("ms-open"); }
-
-  document.getElementById("ms-visitors-pill").addEventListener("click", () => { pullFirebase(); updateUI(); openModal("ms-visitors-modal"); });
-  document.getElementById("ms-clicks-pill").addEventListener("click", () => { pullFirebase(); updateUI(); openModal("ms-visitors-modal"); });
-  document.getElementById("ms-voice-pill").addEventListener("click", () => openModal("ms-voice-modal"));
-  document.getElementById("ms-broadcast-close").addEventListener("click", () => { document.getElementById("ms-broadcast-bar").style.display = "none"; });
-
-  document.querySelectorAll("[data-ms-close]").forEach(b => b.addEventListener("click", () => closeModal(b.dataset.msClose)));
-  document.querySelectorAll(".ms-modal-bg").forEach(bg => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("ms-open"); }));
-
-  document.getElementById("ms-read-page-btn").addEventListener("click", () => {
-    const parts = Array.from(document.querySelectorAll("h1, h2, h3"))
-      .filter(el => el.offsetParent !== null && !el.closest(".ms-no-print"))
-      .map(el => el.innerText.trim()).filter(Boolean).slice(0, 8);
-    speakText(parts.length ? parts.join(" . ") : PLATFORM_LABEL);
-  });
-  document.getElementById("ms-read-sel-btn").addEventListener("click", () => {
-    const sel = (window.getSelection ? window.getSelection().toString().trim() : "");
-    speakText(sel || "حدد أي نص في الصفحة أولاً ثم اضغط هنا لقراءته صوتياً.");
-  });
-  document.getElementById("ms-stop-voice-btn").addEventListener("click", () => {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    document.getElementById("ms-voice-pill").classList.remove("ms-active");
-  });
-  document.getElementById("ms-rate-slider").addEventListener("input", (e) => {
-    voiceRate = Number(e.target.value) || 1.0;
-    document.getElementById("ms-rate-lbl").textContent = voiceRate.toFixed(1) + "x";
-  });
-
-  // Firebase config inside modal
-  document.getElementById("ms-toggle-fb-cfg").addEventListener("click", () => {
-    const box = document.getElementById("ms-fb-cfg-box");
-    const inp = document.getElementById("ms-fb-input");
-    inp.value = fbUrl;
-    box.style.display = box.style.display === "none" ? "block" : "none";
-  });
-  document.getElementById("ms-fb-save").addEventListener("click", () => {
-    fbUrl = document.getElementById("ms-fb-input").value.trim().replace(/\/+$/, "");
-    try { localStorage.setItem(FB_KEY, fbUrl); } catch(e) {}
-    syncFirebase(false);
-    pullFirebase();
-    document.getElementById("ms-fb-cfg-box").style.display = "none";
-  });
-
-  // Offline / PWA readiness & Install button
-  let deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", (e) => {
-    e.preventDefault();
-    deferredPrompt = e;
-    const pwaBtn = document.getElementById("ms-pwa-pill");
-    if (pwaBtn) pwaBtn.style.display = "inline-flex";
-  });
-  document.getElementById("ms-pwa-pill").addEventListener("click", async () => {
-    if (!deferredPrompt) return;
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch(e) {}
-    deferredPrompt = null;
-    document.getElementById("ms-pwa-pill").style.display = "none";
-  });
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.ready.then(() => {
-      const st = document.getElementById("ms-offline-status");
-      if (st) st.textContent = "✅ جاهز للعمل بدون إنترنت";
-    }).catch(()=>{});
-  }
-
-  updateUI();
-  syncFirebase(false);
-  pullFirebase();
-  setInterval(() => { syncFirebase(false); pullFirebase(); }, 25000);
-})();
-</script>
-<!-- END MOSTAFA UNIFIED SUITE WIDGET -->
-
-
-<!-- MOSTAFA POWER TOOLS v2 -->
-<style id="ms-pt-styles">
-  .ms-pt-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-  .ms-pt-tab { flex:1; background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid rgba(255,255,255,.15); border-radius:10px; padding:7px 10px; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
-  .ms-pt-tab.ms-pt-active { background:#38bdf8; color:#04131c; border-color:#38bdf8; }
-  #ms-pt-toast { position:fixed; bottom:70px; left:16px; z-index:99999; background:#062130; border:1.5px solid #38bdf8; color:#fff; padding:8px 14px; border-radius:12px; font-size:12.5px; font-weight:800; display:none; box-shadow:0 10px 25px rgba(0,0,0,.45); }
-</style>
-<div id="ms-pt-toast" class="ms-no-print"></div>
-
-<!-- Power Tools Modal -->
-<div id="ms-tools-modal" class="ms-modal-bg ms-no-print">
-  <div class="ms-modal" style="max-width:620px;">
-    <div class="ms-modal-head">
-      <h3 class="ms-modal-title">✨ أدوات إضافية — بوابة العمل المؤسسي</h3>
-      <button type="button" class="ms-close" data-pt-close="ms-tools-modal">✕</button>
-    </div>
     
-<div class="ms-pt-tabs">
-  <button type="button" class="ms-pt-tab ms-pt-active" data-pt="ngo-sitrep">📋 تقرير توزيع يومي</button>
-  <button type="button" class="ms-pt-tab" data-pt="ngo-forms">📑 نماذج إدارية A4</button>
-  <button type="button" class="ms-pt-tab" data-pt="ngo-calc">📦 حاسبة الطرود</button>
-  <button type="button" class="ms-pt-tab" data-pt="ngo-dedup">🔍 كاشف تكرار الهويات</button>
-  <button type="button" class="ms-pt-tab" data-pt="ngo-cash">💱 حاسبة السيولة</button>
-</div>
+    // =====================================================================
+    // v2: OFFLINE CENTER + GAZA PULSE (NEWS, STATS, CHARTS & CLUSTERS)
+    // =====================================================================
+    const GAZA_KPIS = [
+      { val: '~1.4M', cls: 'danger', arLbl: 'شخص (65% من السكان) في خيام ومآوٍ مؤقتة', enLbl: 'People (65% of Gaza) in tents/makeshift shelters', src: 'Shelter Cluster • Dec 2026' },
+      { val: '596', cls: 'warn', arLbl: 'موقع نزوح سُجّلت فيها تحذيرات طقس وفيضانات', enLbl: 'Displacement sites with weather/flood alerts', src: 'Site Mgmt Cluster • 2–10 Dec 2026' },
+      { val: '$2.10B', cls: 'blue', arLbl: 'إجمالي التمويل الإنساني المُبلَّغ عنه (2026)', enLbl: 'Total reported humanitarian funding (2026)', src: 'OCHA FTS • 20 Dec 2026' },
+      { val: '37.7%', cls: 'warn', arLbl: 'تغطية نداء الطوارئ ($1.53B من $4.06B)', enLbl: '2026 Flash Appeal coverage ($1.53B / $4.06B)', src: 'OCHA FTS • 20 Dec 2026' },
+      { val: '$143.7M', cls: 'danger', arLbl: 'فجوة تمويل الاستجابة الطارئة للمأوى الشتوي', enLbl: 'Winter emergency shelter funding shortfall', src: 'Shelter Cluster • Dec 2026' },
+      { val: '600+', cls: 'danger', arLbl: 'عامل إغاثة قُتلوا في غزة منذ أكتوبر 2023', enLbl: 'Aid workers killed in Gaza since Oct 2023', src: 'OCHA SitRep • 26 Nov 2026' },
+      { val: '374K', cls: '', arLbl: 'تدخل صحي أسبوعي في المتوسط خلال 2026', enLbl: 'Avg. weekly health interventions in 2026', src: 'Health Cluster • 1 Dec 2026' },
+      { val: '~29.5K', cls: 'warn', arLbl: 'طالب تعذّر التحاقهم بالدراسة بسبب الطقس', enLbl: 'Students unable to attend class (weather)', src: 'Education Cluster • 15 Dec 2026' }
+    ];
 
-<div id="pt-ngo-sitrep" class="ms-pt-pane">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-    <input id="ms-sr-org" class="ms-input" style="direction:rtl;" placeholder="اسم المؤسسة / المبادرة" />
-    <input id="ms-sr-loc" class="ms-input" style="direction:rtl;" placeholder="الموقع / المحافظة" />
-    <input id="ms-sr-type" class="ms-input" style="direction:rtl;" placeholder="نوع المساعدة (سلال غذائية، مياه...)" />
-    <input id="ms-sr-ben" type="number" class="ms-input" placeholder="عدد الأسر / المستفيدين" />
-    <input id="ms-sr-coord" class="ms-input" style="direction:rtl;" placeholder="اسم المنسق الميداني" />
-    <input id="ms-sr-date" type="date" class="ms-input" />
-  </div>
-  <textarea id="ms-sr-notes" rows="3" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="أبرز الملاحظات والتحديات الميدانية والتوصيات..."></textarea>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button type="button" class="ms-btn" id="ms-sr-word">📄 تنزيل تقرير Word</button>
-    <button type="button" class="ms-btn-sec" id="ms-sr-print">🖨️ طباعة / PDF</button>
-  </div>
-</div>
+    const GAZA_FUNDING_TREND = [
+      { year: '2016', val: 0.7 }, { year: '2017', val: 0.3 }, { year: '2018', val: 0.3 },
+      { year: '2019', val: 0.4 }, { year: '2020', val: 0.7 }, { year: '2021', val: 1.0 },
+      { year: '2022', val: 1.0 }, { year: '2023', val: 1.9 }, { year: '2024', val: 3.8 },
+      { year: '2025', val: 4.4 }, { year: '2026', val: 2.1 }
+    ];
 
-<div id="pt-ngo-forms" class="ms-pt-pane" style="display:none;">
-  <select id="ms-fm-kind" class="ms-input" style="direction:rtl;margin-bottom:8px;">
-    <option value="volunteer">عقد تطوع ميداني رسمي</option>
-    <option value="handover">محضر استلام وتسليم عهدة / مساعدات</option>
-    <option value="delegation">كتاب تفويض رسمي</option>
-    <option value="attendance">كشف حضور ورشة / تدريب (جدول 15 صفاً)</option>
-  </select>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-    <input id="ms-fm-org" class="ms-input" style="direction:rtl;" placeholder="اسم المؤسسة" />
-    <input id="ms-fm-person" class="ms-input" style="direction:rtl;" placeholder="اسم الشخص / المستلم / عنوان الورشة" />
-    <input id="ms-fm-id" class="ms-input" placeholder="رقم الهوية (اختياري)" />
-    <input id="ms-fm-date" type="date" class="ms-input" />
-  </div>
-  <textarea id="ms-fm-details" rows="2" class="ms-input" style="direction:rtl;margin-bottom:8px;" placeholder="تفاصيل إضافية (المهام / الأصناف / المكان)..."></textarea>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button type="button" class="ms-btn" id="ms-fm-word">📄 تنزيل النموذج Word</button>
-    <button type="button" class="ms-btn-sec" id="ms-fm-print">🖨️ طباعة A4 / PDF</button>
-  </div>
-</div>
+    const GAZA_UN_FUNDING = [
+      { name: 'برنامج الأغذية العالمي (WFP)', val: 334.9, pct: '16.0%', color: '#0f766e' },
+      { name: 'اليونيسف (UNICEF)', val: 163.3, pct: '7.8%', color: '#0284c7' },
+      { name: 'الأونروا (UNRWA)', val: 115.7, pct: '5.5%', color: '#2563eb' },
+      { name: 'صندوق الأمم المتحدة للسكان (UNFPA)', val: 21.2, pct: '1.0%', color: '#7c3aed' },
+      { name: 'منظمة الأغذية والزراعة (FAO)', val: 14.5, pct: '0.7%', color: '#059669' },
+      { name: 'المنظمة الدولية للهجرة (IOM)', val: 14.4, pct: '0.7%', color: '#0d9488' },
+      { name: 'تمويل متعدد عبر أوتشا (OCHA)', val: 11.0, pct: '0.5%', color: '#475569' }
+    ];
 
-<div id="pt-ngo-calc" class="ms-pt-pane" style="display:none;">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-    <input id="ms-pc-fam" type="number" class="ms-input" value="200" placeholder="عدد الأسر المستفيدة" />
-    <input id="ms-pc-unit" type="number" class="ms-input" value="35" placeholder="تكلفة الطرد الواحد ($)" />
-    <input id="ms-pc-rate" type="number" step="0.01" class="ms-input" value="3.65" placeholder="سعر صرف الدولار (شيكل)" />
-    <input id="ms-pc-log" type="number" class="ms-input" value="7" placeholder="نسبة اللوجستيات والنقل (%)" />
-  </div>
-  <div id="ms-pc-res" style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;font-size:13px;line-height:1.8;margin-bottom:8px;"></div>
-  <button type="button" class="ms-btn" id="ms-pc-csv">📊 تصدير الجدول Excel / CSV</button>
-</div>
+    const GAZA_PARTNER_FUNDING = [
+      { name: 'مساعدات الإمارات (UAE Aid)', val: 602.3, pct: '28.7%', color: '#0f4c5c' },
+      { name: 'منظمات دولية غير مسماة (سرية)', val: 131.8, pct: '6.3%', color: '#64748b' },
+      { name: 'المجلس النرويجي للاجئين (NRC)', val: 53.3, pct: '2.5%', color: '#d97706' },
+      { name: 'اللجنة الدولية للصليب الأحمر (ICRC)', val: 43.7, pct: '2.1%', color: '#dc2626' },
+      { name: 'أفراد ومؤسسات خاصة (Private)', val: 41.3, pct: '2.0%', color: '#059669' },
+      { name: 'الصليب الأحمر الهولندي', val: 32.1, pct: '1.5%', color: '#ea580c' },
+      { name: 'منظمة أكتد (ACTED)', val: 17.9, pct: '0.9%', color: '#0284c7' },
+      { name: 'المركز السعودي للثقافة والتراث', val: 13.8, pct: '0.7%', color: '#15803d' }
+    ];
 
-  </div>
+    const GAZA_GAPS = [
+      { pct: 37.7, color: '#2563eb', arLbl: 'تغطية نداء الطوارئ 2026', enLbl: '2026 Flash Appeal funded', note: 'OCHA FTS' },
+      { pct: 10.0, color: '#dc2626', arLbl: 'تغطية الحد الأدنى للمأوى الشتوي', enLbl: 'Min. winter shelter met', note: 'Shelter • Nov 2026' },
+      { pct: 4.0, color: '#991b1b', arLbl: 'تغطية احتياج الفرشات المتبقي', enLbl: 'Mattress needs covered', note: 'Shelter • Dec 2026' },
+      { pct: 12.6, color: '#d97706', arLbl: 'عينات مياه مطابقة بالمرافق الصحية', enLbl: 'Health water samples OK', note: 'WASH • Oct 2026' },
+      { pct: 22.0, color: '#7c3aed', arLbl: 'مبتورون حصلوا على أطراف صناعية', enLbl: 'Amputees w/ prosthetics', note: 'PCBS • May 2026' },
+      { pct: 67.0, color: '#b45309', arLbl: 'مواقع نزوح بلا قنوات تصريف ظاهرة', enLbl: 'Sites w/o visible drainage', note: 'Site Mgmt • 2026' }
+    ];
 
-<div id="pt-ngo-dedup" class="ms-pt-pane" style="display:none;">
-  <p style="font-size:12px;color:#cbd5e1;margin:0 0 8px 0;">الصق كشف الأسماء وأرقام الهويات (من إكسل أو واتساب — سطر لكل مستفيد) لاكتشاف التكرار تلقائياً بدون نت:</p>
-  <textarea id="ms-dd-in" rows="5" class="ms-input" style="direction:rtl;font-family:inherit;margin-bottom:8px;" placeholder="أحمد محمد علي   401234567&#10;سارة محمود حسن  409876543&#10;أحمد محمد علي   401234567"></textarea>
-  <button type="button" class="ms-btn" id="ms-dd-run" style="width:100%;margin-bottom:8px;">🔍 فحص وتنظيف الكشف الآن</button>
-  <div id="ms-dd-stats" style="font-size:12.5px;color:#7dd3fc;font-weight:700;margin-bottom:8px;"></div>
-  <div id="ms-dd-dups" style="max-height:110px;overflow-y:auto;font-size:12px;margin-bottom:8px;"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-    <button type="button" class="ms-btn" id="ms-dd-exp-clean">📊 تنزيل الكشف النظيف (CSV)</button>
-    <button type="button" class="ms-btn-sec" id="ms-dd-exp-dups">⚠️ تنزيل المكررات فقط (CSV)</button>
-  </div>
-</div>
+    const GAZA_CLUSTERS = [
+      { id: 'shelter', arTitle: 'المأوى والشتاء والمواد غير الغذائية', enTitle: 'Shelter & Winterization', badge: 'أولوية قصوى', badgeCls: 'danger', stats: [
+        'نحو 1.4 مليون شخص (65% من سكان غزة) يعيشون في خيام ومآوٍ مؤقتة (مجموعة المأوى، ديسمبر 2026).',
+        'فجوة تمويل الاستجابة الطارئة للمأوى الشتوي بلغت 143.7 مليون دولار.',
+        '167,300 خيمة في خط الإمداد خارج غزة، ونحو 4% فقط من احتياج الفرشات مغطى بالمخزون الحالي.',
+        '451 موقع نزوح عالي الخطورة للفيضانات تؤوي نحو 464,402 شخص (أوتشا، سبتمبر 2026).'
+      ], tip: 'عند إعداد مقترح شتوي، ركّز على تصريف المياه، العزل الحراري، وحزم الإصلاح السريع بدلاً من التوزيع المكرر للخيام فقط.' },
+      { id: 'food', arTitle: 'الأمن الغذائي والمطابخ والمخابز', enTitle: 'Food Security & Livelihoods', badge: 'استجابة يومية', badgeCls: '', stats: [
+        '228,000 أسرة (أكثر من 880,000 شخص) استلمت مساعدات غذائية خلال دورة أغسطس 2026.',
+        '650,000 إلى 726,000 وجبة ساخنة يومياً عبر 92–98 مطبخاً ميدانياً بالتعاون مع 23–25 شريكاً (أغسطس–سبتمبر 2026).',
+        '22–28 مخبزاً مدعوماً تنتج 90,000–100,000 ربطة خبز (2 كجم) يومياً بسعر 3 شيكل للمدعوم (ومجاناً لنحو 25–30% للمآوي).',
+        '18 مخبزاً خاصاً تعمل بنموذج الوقود المجاني لإنتاج أكثر من 68 طن خبز يومياً.'
+      ], tip: 'وثّق قوائم المستفيدين رقمياً بدون تكرار واعتمد نماذج التحويل المزدوج (طرود + وجبات ساخنة + قسائم).' },
+      { id: 'health', arTitle: 'الصحة والوقود والإصابات', enTitle: 'Health & Rehabilitation', badge: 'حرج جداً', badgeCls: 'danger', stats: [
+        '374,000 تدخل صحي أسبوعي في المتوسط خلال 2026، نصفها تقريباً عبر مراكز الرعاية الأولية (ديسمبر 2026).',
+        '26 مرفقاً صحياً على الأقل (بينها 4 مستشفيات تحويل كبرى) مهددة بنفاد الوقود خلال 7 أيام (ديسمبر 2026).',
+        'نحو 43,000 شخص (بينهم 10,000 طفل) أُصيبوا بإصابات مغيّرة للحياة بين أكتوبر 2023 وأبريل 2026 (WHO).',
+        '22% فقط من 2,277 حالة بتر مقيّمة حصلوا على أطراف صناعية حتى مايو 2026 (PCBS).'
+      ], tip: 'أي مشروع صحي حالياً يحظى بأعلى أولوية تمويلية عند إدراج خطة بديلة للوقود/الطاقة الشمسية وخدمات التأهيل.' },
+      { id: 'wash', arTitle: 'المياه والصرف الصحي والنظافة (WASH)', enTitle: 'WASH & Environment', badge: 'خطر بيئي', badgeCls: 'warn', stats: [
+        '12.6% فقط من عينات المياه المفحوصة في المرافق الصحية بأكتوبر 2026 طابقت المعايير المعتمدة.',
+        'أكثر من 99% من مساحة قطاع غزة تظهر مؤشرات تلوث بيئي محتمل وفق تقرير حديث لأوكسفام (ديسمبر 2026).',
+        'توزيع مستمر لمادة الكلور السائل، حاويات المياه، مستلزمات النظافة وحفاضات كبار السن، وأدوات جمع النفايات.'
+      ], tip: 'أضف مؤشرات جودة المياه (الكلور المتبقي الحر) وتأهيل الصرف الصحي كمحور إلزامي في تقييمات الأثر البيئي.' },
+      { id: 'protection', arTitle: 'الحماية والدعم النفسي (MHPSS & GBV)', enTitle: 'Protection & MHPSS', badge: 'نشط', badgeCls: 'blue', stats: [
+        'تقديم خدمات حماية مباشرة لأكثر من 5,000–11,131 شخصاً أسبوعياً/دورياً شملت الدعم النفسي الاجتماعي والإرشاد.',
+        'الوصول إلى 72,116 شخصاً بخدمات الوقاية والاستجابة للعنف القائم على النوع الاجتماعي في يوليو 2026.',
+        'تقارير عن لجوء بعض الأسر لآليات تكيّف ضارة كعمل الأطفال في بيع الشوارع والورش الميكانيكية (ديسمبر 2026).'
+      ], tip: 'اربط أي نشاط إغاثي بنظام إحالة آمن وخط ساخن للشكاوى (FCRM) وحماية من الاستغلال والانتهاك الجنسي (PSEA).' },
+      { id: 'education', arTitle: 'التعليم والمساحات الصديقة', enTitle: 'Education Cluster', badge: 'متأثر بالطقس', badgeCls: 'warn', stats: [
+        'نحو 29,500 طالب تعذّر التحاقهم بالصفوف الدراسية بسبب الأحوال الجوية السيئة (حتى 15 ديسمبر 2026).',
+        'نقص المواد الأساسية وأدوات الصيانة يبطئ عمليات الإصلاح ومقاومة الشتاء في مساحات التعلم المؤقتة.'
+      ], tip: 'صمّم خطط تعلم هجينة أوفلاين (كراسات مطبوعة + محتوى محمول) لاستمرارية التعليم أثناء المنخفضات.' },
+      { id: 'agriculture', arTitle: 'الزراعة وإعادة تأهيل سبل العيش', enTitle: 'Agriculture & FAO', badge: 'تعافٍ مبكر', badgeCls: '', stats: [
+        '121,000 شخص تمت تلبية احتياجهم السنوي من الخضروات عبر الإنتاج الزراعي المدعوم من الفاو حتى منتصف 2026.',
+        'يمكن الوصول إلى 284,000 شخص في حال السماح الكامل بدخول المدخلات الزراعية (FAO).'
+      ], tip: 'برامج الزراعة المنزلية والمدخلات السريعة تخفف الاعتماد طويل الأمد على المساعدات الغذائية.' },
+      { id: 'mine', arTitle: 'إزالة الألغام ومخلفات الحرب', enTitle: 'Mine Action', badge: 'سلامة ميدانية', badgeCls: 'danger', stats: [
+        '625 حادثة ذخائر متفجرة مسجّلة في غزة منذ أكتوبر 2023 حتى 30 أغسطس 2026 (283 وفاة و1,209 إصابة).',
+        'تنفيذ 173 تقييماً للخطر المتفجر وجلسات توعية وصلت إلى أكثر من 10,200 شخص في أسبوع واحد (أغسطس 2026).'
+      ], tip: 'قبل تشغيل أي فريق ميداني أو إزالة ركام، انسق مع شركاء Mine Action وضمّن تدريب مخاطر المتفجرات (EORE).' },
+      { id: 'logistics', arTitle: 'اللوجستيات والنقل المشترك', enTitle: 'Logistics Cluster', badge: 'عملياتي', badgeCls: 'blue', stats: [
+        'جمع 2,656 طبلية (Pallet) عبر خدمات النقل المشترك من كرم أبو سالم إلى مستودعات مؤقتة وإرسال 530 طبلية للشركاء (ديسمبر 2026).',
+        'انخفاض حجم الشحنات الجاهزة للإرسال بسبب قيود التمويل الإنساني.'
+      ], tip: 'استفد من التخزين والنقل المشترك (Common Transport) لتقليل التكاليف التشغيلية للمؤسسات الصغيرة.' }
+    ];
 
-<div id="pt-ngo-cash" class="ms-pt-pane" style="display:none;">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-    <input id="ms-cs-amt" type="number" class="ms-input" value="1000" placeholder="المبلغ الإجمالي ($)" />
-    <input id="ms-cs-fee" type="number" step="0.5" class="ms-input" value="15" placeholder="نسبة العمولة / السيولة (%)" />
-    <input id="ms-cs-rate" type="number" step="0.01" class="ms-input" value="3.65" placeholder="سعر صرف الدولار (شيكل)" />
-    <input id="ms-cs-ben" type="number" class="ms-input" value="50" placeholder="عدد المستفيدين (اختياري)" />
-  </div>
-  <div id="ms-cs-out" style="background:rgba(255,255,255,.06);border-radius:12px;padding:12px;font-size:13px;line-height:1.9;"></div>
-</div>
-</div>
+    const DEFAULT_GAZA_NEWS = [
+      { id: 'n-fts-dec20', cat: 'funding', date: '2026-12-20', source: 'OCHA FTS', url: 'https://fts.unocha.org/countries/171/summary/2026',
+        arTitle: 'تحديث التمويل الإنساني 2026: 2.10 مليار دولار وتغطية 37.7% فقط من نداء الطوارئ',
+        enTitle: '2026 Funding Snapshot: $2.10B Reported, 37.7% Flash Appeal Coverage',
+        arBody: 'سجّل نظام تتبع التمويل الإنساني (FTS) إجمالي 2.10 مليار دولار لعام 2026 (منها 1.53 مليار لنداء الطوارئ من أصل 4.06 مليار مطلوبة). تصدّرت مساعدات الإمارات ($602.3M) وبرنامج الأغذية العالمي ($334.9M) واليونيسف ($163.3M) والأونروا ($115.7M).' },
+      { id: 'n-ocha-dec17', cat: 'winter', date: '2026-12-17', source: 'OCHA SitRep', url: 'https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026',
+        arTitle: 'أمطار وفيضانات تضرب 596 موقع نزوح وتعطّل تعليم 29,500 طالب وسط فجوة مأوى 143.7 مليون دولار',
+        enTitle: 'Heavy Rain & Flooding Hit 596 Displacement Sites; $143.7M Winter Shelter Gap',
+        arBody: 'أفاد تقرير أوتشا أن 1.4 مليون شخص (65% من السكان) ما زالوا في خيام ومآوٍ مؤقتة، مع تغطية 4% فقط من احتياج الفرشات المتبقي. قدّمت آلية التوزيع المشتركة مساعدات طارئة لنحو 10,800 أسرة من أصل أكثر من 45,400 أسرة متضررة، كما ارتفعت أسعار غاز الطهي والديزل والبنزين بنسبة 33% و58% و8% عن فبراير 2026.' },
+      { id: 'n-ocha-dec10', cat: 'un', date: '2026-12-10', source: 'OCHA / WHO / PCBS', url: 'https://www.ochaopt.org/content/humanitarian-situation-report-10-december-2026',
+        arTitle: '510 مواقع نزوح متضررة من الطقس وتحديات حادة للأشخاص ذوي الإعاقة ومبتوري الأطراف',
+        enTitle: '510 Flood-Damaged Sites & Severe Barriers for Persons with Disabilities',
+        arBody: 'بين 2 و7 ديسمبر تضررت المآوي في 510 مواقع، فيما لا تتوفر قنوات تصريف ظاهرة في 67% من المواقع. وأشار التقرير إلى نحو 43,000 إصابة مغيّرة للحياة (بينهم 10,000 طفل) وحصول 22% فقط من 2,277 حالة بتر مقيّمة على أطراف صناعية.' },
+      { id: 'n-ocha-dec03', cat: 'un', date: '2026-12-03', source: 'OCHA / Health / WASH', url: 'https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026',
+        arTitle: '26 مرفقاً صحياً مهددة بنفاد الوقود وتغطية 10% فقط من الحد الأدنى للمأوى الشتوي',
+        enTitle: '26 Health Facilities Risk Running Out of Fuel; Only 10% Winter Shelter Met',
+        arBody: 'سُجل متوسط 374,000 تدخل صحي أسبوعياً في 2026، بينما أظهرت 12.6% فقط من عينات المياه بالمرافق الصحية مطابقة للمعايير، وأشار تقرير لأوكسفام إلى مؤشرات تلوث بيئي محتمل في أكثر من 99% من مساحة غزة.' },
+      { id: 'n-ocha-nov26', cat: 'un', date: '2026-11-26', source: 'OCHA SitRep', url: 'https://www.ochaopt.org/content/humanitarian-situation-report-26-november-2026',
+        arTitle: 'تجاوز عدد ضحايا العاملين في المجال الإنساني 600 عامل إغاثة منذ أكتوبر 2023',
+        enTitle: 'At Least 600 Aid Workers Killed in Gaza Since October 2023',
+        arBody: 'وثّقت أوتشا مقتل ما لا يقل عن 600 عامل إغاثة في قطاع غزة منذ أكتوبر 2023 (منهم 13 بعد الإعلان عن وقف إطلاق النار)، ما يبرز أهمية تعزيز بروتوكولات السلامة الميدانية والتنسيق.' },
+      { id: 'n-pngo-nov10', cat: 'civil', date: '2026-11-10', source: 'PNGO Portal', url: 'https://en.pngoportal.org/post/4163/Palestinian-NGOs-call-for-international-action-as-restrictions-threaten-civil-society',
+        arTitle: 'مؤتمر شبكة المنظمات الأهلية: أكثر من 140 منظمة محلية ودولية تطالب بحماية المجتمع المدني',
+        enTitle: '140+ Local & International NGOs Urge Action Against Restrictions on Civil Society',
+        arBody: 'عقدت شبكة المنظمات الأهلية الفلسطينية مؤتمراً بمشاركة أكثر من 140 منظمة لتسليط الضوء على الضغوط المالية والقيود المفروضة على العمل الإنساني والحقوقي، ودعت لتعزيز التضامن والعمل المشترك لحماية استقلال المؤسسات.' },
+      { id: 'n-pngo-nov07', cat: 'winter', date: '2026-11-07', source: 'PNGO', url: 'https://www.pngo.net/en/content/statements',
+        arTitle: 'نداء عاجل من PNGO للتدخل بعد اجتياح مياه الأمطار لمخيمات النازحين في غزة',
+        enTitle: 'PNGO Urges Immediate Intervention as Floodwaters Devastate Gaza Camps',
+        arBody: 'دعت شبكة المنظمات الأهلية الفلسطينية المجتمع الدولي إلى التحرك العاجل لإدخال مستلزمات الإيواء الشتوي ومعدات تصريف المياه ورفع القيود المفروضة على دخول الإمدادات الإنسانية.' },
+      { id: 'n-unrwa-sep10', cat: 'winter', date: '2026-09-10', source: 'UNISPAL / UNRWA', url: 'https://www.un.org/unispal/en/document/ngo-action-news-10-september-2026',
+        arTitle: 'الأونروا تحذر من فجوات كبيرة في جاهزية شتاء 2026–2027 بسبب نقص التمويل والقيود',
+        enTitle: 'UNRWA Warns of Major 2026–2027 Winter Preparedness Gaps',
+        arBody: 'أبلغت الأونروا عن عجز كبير في استعدادات شتاء 2026–2027 نتيجة تراجع التمويل والقيود على دخول المواد الحرجة للمأوى والبنية التحتية.' },
+      { id: 'n-voice-jan08', cat: 'legal', date: '2026-01-08', source: 'VOICE / INGOs', url: 'https://voiceeu.org/news/all-eyes-on-gaza-israel-bans-international-ngos-amid-deepening-humanitarian-crisis',
+        arTitle: 'قيود تسجيل المنظمات الدولية (INGOs): تحذير أوروبي من تأثيرها على أكثر من نصف المساعدات',
+        enTitle: 'INGO Registration Restrictions Threaten Over Half of Gaza Food & Shelter Aid',
+        arBody: 'حذّرت شبكة VOICE و53 منظمة دولية من أن إجراءات تقييد/إلغاء تسجيل المنظمات الدولية تهدد عمليات إغاثة كبرى، حيث تنفّذ المنظمات الدولية أكثر من نصف المساعدات الغذائية ونحو 60% من المستشفيات الميدانية و75% من أنشطة المأوى.' }
+    ];
 
-<!-- Backup / Restore Modal -->
-<div id="ms-backup-modal" class="ms-modal-bg ms-no-print">
-  <div class="ms-modal">
-    <div class="ms-modal-head">
-      <h3 class="ms-modal-title">💾 النسخ الاحتياطي واستعادة البيانات</h3>
-      <button type="button" class="ms-close" data-pt-close="ms-backup-modal">✕</button>
-    </div>
-    <p style="font-size:12.5px;color:#cbd5e1;margin:0 0 12px 0;">احفظ كل بياناتك المحفوظة في هذه المنصة بملف صغير على جوالك لاستعادتها لاحقاً على أي جهاز آخر.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="ms-btn" id="ms-bk-export">⬇ تنزيل نسخة احتياطية (.json)</button>
-      <label class="ms-btn-sec" style="cursor:pointer;">⬆ استعادة من ملف<input id="ms-bk-import" type="file" accept=".json" style="display:none;" /></label>
-    </div>
-  </div>
-</div>
-
-<script id="ms-power-tools-script">
-(function(){
-  if (window.__MS_POWER_TOOLS__) return;
-  window.__MS_POWER_TOOLS__ = true;
-  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/ngo.html";
-  const PLATFORM_KEY = "ngo";
-  const PLATFORM_NAME = "بوابة العمل المؤسسي";
-
-  function ptToast(msg) {
-    const t = document.getElementById("ms-pt-toast");
-    if (!t) return;
-    t.textContent = msg; t.style.display = "block";
-    clearTimeout(t._id); t._id = setTimeout(() => { t.style.display = "none"; }, 2600);
-  }
-  function copyStr(txt, msg) {
-    if (!txt) return;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(() => ptToast(msg)).catch(() => fbCopy(txt, msg));
-    } else fbCopy(txt, msg);
-  }
-  function fbCopy(txt, msg) {
-    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); ptToast(msg); } catch(e) {}
-    document.body.removeChild(ta);
-  }
-  function speakText(text) {
-    if (!("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = /[\u0600-\u06FF]/.test(text) ? "ar-SA" : "en-US";
-    window.speechSynthesis.speak(u);
-  }
-
-  // Open/Close modals
-  document.getElementById("ms-tools-pill").addEventListener("click", () => document.getElementById("ms-tools-modal").classList.add("ms-open"));
-  document.getElementById("ms-backup-pill").addEventListener("click", () => document.getElementById("ms-backup-modal").classList.add("ms-open"));
-  document.querySelectorAll("[data-pt-close]").forEach(b => b.addEventListener("click", () => document.getElementById(b.dataset.ptClose).classList.remove("ms-open")));
-
-  // Smart Share button (WhatsApp + Clipboard)
-  document.getElementById("ms-share-pill").addEventListener("click", () => {
-    const msg = `جرب ${PLATFORM_NAME} — مجانية 100% وتعمل بدون إنترنت (إعداد مصطفى الشافعي):\n${LIVE_URL}`;
-    copyStr(msg, "تم نسخ رسالة المشاركة بالرابط الكامل!");
-    if (navigator.share) {
-      navigator.share({ title: PLATFORM_NAME, text: msg, url: LIVE_URL }).catch(()=>{});
-    } else {
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    }
-  });
-
-  // Backup Export & Import
-  document.getElementById("ms-bk-export").addEventListener("click", () => {
-    const dump = {};
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); dump[k] = localStorage.getItem(k); } } catch(e) {}
-    const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `mostafa_${PLATFORM_KEY}_backup.json`; a.click();
-    ptToast("تم تنزيل النسخة الاحتياطية بنجاح!");
-  });
-  document.getElementById("ms-bk-import").addEventListener("change", (e) => {
-    const f = e.target.files && e.target.files[0]; if (!f) return;
-    const rd = new FileReader();
-    rd.onload = () => {
-      try {
-        const obj = JSON.parse(rd.result);
-        Object.entries(obj).forEach(([k, v]) => localStorage.setItem(k, String(v)));
-        ptToast("تمت استعادة البيانات! جارٍ تحديث الصفحة...");
-        setTimeout(() => location.reload(), 900);
-      } catch(err) { ptToast("ملف النسخة الاحتياطية غير صالح."); }
+    const GP_NEWS_CATS = {
+      all: { ar: 'الكل', en: 'All' },
+      winter: { ar: 'طوارئ وشتاء', en: 'Winter & Emergency' },
+      un: { ar: 'تقارير أممية', en: 'UN Reports' },
+      funding: { ar: 'تمويل ومانحون', en: 'Funding & Donors' },
+      civil: { ar: 'بيانات وشبكات أهلية', en: 'Civil Society' },
+      legal: { ar: 'قوانين وتسجيل', en: 'Registration & Law' },
+      saved: { ar: '⭐ محفوظاتي', en: '⭐ Saved' }
     };
-    rd.readAsText(f);
-  });
 
-  // Tabs inside Power Tools modal
-  document.querySelectorAll(".ms-pt-tab").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".ms-pt-tab").forEach(b => b.classList.remove("ms-pt-active"));
-      btn.classList.add("ms-pt-active");
-      document.querySelectorAll(".ms-pt-pane").forEach(p => p.style.display = "none");
-      const target = document.getElementById("pt-" + btn.dataset.pt);
-      if (target) target.style.display = "block";
+    const GP_CLUSTER_FILTERS = [
+      { id: 'all', ar: 'كل القطاعات', en: 'All Clusters' },
+      { id: 'shelter', ar: 'المأوى والشتاء', en: 'Shelter' },
+      { id: 'food', ar: 'الأمن الغذائي', en: 'Food Security' },
+      { id: 'health', ar: 'الصحة', en: 'Health' },
+      { id: 'wash', ar: 'المياه والصرف', en: 'WASH' },
+      { id: 'protection', ar: 'الحماية', en: 'Protection' },
+      { id: 'education', ar: 'التعليم', en: 'Education' },
+      { id: 'agriculture', ar: 'الزراعة', en: 'Agriculture' },
+      { id: 'mine', ar: 'الألغام', en: 'Mine Action' },
+      { id: 'logistics', ar: 'اللوجستيات', en: 'Logistics' }
+    ];
+
+    state.gpSub = 'news';
+    state.gpNewsCat = 'all';
+    state.gpNewsQuery = '';
+    state.gpClusterFilter = 'all';
+    state.customGazaNews = loadStorage('ngo_hub_gaza_custom_news_v2', []);
+    state.savedGazaNews = loadStorage('ngo_hub_gaza_saved_news_v2', []);
+    state.liteMode = loadStorage('ngo_hub_lite_mode_v2', false);
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
     });
-  });
 
-  
-  // === NGO Power Tools ===
-  function openDocHtml(title, bodyHtml, asWord) {
-    const full = `<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${title}</title><style>body{font-family:Arial,Tahoma,sans-serif;direction:rtl;padding:28px;color:#0f172a;line-height:1.8;}h1{color:#0b3b5b;border-bottom:2px solid #0ea5e9;padding-bottom:8px;font-size:20px;}table{width:100%;border-collapse:collapse;margin-top:14px;}th,td{border:1px solid #94a3b8;padding:8px;text-align:right;font-size:13px;}th{background:#e2e8f0;}</style></head><body>${bodyHtml}</body></html>`;
-    if (asWord) {
-      const blob = new Blob(['\ufeff', full], { type: 'application/msword' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = title + '.doc'; a.click();
-    } else {
-      const w = window.open('', '_blank'); if (w) { w.document.write(full); w.document.close(); setTimeout(() => w.print(), 300); }
+    function getAllGazaNews() {
+      return [...state.customGazaNews, ...DEFAULT_GAZA_NEWS].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     }
-  }
-  function buildSitrepHtml() {
-    const org = document.getElementById("ms-sr-org").value.trim() || "المؤسسة / المبادرة";
-    const loc = document.getElementById("ms-sr-loc").value.trim() || "قطاع غزة";
-    const typ = document.getElementById("ms-sr-type").value.trim() || "مساعدات إغاثية";
-    const ben = document.getElementById("ms-sr-ben").value || "0";
-    const crd = document.getElementById("ms-sr-coord").value.trim() || "—";
-    const dt = document.getElementById("ms-sr-date").value || new Date().toISOString().slice(0,10);
-    const notes = document.getElementById("ms-sr-notes").value.trim() || "تم التنفيذ بسلاسة وفق المعايير الميدانية.";
-    return `<h1>تقرير التوزيع والنشاط الميداني اليومي (SitRep)</h1>
-      <table><tr><th>المؤسسة / المبادرة</th><td>${org}</td><th>التاريخ</th><td>${dt}</td></tr>
-      <tr><th>الموقع / المحافظة</th><td>${loc}</td><th>المنسق الميداني</th><td>${crd}</td></tr>
-      <tr><th>نوع المساعدة / النشاط</th><td>${typ}</td><th>عدد الأسر / المستفيدين</th><td><strong>${ben}</strong></td></tr></table>
-      <h3>الملاحظات والتحديات والتوصيات:</h3><p>${notes.replace(/\n/g, '<br>')}</p>
-      <p style="margin-top:36px;">توقيع المنسق الميداني: ___________________ &nbsp;&nbsp;&nbsp; اعتماد الإدارة: ___________________</p>`;
-  }
-  document.getElementById("ms-sr-word").addEventListener("click", () => openDocHtml("تقرير_توزيع_ميداني", buildSitrepHtml(), true));
-  document.getElementById("ms-sr-print").addEventListener("click", () => openDocHtml("تقرير التوزيع الميداني", buildSitrepHtml(), false));
 
-  function buildFormHtml() {
-    const kind = document.getElementById("ms-fm-kind").value;
-    const org = document.getElementById("ms-fm-org").value.trim() || "اسم المؤسسة";
-    const per = document.getElementById("ms-fm-person").value.trim() || "الاسم / العنوان";
-    const pid = document.getElementById("ms-fm-id").value.trim() || "___________";
-    const dt = document.getElementById("ms-fm-date").value || new Date().toISOString().slice(0,10);
-    const det = document.getElementById("ms-fm-details").value.trim() || "—";
-    if (kind === "volunteer") return `<h1>اتفاقية / عقد تطوع ميداني — ${org}</h1><p>التاريخ: ${dt}</p><p>تم الاتفاق بين <strong>${org}</strong> (الطرف الأول) والمتطوع/ة <strong>${per}</strong> هوية رقم (${pid}) (الطرف الثاني) على التطوع في المهام التالية: ${det}، مع الالتزام التام بمدونة السلوك وحماية المستفيدين وسرية البيانات.</p><p style="margin-top:40px;">توقيع الطرف الأول: ______________ &nbsp;&nbsp; توقيع المتطوع: ______________</p>`;
-    if (kind === "handover") return `<h1>محضر استلام وتسليم رسمي — ${org}</h1><p>التاريخ: ${dt}</p><p>أقرّ أنا <strong>${per}</strong> (هوية: ${pid}) باستلام العهدة / الأصناف التالية بحالة سليمة: ${det}.</p><p style="margin-top:40px;">توقيع المسلّم: ______________ &nbsp;&nbsp; توقيع المستلم: ______________</p>`;
-    if (kind === "delegation") return `<h1>كتاب تفويض رسمي — ${org}</h1><p>التاريخ: ${dt}</p><p>نفوض نحن إدارة <strong>${org}</strong> السيد/ة <strong>${per}</strong> (هوية: ${pid}) بتمثيلنا ومتابعة الإجراءات التالية: ${det}.</p><p style="margin-top:40px;">ختم وتوقيع المدير: ______________</p>`;
-    let rows = ""; for (let i = 1; i <= 15; i++) rows += `<tr><td>${i}</td><td></td><td></td><td></td><td></td></tr>`;
-    return `<h1>كشف حضور ورشة / تدريب — ${org}</h1><p>العنوان: <strong>${per}</strong> | التاريخ: ${dt} | ملاحظات: ${det}</p><table><tr><th>م</th><th>الاسم الرباعي</th><th>رقم الهوية</th><th>رقم الجوال</th><th>التوقيع</th></tr>${rows}</table>`;
-  }
-  document.getElementById("ms-fm-word").addEventListener("click", () => openDocHtml("نموذج_اداري_رسمي", buildFormHtml(), true));
-  document.getElementById("ms-fm-print").addEventListener("click", () => openDocHtml("نموذج إداري رسمي", buildFormHtml(), false));
-
-  function calcParcels() {
-    const f = Number(document.getElementById("ms-pc-fam").value) || 0;
-    const u = Number(document.getElementById("ms-pc-unit").value) || 0;
-    const r = Number(document.getElementById("ms-pc-rate").value) || 3.65;
-    const l = Number(document.getElementById("ms-pc-log").value) || 0;
-    const sub = f * u;
-    const logUsd = sub * (l / 100);
-    const totUsd = sub + logUsd;
-    const totIls = totUsd * r;
-    const perFam = f > 0 ? totUsd / f : 0;
-    document.getElementById("ms-pc-res").innerHTML =
-      `📦 تكلفة الطرود الصافية: <strong>$${sub.toFixed(2)}</strong><br>` +
-      `🚚 المصاريف اللوجستية (${l}%): <strong>$${logUsd.toFixed(2)}</strong><br>` +
-      `💵 الإجمالي بالدولار: <strong style="color:#7dd3fc;">$${totUsd.toFixed(2)}</strong><br>` +
-      `🪙 الإجمالي بالشيكل: <strong style="color:#fde68a;">₪${totIls.toFixed(2)}</strong> &nbsp;|&nbsp; تكلفة الأسرة الشاملة: <strong>$${perFam.toFixed(2)}</strong>`;
-    return { f, u, r, l, sub, logUsd, totUsd, totIls, perFam };
-  }
-  ["ms-pc-fam","ms-pc-unit","ms-pc-rate","ms-pc-log"].forEach(id => document.getElementById(id).addEventListener("input", calcParcels));
-  calcParcels();
-  document.getElementById("ms-pc-csv").addEventListener("click", () => {
-    const c = calcParcels();
-    const csv = '\uFEFFالبند,القيمة\nعدد الأسر,'+c.f+'\nتكلفة الطرد ($),'+c.u+'\nتكلفة الطرود ($),'+c.sub.toFixed(2)+'\nاللوجستيات ($),'+c.logUsd.toFixed(2)+'\nالإجمالي ($),'+c.totUsd.toFixed(2)+'\nالإجمالي (شيكل),'+c.totIls.toFixed(2);
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8;'})); a.download = 'parcels_budget.csv'; a.click();
-  });
-
-
-// === GAZA PRO INJECTED ===
-
-  // === NGO Gaza Pro Tools (ID Deduplicator + Cash/Liquidity Calculator) ===
-  let ddClean = [], ddDups = [];
-  document.getElementById("ms-dd-run").addEventListener("click", () => {
-    const raw = document.getElementById("ms-dd-in").value.trim();
-    if (!raw) { ptToast("الصق قائمة الأسماء والهويات أولاً."); return; }
-    const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const seen = new Map();
-    ddClean = []; ddDups = [];
-    lines.forEach((line, idx) => {
-      const idMatch = line.match(/\b\d{8,10}\b/);
-      const id = idMatch ? idMatch[0] : ("ROW_" + idx);
-      const name = line.replace(id, "").replace(/[\t,;|-]+/g, " ").trim() || "بدون اسم";
-      if (seen.has(id)) {
-        ddDups.push({ name, id, first: seen.get(id) });
-      } else {
-        seen.set(id, name);
-        ddClean.push({ name, id: idMatch ? id : "غير محدد" });
-      }
-    });
-    document.getElementById("ms-dd-stats").textContent = `الإجمالي: ${lines.length} | مستفيدون فريدون: ${ddClean.length} | حالات تكرار: ${ddDups.length}`;
-    const dbox = document.getElementById("ms-dd-dups");
-    dbox.innerHTML = ddDups.length
-      ? ddDups.map(d => `<div class="ms-v-row" style="border-color:#f59e0b;"><span>⚠️ مكرر: <strong>${d.name}</strong></span><span style="color:#fde68a;">هوية: ${d.id}</span></div>`).join("")
-      : '<div style="color:#34d399;font-weight:700;">✅ ممتاز! لا يوجد أي أرقام هويات مكررة في الكشف.</div>';
-  });
-  document.getElementById("ms-dd-exp-clean").addEventListener("click", () => {
-    if (!ddClean.length) { ptToast("افحص الكشف أولاً."); return; }
-    const csv = '\uFEFFم,الاسم,رقم الهوية\n' + ddClean.map((r, i) => `${i+1},"${r.name.replace(/"/g,'')}",${r.id}`).join('\n');
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"})); a.download = "clean_beneficiaries.csv"; a.click();
-    ptToast("تم تنزيل الكشف النظيف!");
-  });
-  document.getElementById("ms-dd-exp-dups").addEventListener("click", () => {
-    if (!ddDups.length) { ptToast("لا توجد مكررات لتنزيلها."); return; }
-    const csv = '\uFEFFالاسم المكرر,رقم الهوية,الاسم الأول المسجل\n' + ddDups.map(r => `"${r.name.replace(/"/g,'')}",${r.id},"${r.first.replace(/"/g,'')}"`).join('\n');
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8;"})); a.download = "duplicate_ids_report.csv"; a.click();
-    ptToast("تم تنزيل تقرير المكررات!");
-  });
-
-  function calcCash() {
-    const amt = Number(document.getElementById("ms-cs-amt").value) || 0;
-    const feePct = Number(document.getElementById("ms-cs-fee").value) || 0;
-    const rate = Number(document.getElementById("ms-cs-rate").value) || 3.65;
-    const ben = Number(document.getElementById("ms-cs-ben").value) || 0;
-    const feeUsd = amt * (feePct / 100);
-    const netUsd = amt - feeUsd;
-    const netIls = netUsd * rate;
-    const grossForNet = feePct < 100 ? (amt / (1 - feePct / 100)) : 0;
-    const perBen = ben > 0 ? (netIls / ben) : 0;
-    document.getElementById("ms-cs-out").innerHTML =
-      `💸 قيمة العمولة (${feePct}%): <strong style="color:#fda4af;">$${feeUsd.toFixed(2)}</strong><br>` +
-      `💵 الصافي المستلم بالدولار: <strong style="color:#7dd3fc;">$${netUsd.toFixed(2)}</strong><br>` +
-      `🪙 الصافي المستلم بالشيكل: <strong style="color:#fde68a;">₪${netIls.toFixed(2)}</strong><br>` +
-      (ben > 0 ? `👤 نصيب المستفيد الواحد: <strong>₪${perBen.toFixed(1)}</strong> ($${(netUsd/ben).toFixed(2)})<br>` : "") +
-      `📌 لتستلم صافي $${amt.toFixed(0)} تحتاج تحويل: <strong>$${grossForNet.toFixed(2)}</strong>`;
-  }
-  ["ms-cs-amt","ms-cs-fee","ms-cs-rate","ms-cs-ben"].forEach(id => document.getElementById(id).addEventListener("input", calcCash));
-  calcCash();
-
-})();
-</script>
-<!-- END MOSTAFA POWER TOOLS v2 -->
-
-
-<!-- MOSTAFA ARTICLES HUB v1 -->
-<div id="ms-articles-modal" class="ms-modal-bg ms-no-print">
-  <div class="ms-modal" style="max-width:650px;">
-    <div class="ms-modal-head">
-      <h3 class="ms-modal-title">📖 مقالات عملية وحالات نجاح — بوابة العمل المؤسسي</h3>
-      <button type="button" class="ms-close" id="ms-art-close">✕</button>
-    </div>
-    <div id="ms-art-list"></div>
-    <div id="ms-art-reader" style="display:none;">
-      <button type="button" class="ms-btn-sec" id="ms-art-back" style="margin-bottom:10px;">→ العودة لقائمة المقالات</button>
-      <div style="font-size:11.5px;color:#38bdf8;font-weight:800;margin-bottom:4px;" id="ms-art-meta"></div>
-      <h4 style="font-size:16px;font-weight:900;color:#fff;margin:0 0 10px 0;line-height:1.5;" id="ms-art-title"></h4>
-      <div id="ms-art-body" style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;font-size:13.5px;line-height:1.85;color:#e2e8f0;white-space:pre-line;margin-bottom:12px;"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="ms-btn" id="ms-art-speak">🔊 استمع للمقال</button>
-        <button type="button" class="ms-btn-sec" id="ms-art-share">📤 شارك المقال</button>
-      </div>
-    </div>
-    <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-      <span style="font-size:12px;color:#cbd5e1;">هل استفدت من المنصة؟ شارك قصة نجاحك لتُنشر وتُلهم غيرك!</span>
-      <a id="ms-art-submit-story" href="#" target="_blank" rel="noopener" class="ms-btn" style="text-decoration:none;">🌟 أرسل قصة نجاحك (واتساب)</a>
-    </div>
-  </div>
-</div>
-
-<script id="ms-articles-script">
-(function(){
-  if (window.__MS_ARTICLES_LOADED__) return;
-  window.__MS_ARTICLES_LOADED__ = true;
-  const ARTICLES = [{"title": "كيف تمنع تكرار المستفيدين وتُخرج كشف توزيع احترافي بدون إنترنت؟", "tag": "العمل الميداني والتوزيع", "read": "دقيقتان", "body": "تكرار أرقام الهويات في كشوفات التوزيع من أكثر المشاكل التي تسبب إحراجاً للمنسقين وملاحظات سلبية من المانحين. ومع العمل الميداني السريع عبر مجموعات واتساب، يصعب اكتشاف التكرار بالعين المجردة.\n\nالتطبيق العملي عبر بوابة العمل المؤسسي:\n1) انسخ قائمة الأسماء وأرقام الهويات من إكسل أو واتساب والصقها في أداة «كاشف تكرار الهويات» داخل زر (✨ أدوات).\n2) بضغطة واحدة تحصل على العدد الصافي للمستفيدين الفريدين، وتقرير مستقل بالمكررات فقط للمراجعة.\n3) نزّل الكشف النظيف بصيغة Excel/CSV وأرفقه بتقرير التوزيع اليومي (SitRep).\n\nحالة عملية: فريق مبادرة شبابية في جنوب قطاع غزة استخدم الكاشف قبل توزيع 400 طرد غذائي، فاكتشف 27 رقم هوية مكرراً خلال ثوانٍ، مما أتاح توجيه الـ 27 طرداً لأسر جديدة مستحقة ورفع ثقة المانح بالجمعية."}, {"title": "الدليل العملي لتحليل العروض ومحضر الترسية (CBA) لتجنب ملاحظات التدقيق", "tag": "المشتريات والحوكمة", "read": "دقيقتان", "body": "عند المراجعة المالية (Audit) لمشاريع المؤسسات، يركّز المدقق على اكتمال «سلسلة المشتريات»: طلب الشراء، 3 عروض أسعار متكافئة المواصفات، محضر تحليل العروض والترسية (CBA)، أمر الشراء، ومحضر الاستلام (GRN).\n\nحالة عملية: جمعية محلية كانت تتأخر أياماً في تجهيز جداول مقارنة الموردين يدوياً؛ ومع استخدام أداة تحليل العروض (CBA) وحاسبة الميزانيات والسيولة المدمجة في البوابة، أصبح الفريق ينجز محضر الترسية الاحترافي ومطابقة الدولار والشيكل في أقل من 10 دقائق دون أخطاء حسابية."}, {"title": "كيف تجهّز مبادرتك الشبابية أو جمعيتك للحصول على أول تمويل أو شراكة؟", "tag": "تطوير المؤسسات", "read": "دقيقتان", "body": "المانحون والشركاء الدوليون يقيّمون جدية المبادرة من أول 3 مستندات تصلهم:\n1) مراسلات رسمية بترويسة موحدة وهوية بصرية واضحة (يمكنك تصميمها مجاناً من استوديو الترويسة والهوية CMYK في البوابة).\n2) مقترح مشروع منظم يحتوي على مشكلة واضحة، أهداف قابلة للقياس، ميزانية شفافة، وجدول مؤشرات (ITT).\n3) آلية مساءلة واضحة (سجل شكاوى FCRM ونماذج استلام وتسليم موقّعة).\n\nحالة عملية: مبادرة تعليمية وإغاثية استعانت بنماذج البوابة (الترويسة + عقد التطوع + تقرير التوزيع اليومي) لتقديم ملف تعريفي متكامل لإحدى المؤسسات الشريكة، فنجحت في الحصول على دعم لتوسيع نشاطها الميداني."}];
-  const LIVE_URL = "https://mostanid222-design.github.io/mostafa-ats-cv/ngo.html";
-  const LABEL = "بوابة العمل المؤسسي";
-  let currentIdx = 0;
-
-  const modal = document.getElementById("ms-articles-modal");
-  const listEl = document.getElementById("ms-art-list");
-  const readerEl = document.getElementById("ms-art-reader");
-
-  document.getElementById("ms-art-submit-story").href =
-    "https://wa.me/970599179811?text=" + encodeURIComponent("مرحباً أ. مصطفى، أرغب بمشاركة قصة نجاحي وتجربتي مع " + LABEL + " لتُنشر في قسم المقالات:");
-
-  function showList() {
-    readerEl.style.display = "none";
-    listEl.style.display = "block";
-    listEl.innerHTML = ARTICLES.map((a, i) => `
-      <div class="ms-v-row" style="cursor:pointer;align-items:flex-start;flex-direction:column;gap:5px;" data-art-i="${i}">
-        <div style="display:flex;justify-content:space-between;width:100%;font-size:11px;color:#38bdf8;font-weight:800;">
-          <span>📌 ${a.tag}</span><span>⏱ قراءة ${a.read}</span>
+    function renderDirectoryLiveStrip() {
+      const strip = document.getElementById('dir-live-strip');
+      if (!strip) return;
+      const total = state.orgs.length;
+      const active = state.orgs.filter(o => o.status !== 'closed' && o.status !== 'restricted').length;
+      const closed = total - active;
+      const intl = state.orgs.filter(o => o.category === 'international').length;
+      const local = state.orgs.filter(o => o.category === 'local').length;
+      const coop = state.orgs.filter(o => o.category === 'cooperative' || o.category === 'coop').length;
+      const youth = state.orgs.filter(o => o.category === 'youth').length;
+      const isEn = state.lang === 'en';
+      strip.innerHTML = `
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="dir-stat-pill" style="background:var(--brand-50); color:var(--brand-800); border:1px solid var(--brand-100);">🏛️ ${isEn ? 'Total' : 'الإجمالي'}: ${total}</span>
+          <span class="dir-stat-pill" style="background:#ecfdf5; color:#065f46;">● ${isEn ? 'Active' : 'فاعلة'}: ${active}</span>
+          ${closed > 0 ? `<span class="dir-stat-pill" style="background:#fef2f2; color:#991b1b;">● ${isEn ? 'Closed/Restricted' : 'مقيدة/مغلقة'}: ${closed}</span>` : ''}
+          <span class="dir-stat-pill">${isEn ? 'Intl' : 'دولية'}: ${intl}</span>
+          <span class="dir-stat-pill">${isEn ? 'Local' : 'محلية'}: ${local}</span>
+          <span class="dir-stat-pill">${isEn ? 'Co-ops' : 'تعاونية'}: ${coop}</span>
+          <span class="dir-stat-pill">${isEn ? 'Youth' : 'شبابية'}: ${youth}</span>
         </div>
-        <div style="font-size:14px;font-weight:800;color:#fff;line-height:1.5;">${a.title}</div>
-        <div style="font-size:12px;color:#94a3b8;">${a.body.slice(0, 95)}...</div>
-      </div>`).join("");
-    listEl.querySelectorAll("[data-art-i]").forEach(el => {
-      el.addEventListener("click", () => openArticle(Number(el.dataset.artI)));
-    });
-  }
-
-  function openArticle(idx) {
-    currentIdx = idx;
-    const a = ARTICLES[idx];
-    if (!a) return;
-    listEl.style.display = "none";
-    readerEl.style.display = "block";
-    document.getElementById("ms-art-meta").textContent = `📌 ${a.tag} • ⏱ وقت القراءة: ${a.read}`;
-    document.getElementById("ms-art-title").textContent = a.title;
-    document.getElementById("ms-art-body").textContent = a.body;
-  }
-
-  document.getElementById("ms-articles-pill").addEventListener("click", () => {
-    showList();
-    modal.classList.add("ms-open");
-  });
-  document.getElementById("ms-art-close").addEventListener("click", () => {
-    modal.classList.remove("ms-open");
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  });
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) {
-      modal.classList.remove("ms-open");
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        <button type="button" class="gp-mini-btn" onclick="switchTab('gaza-pulse')" style="background:#0f4c5c; color:#fff; border-color:#0f4c5c;">📊 ${isEn ? 'Gaza Stats & News' : 'أخبار وإحصائيات غزة ←'}</button>
+      `;
     }
-  });
-  document.getElementById("ms-art-back").addEventListener("click", () => {
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    showList();
-  });
-  document.getElementById("ms-art-speak").addEventListener("click", () => {
-    const a = ARTICLES[currentIdx];
-    if (!a || !("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(a.title + ". " + a.body);
-    u.lang = "ar-SA";
-    window.speechSynthesis.speak(u);
-  });
-  document.getElementById("ms-art-share").addEventListener("click", () => {
-    const a = ARTICLES[currentIdx];
-    if (!a) return;
-    const msg = `📖 مقال مفيد من ${LABEL}:\n*${a.title}*\n\nاقرأ المقال الكامل وجرّب الأدوات المجانية بدون نت:\n${LIVE_URL}`;
-    if (navigator.share) navigator.share({ title: a.title, text: msg, url: LIVE_URL }).catch(()=>{});
-    else window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-  });
-})();
-</script>
-<!-- END MOSTAFA ARTICLES HUB v1 -->
 
+    function renderGazaKpis() {
+      const el = document.getElementById('gp-kpi-grid');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      el.innerHTML = GAZA_KPIS.map(k => `
+        <div class="gp-kpi-card ${k.cls}">
+          <div class="gp-kpi-val">${escapeHtml(k.val)}</div>
+          <div class="gp-kpi-lbl">${escapeHtml(isEn ? k.enLbl : k.arLbl)}</div>
+          <div class="gp-kpi-src">📌 ${escapeHtml(k.src)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGazaNewsFilters() {
+      const el = document.getElementById('gp-news-filters');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      el.innerHTML = Object.keys(GP_NEWS_CATS).map(k => `
+        <button type="button" class="gp-chip ${state.gpNewsCat === k ? 'active' : ''}" data-gcat="${k}">
+          ${escapeHtml(isEn ? GP_NEWS_CATS[k].en : GP_NEWS_CATS[k].ar)}
+        </button>
+      `).join('');
+      el.querySelectorAll('.gp-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gpNewsCat = btn.dataset.gcat;
+          renderGazaNewsFilters();
+          renderGazaNewsList();
+        });
+      });
+    }
+
+    function renderGazaNewsList() {
+      const el = document.getElementById('gp-news-list');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      const q = (state.gpNewsQuery || '').trim().toLowerCase();
+      let items = getAllGazaNews().filter(n => {
+        if (state.gpNewsCat === 'saved' && !state.savedGazaNews.includes(n.id)) return false;
+        if (state.gpNewsCat !== 'all' && state.gpNewsCat !== 'saved' && n.cat !== state.gpNewsCat) return false;
+        if (q) {
+          const hay = `${n.arTitle} ${n.enTitle || ''} ${n.arBody} ${n.source || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      if (!items.length) {
+        el.innerHTML = `<div class="gp-card" style="grid-column:1/-1; text-align:center; color:var(--slate-500);">${isEn ? 'No matching updates found.' : 'لا توجد تحديثات مطابقة للبحث أو التصنيف المختار.'}</div>`;
+        return;
+      }
+      el.innerHTML = items.map(n => {
+        const isSaved = state.savedGazaNews.includes(n.id);
+        const catInfo = GP_NEWS_CATS[n.cat] || GP_NEWS_CATS.un;
+        const tagCls = n.cat === 'winter' ? 'danger' : (n.cat === 'funding' ? 'blue' : (n.cat === 'legal' ? 'warn' : ''));
+        const title = isEn && n.enTitle ? n.enTitle : n.arTitle;
+        const body = n.arBody;
+        return `
+          <article class="gp-card">
+            <div class="gp-card-head">
+              <span class="gp-tag ${tagCls}">${escapeHtml(isEn ? catInfo.en : catInfo.ar)}${n.custom ? ' • محلي' : ''}</span>
+              <span class="gp-date">📅 ${escapeHtml(n.date)}</span>
+            </div>
+            <h4>${escapeHtml(title)}</h4>
+            <p>${escapeHtml(body)}</p>
+            <div class="gp-card-foot">
+              <span style="font-size:11px; font-weight:700; color:var(--slate-500);">📎 ${escapeHtml(n.source || '')}</span>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" class="gp-mini-btn ${isSaved ? 'saved' : ''}" data-save-news="${escapeHtml(n.id)}">${isSaved ? '⭐' : '☆'} ${isSaved ? (isEn ? 'Saved' : 'محفوظ') : (isEn ? 'Save' : 'حفظ')}</button>
+                <button type="button" class="gp-mini-btn" data-copy-news="${escapeHtml(n.id)}">📋 ${isEn ? 'Copy' : 'نسخ'}</button>
+                ${n.url ? `<a href="${escapeHtml(n.url)}" target="_blank" rel="noopener noreferrer" class="gp-mini-btn">🔗 ${isEn ? 'Source' : 'المصدر'}</a>` : ''}
+                ${n.custom ? `<button type="button" class="gp-mini-btn" style="color:#dc2626;" data-del-news="${escapeHtml(n.id)}">🗑️</button>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      el.querySelectorAll('[data-save-news]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.saveNews;
+          if (state.savedGazaNews.includes(id)) state.savedGazaNews = state.savedGazaNews.filter(x => x !== id);
+          else state.savedGazaNews.push(id);
+          saveStorage('ngo_hub_gaza_saved_news_v2', state.savedGazaNews);
+          renderGazaNewsList();
+        });
+      });
+      el.querySelectorAll('[data-copy-news]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = getAllGazaNews().find(x => x.id === btn.dataset.copyNews);
+          if (item) copyText(`📌 ${item.arTitle} (${item.date})\n${item.arBody}\nالمصدر: ${item.source}${item.url ? '\n' + item.url : ''}`, 'تم نسخ التحديث للمشاركة!');
+        });
+      });
+      el.querySelectorAll('[data-del-news]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.customGazaNews = state.customGazaNews.filter(x => x.id !== btn.dataset.delNews);
+          saveStorage('ngo_hub_gaza_custom_news_v2', state.customGazaNews);
+          renderGazaNewsList();
+          renderInternalPlatformStats();
+          showToast('تم حذف التحديث المحلي');
+        });
+      });
+    }
+
+    function renderFundingTrendSvg() {
+      const container = document.getElementById('gp-svg-funding-trend');
+      if (!container) return;
+      const w = 520, h = 230, padL = 36, padR = 14, padT = 18, padB = 34;
+      const innerW = w - padL - padR, innerH = h - padT - padB;
+      const maxV = 5.0;
+      const bw = innerW / GAZA_FUNDING_TREND.length;
+      const gridLines = [0, 1, 2, 3, 4, 5].map(v => {
+        const y = padT + innerH - (v / maxV) * innerH;
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748b">${v}B</text>`;
+      }).join('');
+      const bars = GAZA_FUNDING_TREND.map((d, i) => {
+        const bh = Math.max(4, (d.val / maxV) * innerH);
+        const x = padL + i * bw + bw * 0.18;
+        const y = padT + innerH - bh;
+        const fill = d.year === '2026' ? '#d97706' : (d.year === '2025' || d.year === '2024' ? '#0f4c5c' : '#0d9488');
+        return `<g class="svg-bar-grp" data-tip="${d.year}: $${d.val.toFixed(1)}B" style="cursor:pointer;">
+          <rect x="${x}" y="${y}" width="${bw * 0.64}" height="${bh}" rx="4" fill="${fill}"></rect>
+          <text x="${x + bw * 0.32}" y="${y - 4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${d.val}</text>
+          <text x="${x + bw * 0.32}" y="${h - 12}" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">${d.year}</text>
+        </g>`;
+      }).join('');
+      container.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="Funding Trend 2016 to 2026">${gridLines}${bars}</svg>`;
+      const tip = document.getElementById('gp-svg-tooltip');
+      container.querySelectorAll('.svg-bar-grp').forEach(g => {
+        g.addEventListener('mouseenter', (ev) => {
+          tip.textContent = `OCHA FTS — ${g.dataset.tip}`;
+          tip.classList.remove('hidden');
+        });
+        g.addEventListener('mousemove', (ev) => {
+          tip.style.left = (ev.clientX + 12) + 'px';
+          tip.style.top = (ev.clientY - 28) + 'px';
+        });
+        g.addEventListener('mouseleave', () => tip.classList.add('hidden'));
+      });
+    }
+
+    function renderHBars(containerId, items, unit) {
+      const el = document.getElementById(containerId);
+      if (!el || !items.length) return;
+      const maxVal = Math.max(...items.map(i => i.val), 1);
+      el.innerHTML = items.map(i => {
+        const w = Math.max(2, (i.val / maxVal) * 100);
+        return `
+          <div class="gp-hbar-row">
+            <div class="gp-hbar-meta">
+              <span>${escapeHtml(i.name)}</span>
+              <span dir="ltr">${escapeHtml(unit === '$' ? `$${i.val.toFixed(1)}M` : `${i.val}`)}${i.pct ? ` (${i.pct})` : ''}</span>
+            </div>
+            <div class="gp-hbar-track">
+              <div class="gp-hbar-fill" style="width:${w}%; background:${i.color || '#0f766e'};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGauges() {
+      const el = document.getElementById('gp-gauges-grid');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      el.innerHTML = GAZA_GAPS.map(g => {
+        const deg = Math.round((g.pct / 100) * 360);
+        return `
+          <div class="gp-gauge-item">
+            <div style="width:60px; height:60px; border-radius:50%; margin:0 auto; background:conic-gradient(${g.color} ${deg}deg, #e2e8f0 ${deg}deg); display:flex; align-items:center; justify-content:center;">
+              <div style="width:44px; height:44px; border-radius:50%; background:#f8fafc; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:${g.color}; direction:ltr;">${g.pct}%</div>
+            </div>
+            <div class="gp-gauge-lbl" style="margin-top:6px;">${escapeHtml(isEn ? g.enLbl : g.arLbl)}</div>
+            <div class="gp-gauge-note">${escapeHtml(g.note)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderClusterFilters() {
+      const el = document.getElementById('gp-cluster-filters');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      el.innerHTML = GP_CLUSTER_FILTERS.map(f => `
+        <button type="button" class="gp-chip ${state.gpClusterFilter === f.id ? 'active' : ''}" data-cf="${f.id}">
+          ${escapeHtml(isEn ? f.en : f.ar)}
+        </button>
+      `).join('');
+      el.querySelectorAll('.gp-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gpClusterFilter = btn.dataset.cf;
+          renderClusterFilters();
+          renderClusterGrid();
+        });
+      });
+    }
+
+    function renderClusterGrid() {
+      const el = document.getElementById('gp-cluster-grid');
+      if (!el) return;
+      const isEn = state.lang === 'en';
+      const items = state.gpClusterFilter === 'all' ? GAZA_CLUSTERS : GAZA_CLUSTERS.filter(c => c.id === state.gpClusterFilter);
+      el.innerHTML = items.map(c => `
+        <div class="gp-card">
+          <div class="gp-card-head">
+            <h4 style="margin:0;">${escapeHtml(isEn ? c.enTitle : c.arTitle)}</h4>
+            <span class="gp-tag ${c.badgeCls}">${escapeHtml(c.badge)}</span>
+          </div>
+          <ul class="gp-stat-list">
+            ${c.stats.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ul>
+          <div class="gp-tip">💡 ${escapeHtml(c.tip)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderInternalPlatformStats() {
+      const kpiEl = document.getElementById('gp-internal-kpis');
+      if (!kpiEl) return;
+      const total = state.orgs.length;
+      const active = state.orgs.filter(o => o.status !== 'closed' && o.status !== 'restricted').length;
+      const jobsCount = typeof JOB_TITLES !== 'undefined' ? JOB_TITLES.length : 0;
+      const allNewsCount = getAllGazaNews().length;
+      kpiEl.innerHTML = `
+        <div class="gp-kpi-card"><div class="gp-kpi-val">${total}</div><div class="gp-kpi-lbl">إجمالي المؤسسات والفرق في الدليل</div><div class="gp-kpi-src">محفوظ محلياً</div></div>
+        <div class="gp-kpi-card blue"><div class="gp-kpi-val">${active}</div><div class="gp-kpi-lbl">مؤسسات فاعلة حالياً في الدليل</div><div class="gp-kpi-src">من أصل ${total}</div></div>
+        <div class="gp-kpi-card warn"><div class="gp-kpi-val">${jobsCount}</div><div class="gp-kpi-lbl">مسمى وظيفي ومهام مؤسسية</div><div class="gp-kpi-src">تبويب المسميات</div></div>
+        <div class="gp-kpi-card"><div class="gp-kpi-val">${allNewsCount}</div><div class="gp-kpi-lbl">أخبار وتحديثات غزة المتاحة أوفلاين</div><div class="gp-kpi-src">${state.customGazaNews.length} مضافة محلياً</div></div>
+        <div class="gp-kpi-card blue"><div class="gp-kpi-val">${state.favorites.length}</div><div class="gp-kpi-lbl">مؤسسات في قائمتك المفضلة</div><div class="gp-kpi-src">localStorage</div></div>
+        <div class="gp-kpi-card"><div class="gp-kpi-val">${state.fcrmLog.length}</div><div class="gp-kpi-lbl">حالات مسجلة في سجل الشكاوى (FCRM)</div><div class="gp-kpi-src">سجل محلي آمن</div></div>
+      `;
+
+      const catLabels = { international: ['مؤسسات دولية وأممية', '#2563eb'], local: ['جمعيات ومؤسسات محلية', '#0f766e'], cooperative: ['جمعيات تعاونية', '#059669'], coop: ['جمعيات تعاونية', '#059669'], youth: ['فرق ومبادرات شبابية', '#d97706'] };
+      const catCounts = {};
+      state.orgs.forEach(o => { catCounts[o.category] = (catCounts[o.category] || 0) + 1; });
+      renderHBars('gp-internal-cats', Object.keys(catCounts).map(k => ({
+        name: (catLabels[k] && catLabels[k][0]) || k, val: catCounts[k], color: (catLabels[k] && catLabels[k][1]) || '#475569'
+      })).sort((a, b) => b.val - a.val), '');
+
+      const regCounts = {};
+      state.orgs.forEach(o => { const r = o.region || 'غير محدد'; regCounts[r] = (regCounts[r] || 0) + 1; });
+      renderHBars('gp-internal-regions', Object.keys(regCounts).map((k, idx) => ({
+        name: k, val: regCounts[k], color: ['#0f4c5c', '#0d9488', '#0284c7', '#7c3aed', '#d97706'][idx % 5]
+      })).sort((a, b) => b.val - a.val).slice(0, 6), '');
+
+      const secCounts = {};
+      state.orgs.forEach(o => { const s = o.sector || 'عام'; secCounts[s] = (secCounts[s] || 0) + 1; });
+      renderHBars('gp-internal-sectors', Object.keys(secCounts).map((k, idx) => ({
+        name: k, val: secCounts[k], color: ['#0f766e', '#2563eb', '#059669', '#d97706', '#7c3aed', '#dc2626'][idx % 6]
+      })).sort((a, b) => b.val - a.val).slice(0, 8), '');
+    }
+
+    
+    function renderGazaHomeSpotlight() {
+      const box = document.getElementById('gp-home-spotlight');
+      if (!box) return;
+      const isEn = state.lang === 'en';
+      const topNews = getAllGazaNews().slice(0, 2);
+      box.innerHTML = `
+        <div class="gp-spot-head">
+          <div>
+            <div style="font-size:14.5px; font-weight:800;">📊 ${isEn ? 'Gaza Strip NGO Updates & Live Statistics (Dec 2026)' : 'آخر أخبار وإحصائيات قطاع غزة للمؤسسات والعاملين (ديسمبر 2026)'}</div>
+            <div style="font-size:11.5px; color:#ccfbf1;">${isEn ? '100% offline • Verified OCHA, FTS, PNGO & Cluster data' : 'يعمل 100% بدون إنترنت • بيانات موثقة من أوتشا (OCHA)، FTS، وPNGO'}</div>
+          </div>
+          <button type="button" class="gp-btn-light" onclick="switchTab('gaza-pulse')" style="background:#fef3c7; color:#92400e; border-color:#fcd34d; cursor:pointer;">
+            ${isEn ? 'Open Full Dashboard →' : 'فتح لوحة الأخبار والإحصائيات الكاملة ←'}
+          </button>
+        </div>
+        <div class="gp-spot-grid">
+          <div class="gp-spot-kpi"><strong>~1.4M</strong><span>${isEn ? 'People in tents/shelters (65%)' : 'شخص في خيام ومآوٍ مؤقتة (65%)'}</span></div>
+          <div class="gp-spot-kpi"><strong>596</strong><span>${isEn ? 'Flood/weather-hit sites (Dec)' : 'موقع نزوح متضرر بالطقس (ديسمبر)'}</span></div>
+          <div class="gp-spot-kpi"><strong>$2.10B</strong><span>${isEn ? '2026 Funding (37.7% appeal)' : 'تمويل 2026 (تغطية النداء 37.7%)'}</span></div>
+          <div class="gp-spot-kpi"><strong>600+</strong><span>${isEn ? 'Aid workers killed since Oct 2023' : 'عامل إغاثة قُتلوا منذ أكتوبر 2023'}</span></div>
+        </div>
+        <div class="gp-spot-news">
+          ${topNews.map(n => `
+            <div class="gp-spot-news-item">
+              <strong style="color:#fde68a;">📅 ${escapeHtml(n.date)} • ${escapeHtml(n.source)}</strong><br/>
+              ${escapeHtml(isEn && n.enTitle ? n.enTitle : n.arTitle)}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderGazaPulseAll() {
+      renderGazaHomeSpotlight();
+      renderGazaKpis();
+      renderGazaNewsFilters();
+      renderGazaNewsList();
+      renderFundingTrendSvg();
+      renderGauges();
+      renderHBars('gp-bars-un', GAZA_UN_FUNDING, '$');
+      renderHBars('gp-bars-partners', GAZA_PARTNER_FUNDING, '$');
+      renderClusterFilters();
+      renderClusterGrid();
+      renderInternalPlatformStats();
+    }
+
+    function exportGazaStatsCsv() {
+      const rows = [['Section', 'Item', 'Value', 'Source']];
+      GAZA_KPIS.forEach(k => rows.push(['KPI', k.arLbl, k.val, k.src]));
+      GAZA_FUNDING_TREND.forEach(f => rows.push(['Funding_Trend_USD_B', f.year, f.val, 'OCHA FTS']));
+      GAZA_UN_FUNDING.forEach(u => rows.push(['UN_Funding_USD_M', u.name, u.val, u.pct]));
+      GAZA_PARTNER_FUNDING.forEach(p => rows.push(['Partner_Funding_USD_M', p.name, p.val, p.pct]));
+      GAZA_GAPS.forEach(g => rows.push(['Gap_Percent', g.arLbl, g.pct + '%', g.note]));
+      getAllGazaNews().forEach(n => rows.push(['News_' + n.date, n.arTitle, n.source, n.url || 'local']));
+      const csv = '\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'gaza_ngo_stats_2026.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('تم تصدير ملف إحصائيات وأخبار غزة (CSV)');
+    }
+
+    // ===== OFFLINE CENTER LOGIC =====
+    const OFFLINE_FILES = ['./', './index.html', './manifest.json', './icon.svg'];
+
+    function updateOnlineUi() {
+      const online = navigator.onLine;
+      document.body.classList.toggle('browser-offline', !online);
+      const pill = document.getElementById('btn-offline-center');
+      const txt = document.getElementById('offline-status-text');
+      const netState = document.getElementById('off-net-state');
+      if (pill) pill.classList.toggle('is-offline', !online);
+      if (txt) txt.textContent = online ? (state.lang === 'en' ? 'Offline Ready 100%' : 'أوفلاين جاهز 100%') : (state.lang === 'en' ? 'Offline Mode Active' : 'بدون نت (يعمل محلياً)');
+      if (netState) netState.textContent = online ? '🟢 متصل بالإنترنت — كل البيانات مدمجة محلياً' : '🟡 بدون إنترنت — المنصة تعمل بالكامل من الذاكرة المحلية';
+    }
+
+    async function refreshOfflineModalStatus() {
+      updateOnlineUi();
+      const swEl = document.getElementById('off-sw-state');
+      const listEl = document.getElementById('off-files-list');
+      const sizeEl = document.getElementById('off-storage-size');
+      const liteBtn = document.getElementById('btn-off-lite-toggle');
+      if (liteBtn) liteBtn.textContent = state.liteMode ? '⚡ الوضع الخفيف: مفعّل ✅' : '⚡ الوضع الخفيف: متوقف';
+
+      let bytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          bytes += (k.length + (localStorage.getItem(k) || '').length) * 2;
+        }
+      } catch (e) {}
+      if (sizeEl) sizeEl.textContent = `حجم بياناتك: ${(bytes / 1024).toFixed(1)} KB`;
+
+      if (!('serviceWorker' in navigator) || !('caches' in window)) {
+        if (swEl) swEl.textContent = 'الحالة: النسخة المدمجة ذاتياً تعمل مباشرة بدون نت (المتصفح لا يعرض Cache Storage في وضع المعاينة).';
+        if (listEl) listEl.innerHTML = OFFLINE_FILES.map(f => `<div class="off-file-row"><span>${f}</span><span class="off-ok">مدمج داخل الصفحة ✓</span></div>`).join('');
+        return;
+      }
+      try {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (swEl) swEl.textContent = reg ? 'Service Worker: مفعّل ونشط للعمل بدون إنترنت ✅' : 'Service Worker: غير مفعّل بعد — اضغط زر التفعيل أدناه';
+        const keys = await caches.keys();
+        const activeCache = keys.find(k => k.includes('ngo-hub')) || keys[0];
+        let cache = activeCache ? await caches.open(activeCache) : null;
+        const rows = [];
+        for (const f of OFFLINE_FILES) {
+          let hit = false;
+          if (cache) {
+            const m = await cache.match(f);
+            hit = !!m;
+          }
+          rows.push(`<div class="off-file-row"><span><code>${f}</code></span><span class="${hit ? 'off-ok' : 'off-miss'}">${hit ? 'مخزّن أوفلاين ✓' : 'جاهز للتخزين'}</span></div>`);
+        }
+        if (listEl) listEl.innerHTML = rows.join('');
+      } catch (e) {
+        if (swEl) swEl.textContent = 'البيانات مدمجة بالكامل داخل الصفحة وتعمل بدون إنترنت.';
+        if (listEl) listEl.innerHTML = OFFLINE_FILES.map(f => `<div class="off-file-row"><span>${f}</span><span class="off-ok">مدمج ✓</span></div>`).join('');
+      }
+    }
+
+    async function activateFullOffline() {
+      try {
+        if ('serviceWorker' in navigator) {
+          const reg = await navigator.serviceWorker.register('./sw.js');
+          if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          if (navigator.serviceWorker.controller) {
+            navigator.serviceWorker.controller.postMessage({ type: 'CACHE_ALL' });
+          }
+        }
+        if ('caches' in window) {
+          const cache = await caches.open('ngo-hub-offline-v2.2');
+          for (const f of OFFLINE_FILES) {
+            try { await cache.add(f); } catch (e) {}
+          }
+        }
+        showToast('✅ تم تفعيل وتخزين المنصة كاملة للعمل بدون إنترنت!');
+      } catch (e) {
+        showToast('✅ المنصة مدمجة ذاتياً بالكامل وتعمل بدون إنترنت!');
+      }
+      refreshOfflineModalStatus();
+    }
+
+    function exportAllLocalBackup() {
+      const backup = { exportedAt: new Date().toISOString(), app: 'ngo-institutional-hub-v2', data: {} };
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith('ngo_hub_')) backup.data[k] = localStorage.getItem(k);
+        }
+      } catch (e) {}
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ngo-hub-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('💾 تم تحميل النسخة الاحتياطية الكاملة (JSON)');
+    }
+
+    function initV2Modules() {
+      if (state.liteMode) document.body.classList.add('lite-mode');
+      updateOnlineUi();
+      window.addEventListener('online', () => { updateOnlineUi(); showToast('🟢 عاد الاتصال بالإنترنت'); });
+      window.addEventListener('offline', () => { updateOnlineUi(); showToast('🟡 انقطع الإنترنت — المنصة مستمرة في العمل محلياً'); });
+
+      // Offline center modal wiring
+      const modal = document.getElementById('offline-center-modal');
+      const openModal = () => { modal.classList.remove('hidden'); refreshOfflineModalStatus(); };
+      document.getElementById('btn-offline-center')?.addEventListener('click', openModal);
+      document.getElementById('btn-open-offline-modal')?.addEventListener('click', openModal);
+      document.getElementById('btn-close-offline-modal')?.addEventListener('click', () => modal.classList.add('hidden'));
+      modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+      document.getElementById('btn-off-cache-now')?.addEventListener('click', activateFullOffline);
+      document.getElementById('btn-gp-offline-save')?.addEventListener('click', activateFullOffline);
+      document.getElementById('btn-off-refresh-cache')?.addEventListener('click', activateFullOffline);
+      document.getElementById('btn-off-lite-toggle')?.addEventListener('click', () => {
+        state.liteMode = !state.liteMode;
+        document.body.classList.toggle('lite-mode', state.liteMode);
+        saveStorage('ngo_hub_lite_mode_v2', state.liteMode);
+        refreshOfflineModalStatus();
+        showToast(state.liteMode ? '⚡ تم تفعيل الوضع الخفيف' : 'تم إيقاف الوضع الخفيف');
+      });
+      document.getElementById('btn-off-install-pwa')?.addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast('📲 لتثبيت التطبيق: من قائمة المتصفح اختر "إضافة إلى الشاشة الرئيسية / Install App"');
+        }
+      });
+      document.getElementById('btn-off-backup-json')?.addEventListener('click', exportAllLocalBackup);
+      document.getElementById('btn-off-restore-trigger')?.addEventListener('click', () => document.getElementById('off-restore-file').click());
+      document.getElementById('off-restore-file')?.addEventListener('change', (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const parsed = JSON.parse(r.result);
+            const data = parsed.data || parsed;
+            Object.keys(data).forEach(k => { if (k.startsWith('ngo_hub_')) localStorage.setItem(k, data[k]); });
+            showToast('✅ تمت استعادة النسخة الاحتياطية — أعد تحميل الصفحة');
+            setTimeout(() => location.reload(), 900);
+          } catch (err) { showToast('ملف النسخة الاحتياطية غير صالح'); }
+        };
+        r.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      // Gaza Pulse sub-tabs
+      document.querySelectorAll('[data-gp-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.gpSub = btn.dataset.gpSub;
+          document.querySelectorAll('[data-gp-sub]').forEach(b => b.classList.toggle('active', b.dataset.gpSub === state.gpSub));
+          document.querySelectorAll('.gp-pane').forEach(p => p.classList.add('hidden'));
+          document.getElementById('gp-pane-' + state.gpSub)?.classList.remove('hidden');
+          if (state.gpSub === 'charts') { renderFundingTrendSvg(); renderGauges(); renderHBars('gp-bars-un', GAZA_UN_FUNDING, '$'); renderHBars('gp-bars-partners', GAZA_PARTNER_FUNDING, '$'); }
+          if (state.gpSub === 'internal') renderInternalPlatformStats();
+        });
+      });
+
+      document.getElementById('gp-news-search')?.addEventListener('input', (e) => {
+        state.gpNewsQuery = e.target.value;
+        renderGazaNewsList();
+      });
+
+      document.getElementById('btn-gp-toggle-add')?.addEventListener('click', () => {
+        document.getElementById('gp-add-news-box')?.classList.toggle('hidden');
+      });
+
+      const dtInp = document.getElementById('gp-new-date');
+      if (dtInp) dtInp.value = new Date().toISOString().slice(0, 10);
+
+      document.getElementById('btn-gp-save-news')?.addEventListener('click', () => {
+        const title = (document.getElementById('gp-new-title').value || '').trim();
+        const body = (document.getElementById('gp-new-body').value || '').trim();
+        if (!title || !body) { showToast('يرجى إدخال عنوان الخبر وتفاصيله'); return; }
+        state.customGazaNews.unshift({
+          id: 'custom-' + Date.now(),
+          custom: true,
+          cat: document.getElementById('gp-new-cat').value,
+          date: document.getElementById('gp-new-date').value || new Date().toISOString().slice(0, 10),
+          source: (document.getElementById('gp-new-source').value || 'تحديث محلي').trim(),
+          arTitle: title,
+          arBody: body
+        });
+        saveStorage('ngo_hub_gaza_custom_news_v2', state.customGazaNews);
+        document.getElementById('gp-new-title').value = '';
+        document.getElementById('gp-new-body').value = '';
+        document.getElementById('gp-add-news-box').classList.add('hidden');
+        renderGazaNewsList();
+        renderInternalPlatformStats();
+        showToast('✅ تم حفظ التحديث محلياً بدون إنترنت');
+      });
+
+      document.getElementById('btn-gp-export-news')?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state.customGazaNews, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gaza-local-updates.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('تم تصدير الأخبار المحلية (JSON)');
+      });
+      document.getElementById('btn-gp-import-news-trigger')?.addEventListener('click', () => document.getElementById('gp-import-news-file').click());
+      document.getElementById('gp-import-news-file')?.addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const arr = JSON.parse(r.result);
+            if (!Array.isArray(arr)) throw new Error('invalid');
+            state.customGazaNews = [...arr, ...state.customGazaNews];
+            saveStorage('ngo_hub_gaza_custom_news_v2', state.customGazaNews);
+            renderGazaNewsList();
+            renderInternalPlatformStats();
+            showToast(`تم استيراد ${arr.length} تحديث بنجاح`);
+          } catch (err) { showToast('ملف JSON غير صالح'); }
+        };
+        r.readAsText(f, 'UTF-8');
+        e.target.value = '';
+      });
+
+      document.getElementById('btn-gp-export-csv')?.addEventListener('click', exportGazaStatsCsv);
+      document.getElementById('btn-gp-print')?.addEventListener('click', () => window.print());
+      document.getElementById('btn-gp-copy-brief')?.addEventListener('click', () => {
+        const brief = `📊 ملخص إحصائيات وأخبار المؤسسات في غزة (ديسمبر 2026)\n• ~1.4 مليون شخص (65% من السكان) في خيام ومآوٍ مؤقتة\n• 596 موقع نزوح سُجّلت فيها تحذيرات طقس وفيضانات\n• التمويل الإنساني 2026 (OCHA FTS): $2.10B (تغطية نداء الطوارئ 37.7%)\n• فجوة المأوى الشتوي: $143.7M\n• 600+ عامل إغاثة قُتلوا منذ أكتوبر 2023\n• 374,000 تدخل صحي أسبوعي في المتوسط\n— من بوابة العمل المؤسسي (تعمل بدون إنترنت)`;
+        copyText(brief, 'تم نسخ ملخص غزة للواتساب!');
+      });
+
+      renderDirectoryLiveStrip();
+      renderGazaPulseAll();
+      const h = (location.hash || '').replace('#', '');
+      if (h && document.getElementById('tab-' + h)) switchTab(h);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { init(); initV2Modules(); });
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        try {
+          navigator.serviceWorker.register('./sw.js?v=2.2').then(reg => {
+            reg.update().catch(() => {});
+            reg.addEventListener('updatefound', () => {
+              const nw = reg.installing;
+              if (!nw) return;
+              nw.addEventListener('statechange', () => {
+                if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                  nw.postMessage({ type: 'SKIP_WAITING' });
+                }
+              });
+            });
+            if (typeof refreshOfflineModalStatus === 'function') refreshOfflineModalStatus();
+          }).catch(() => {});
+          let refreshed = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!refreshed) { refreshed = true; location.reload(); }
+          });
+        } catch (e) {}
+      });
+    }
+
+  </script>
 </body>
 </html>
