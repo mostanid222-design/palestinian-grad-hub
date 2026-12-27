@@ -1,11 +1,33 @@
 {
-  "name": "منصة الباحث الفلسطيني للدراسات العليا",
+  "name": "منصة الباحث الفلسطيني للدراسات العليا v29",
   "short_name": "الباحث الفلسطيني",
-  "description": "منصة استرشادية مجانية تعمل بدون إنترنت لطلبة الدراسات العليا والبكالوريوس والدبلوم في فلسطين — إعداد مصطفى نضال مصطفى الشافعي",
+  "description": "منصة استرشادية مجانية تعمل بدون إنترنت (Offline-First PWA) لطلبة الدراسات العليا والجامعات في فلسطين — تشمل استوديو الرسالة، مساعد البحث الإحصائي، وبوابة المنح الدراسية وملفاتها. إعداد مصطفى نضال مصطفى الشافعي.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#f6f8f7",
   "theme_color": "#0f4c3a",
   "dir": "rtl",
-  "lang": "ar"
+  "lang": "ar",
+  "categories": [
+    "education",
+    "productivity",
+    "reference"
+  ],
+  "shortcuts": [
+    {
+      "name": "استوديو الرسالة",
+      "short_name": "الرسالة",
+      "url": "./index.html#studio"
+    },
+    {
+      "name": "مساعد البحث الإحصائي",
+      "short_name": "الإحصاء",
+      "url": "./index.html#stats-assistant"
+    },
+    {
+      "name": "المنح الدراسية وملفاتها",
+      "short_name": "المنح",
+      "url": "./index.html#scholarships"
+    }
+  ]
 }

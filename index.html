@@ -211,6 +211,37 @@
       border-radius: 10px !important;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
+  
+    /* === v29 Upgrades: Lite Mode & New Sections Styling === */
+    body.lite-mode *, body.lite-mode *::before, body.lite-mode *::after {
+      animation: none !important;
+      transition: none !important;
+      box-shadow: none !important;
+    }
+    body.lite-mode .bg-gradient-to-br,
+    body.lite-mode .bg-gradient-to-l,
+    body.lite-mode .bg-gradient-to-r {
+      background-image: none !important;
+    }
+    .nav-pill-new {
+      position: relative;
+    }
+    .nav-pill-new::after {
+      content: 'جديد';
+      position: absolute;
+      top: -6px;
+      left: -4px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+    @media print {
+      .no-print-v29 { display: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -397,6 +428,12 @@
         </button>
         <button type="button" data-tab="solutions" class="nav-pill whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
           🧭 <span data-i18n="navSolutions">حلول مشاكل الطلبة</span>
+        </button>
+        <button type="button" data-tab="stats-assistant" class="nav-pill nav-pill-new whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition">
+          📈 <span data-i18n="navStatsAssistant">مساعد البحث الإحصائي</span>
+        </button>
+        <button type="button" data-tab="scholarships" class="nav-pill nav-pill-new whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
+          🌍 <span data-i18n="navScholarships">المنح الدراسية وملفاتها</span>
         </button>
       </nav>
     </div>
@@ -1808,6 +1845,379 @@
       </div>
     </section>
 
+  
+    <!-- ============================================================== -->
+    <!-- TAB 10: Statistical Research Assistant (v29 Offline-First)      -->
+    <!-- ============================================================== -->
+    <section id="tab-stats-assistant" class="tab-section space-y-6">
+      <div class="bg-gradient-to-l from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-6 shadow-md border border-emerald-800/70">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-800/80 border border-emerald-600/50 text-[11px] font-bold text-emerald-100">
+              <span>📈 v29 • يعمل 100% بدون إنترنت</span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-extrabold">مساعد البحث الإحصائي الذكي للباحثين وطلبة الدراسات العليا</h2>
+            <p class="text-xs md:text-sm text-emerald-100/90 max-w-3xl leading-relaxed">
+              اختر الاختبار الإحصائي الصحيح، احسب الإحصاء الوصفي وثبات ألفا كرونباخ وحجم العينة وحجم الأثر، وولّد فقرات وجداول الفصل الرابع جاهزة بنظام APA 7 للنسخ أو التصدير إلى Word مباشرة دون إنترنت.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saSwitchSub('wizard')" class="sa-sub-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white text-emerald-950 shadow-sm cursor-pointer">🧭 مستشار الاختبار</button>
+            <button type="button" onclick="saSwitchSub('calc')" class="sa-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 text-white border border-emerald-600/60 hover:bg-emerald-700 cursor-pointer">🧮 الحاسبة وكرونباخ</button>
+            <button type="button" onclick="saSwitchSub('sample')" class="sa-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 text-white border border-emerald-600/60 hover:bg-emerald-700 cursor-pointer">👥 العينة وحجم الأثر</button>
+            <button type="button" onclick="saSwitchSub('apa')" class="sa-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 text-white border border-emerald-600/60 hover:bg-emerald-700 cursor-pointer">📋 صياغة APA 7</button>
+            <button type="button" onclick="saSwitchSub('glossary')" class="sa-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-emerald-800/80 text-white border border-emerald-600/60 hover:bg-emerald-700 cursor-pointer">📖 قاموس SPSS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 1: Interactive Test Selector Wizard -->
+      <div id="sa-pane-wizard" class="sa-pane grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">1. حدّد خصائص سؤالك البحثي أو فرضيتك</h3>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">هدف التحليل الرئيسي</label>
+            <select id="sa-goal" onchange="saRunWizard()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="diff">دراسة الفروق بين مجموعات أو قياسين (Differences)</option>
+              <option value="corr">دراسة العلاقة أو الارتباط بين متغيرين (Correlation)</option>
+              <option value="reg">التنبؤ أو قياس الأثر / التأثير (Prediction / Impact)</option>
+              <option value="rel">فحص الصدق والثبات لأداة الدراسة (Reliability & Validity)</option>
+              <option value="desc">الوصف والتكرارات والنسب المئوية (Descriptive)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع المتغير التابع (المقياس)</label>
+            <select id="sa-scale" onchange="saRunWizard()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="scale">كمي متصل / متوسط درجات ليكرت (Scale / Interval / Ratio)</option>
+              <option value="ordinal">رتبي / ترتيبات (Ordinal)</option>
+              <option value="nominal">فئوي / اسمي مثل نعم/لا أو التخصص (Nominal / Categorical)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عدد المجموعات أو طبيعة العينات</label>
+            <select id="sa-groups" onchange="saRunWizard()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="1">مجموعة واحدة (One Sample)</option>
+              <option value="2ind" selected>مجموعتان مستقلتان (مثلاً: ذكور vs إناث)</option>
+              <option value="2pair">مجموعتان مرتبطتان (قبلي vs بعدي لنفس العينة)</option>
+              <option value="3plus">3 مجموعات فأكثر (مثلاً: مستوى المؤهل أو الخبرة)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">توزيع البيانات (اختبار الاعتدالية)</label>
+            <select id="sa-dist" onchange="saRunWizard()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs font-bold bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+              <option value="param">طبيعي / بارامتري (p &gt; 0.05 في Kolmogorov-Smirnov أو Shapiro-Wilk)</option>
+              <option value="nonparam">غير طبيعي / لا بارامتري (أو عينة صغيرة جداً &lt; 30)</option>
+            </select>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11.5px] text-amber-900 leading-relaxed">
+            <strong>قاعدة سريعة:</strong> إذا كان عدد أفراد العينة كبير ($\ge 30$) والبيانات كمية غير ملتوية بشدة، غالباً تُستخدم الاختبارات البارامترية (T-test / ANOVA / Pearson).
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
+          <div id="sa-wizard-result" class="space-y-4"></div>
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="saCopyEl('sa-wizard-apa-text', 'تم نسخ جملة صياغة الفصل الرابع!')" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 cursor-pointer">📋 نسخ جملة الفصل الرابع (APA 7)</button>
+            <button type="button" onclick="saSwitchSub('calc')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200 cursor-pointer">🧮 الانتقال للحاسبة الإحصائية</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 2: Descriptive Stats + Cronbach's Alpha + Likert -->
+      <div id="sa-pane-calc" class="sa-pane hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Descriptive Calculator -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">📊 حاسبة الإحصاء الوصفي والوزن النسبي</h3>
+              <button type="button" onclick="saLoadDescSample()" class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg hover:bg-emerald-100 cursor-pointer">تحميل مثال تجريبي</button>
+            </div>
+            <p class="text-xs text-slate-500">أدخل القيم الرقمية مفصولة بفاصلة أو مسافة أو سطر جديد (مثال: درجات طلاب أو استجابات مقياس ليكرت).</p>
+            <textarea id="sa-desc-input" rows="4" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" placeholder="4, 5, 4, 3, 5, 4, 2, 5, 4, 3"></textarea>
+            <div class="flex items-center gap-3 flex-wrap">
+              <label class="text-xs font-bold text-slate-700">أقصى درجة للمقياس (لحساب الوزن النسبي):</label>
+              <select id="sa-likert-max" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold bg-white">
+                <option value="5" selected>ليكرت خماسي (5)</option>
+                <option value="3">ليكرت ثلاثي (3)</option>
+                <option value="7">ليكرت سباعي (7)</option>
+                <option value="100">درجة مئوية (100)</option>
+              </select>
+              <button type="button" onclick="saCalcDesc()" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 cursor-pointer">احسب الآن</button>
+            </div>
+            <div id="sa-desc-output" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2"></div>
+            <div id="sa-desc-interp" class="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 hidden"></div>
+          </div>
+
+          <!-- Cronbach Alpha Calculator -->
+          <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">🔐 حاسبة ثبات ألفا كرونباخ (Cronbach's α)</h3>
+              <button type="button" onclick="saLoadAlphaSample()" class="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-lg hover:bg-indigo-100 cursor-pointer">مثال استبيان (10×5)</button>
+            </div>
+            <p class="text-xs text-slate-500">كل سطر يمثل مستجيباً (طالب/موظف)، وكل رقم يمثل إجابته على فقرة من فقرات المحور (مفصولة بفاصلة أو مسافة أو Tab من Excel).</p>
+            <textarea id="sa-alpha-input" rows="5" class="w-full rounded-xl border border-slate-300 p-3 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="4,4,5,4,5&#10;3,4,3,4,4&#10;5,5,4,5,5"></textarea>
+            <div class="flex gap-2">
+              <button type="button" onclick="saCalcAlpha()" class="px-4 py-2 rounded-xl bg-indigo-800 text-white text-xs font-bold hover:bg-indigo-900 cursor-pointer">احسب معامل الثبات α</button>
+              <button type="button" onclick="saCopyEl('sa-alpha-sentence', 'تم نسخ جملة الثبات!')" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200 cursor-pointer">نسخ النتيجة</button>
+            </div>
+            <div id="sa-alpha-output" class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-950 space-y-1 hidden"></div>
+            <div id="sa-alpha-sentence" class="hidden"></div>
+          </div>
+        </div>
+
+        <!-- Likert Scale Reference Table -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900">📏 محك تفسير المتوسط الحسابي المعتمد (مقياس ليكرت الخماسي)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-right border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-2.5 rounded-tr-lg">فئة المتوسط الحسابي</th>
+                  <th class="p-2.5">الوزن النسبي (%)</th>
+                  <th class="p-2.5">درجة الموافقة / التقدير</th>
+                  <th class="p-2.5 rounded-tl-lg">التفسير البحثي المقترح</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr class="bg-rose-50/40"><td class="p-2 font-bold">1.00 – 1.80</td><td class="p-2">20% – 36%</td><td class="p-2 font-bold text-rose-700">منخفضة جداً (غير موافق بشدة)</td><td class="p-2">فجوة حادة تتطلب تدخلاً فورياً وتوصية رئيسية.</td></tr>
+                <tr><td class="p-2 font-bold">1.81 – 2.60</td><td class="p-2">36.2% – 52%</td><td class="p-2 font-bold text-orange-700">منخفضة (غير موافق)</td><td class="p-2">أداء دون المستوى المقبول مع نقاط ضعف واضحة.</td></tr>
+                <tr class="bg-amber-50/40"><td class="p-2 font-bold">2.61 – 3.40</td><td class="p-2">52.2% – 68%</td><td class="p-2 font-bold text-amber-800">متوسطة (محايد)</td><td class="p-2">ممارسة متوسطة غير مستقرة وتحتاج تعزيزاً منهجياً.</td></tr>
+                <tr><td class="p-2 font-bold">3.41 – 4.20</td><td class="p-2">68.2% – 84%</td><td class="p-2 font-bold text-emerald-700">مرتفعة (موافق)</td><td class="p-2">اتجاه إيجابي وممارسة جيدة مقبولة أكاديمياً.</td></tr>
+                <tr class="bg-emerald-50/60"><td class="p-2 font-bold">4.21 – 5.00</td><td class="p-2">84.2% – 100%</td><td class="p-2 font-bold text-emerald-900">مرتفعة جداً (موافق بشدة)</td><td class="p-2">نقطة قوة بارزة وتوافق عالٍ بين أفراد العينة.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 3: Sample Size & Effect Size -->
+      <div id="sa-pane-sample" class="sa-pane hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">👥 حاسبة حجم العينة (معادلة ستيفن ثومبسون / كوكران)</h3>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">حجم المجتمع الكلي N (اتركه 0 للمجتمع غير المحدد)</label>
+              <input id="sa-N" type="number" min="0" value="1500" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" />
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">مستوى الثقة</label>
+              <select id="sa-conf" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold">
+                <option value="1.645">90% (Z = 1.645)</option>
+                <option value="1.96" selected>95% (Z = 1.96)</option>
+                <option value="2.576">99% (Z = 2.576)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">هامش الخطأ المقبول (d)</label>
+              <select id="sa-err" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold">
+                <option value="0.03">3% (0.03)</option>
+                <option value="0.05" selected>5% (0.05 — القياسي)</option>
+                <option value="0.07">7% (0.07)</option>
+                <option value="0.10">10% (0.10)</option>
+              </select>
+            </div>
+            <div class="col-span-2">
+              <label class="block font-bold text-slate-700 mb-1">نسبة الفاقد المتوقع للاستبانات (%) لرفع حجم التوزيع</label>
+              <input id="sa-drop" type="number" min="0" max="50" value="15" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" />
+            </div>
+          </div>
+          <button type="button" onclick="saCalcSample()" class="w-full py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-extrabold hover:bg-emerald-900 cursor-pointer">احسب حجم العينة والصياغة المنهجية</button>
+          <div id="sa-sample-out" class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-2 hidden"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">📐 حاسبة حجم الأثر (Cohen's d) بين مجموعتين</h3>
+          <p class="text-xs text-slate-500">تُستخدم في تقارير APA 7 الحديثة لإظهار الأهمية العملية للفرق بجانب الدلالة الإحصائية (p-value).</p>
+          <div class="grid grid-cols-2 gap-3 text-xs">
+            <div><label class="block font-bold mb-1">متوسط المجموعة الأولى (M₁)</label><input id="sa-m1" type="number" step="0.01" value="4.12" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" /></div>
+            <div><label class="block font-bold mb-1">الانحراف المعياري الأول (SD₁)</label><input id="sa-s1" type="number" step="0.01" value="0.64" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" /></div>
+            <div><label class="block font-bold mb-1">متوسط المجموعة الثانية (M₂)</label><input id="sa-m2" type="number" step="0.01" value="3.58" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" /></div>
+            <div><label class="block font-bold mb-1">الانحراف المعياري الثاني (SD₂)</label><input id="sa-s2" type="number" step="0.01" value="0.72" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold" /></div>
+          </div>
+          <button type="button" onclick="saCalcCohen()" class="w-full py-2.5 rounded-xl bg-teal-800 text-white text-xs font-extrabold hover:bg-teal-900 cursor-pointer">احسب Cohen's d</button>
+          <div id="sa-cohen-out" class="p-4 rounded-xl bg-teal-50 border border-teal-200 text-xs text-teal-950 space-y-1 hidden"></div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 4: APA 7 Narrative & Word Export Generator -->
+      <div id="sa-pane-apa" class="sa-pane hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">📋 مولّد صياغة نتائج الفصل الرابع (APA 7th)</h3>
+            <p class="text-xs text-slate-500">اختر نوع الاختبار وأدخل الأرقام من مخرجات SPSS للحصول على فقرة أكاديمية عربية متقنة جاهزة للنسخ أو التنزيل كملف Word.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saCopyEl('sa-apa-preview', 'تم نسخ فقرة APA 7!')" class="px-3 py-2 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 cursor-pointer">📋 نسخ الفقرة</button>
+            <button type="button" onclick="saExportApaWord()" class="px-3 py-2 rounded-xl bg-blue-800 text-white text-xs font-bold hover:bg-blue-900 cursor-pointer">📥 تنزيل Word (.doc)</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div>
+            <label class="block font-bold mb-1">نوع النتيجة / الاختبار</label>
+            <select id="sa-apa-type" onchange="saBuildApa()" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-bold">
+              <option value="ttest">اختبار T لعينتين مستقلتين</option>
+              <option value="paired">اختبار T لعينتين مرتبطتين (قبلي/بعدي)</option>
+              <option value="anova">تحليل التباين الأحادي ANOVA</option>
+              <option value="pearson">معامل ارتباط بيرسون (Pearson r)</option>
+              <option value="regression">الانحدار الخطي المتعدد (R² / F)</option>
+            </select>
+          </div>
+          <div><label class="block font-bold mb-1">اسم المتغير / الفرضية</label><input id="sa-apa-var" oninput="saBuildApa()" value="الأداء المؤسسي" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+          <div><label class="block font-bold mb-1">المتغير المقارن / المستقل</label><input id="sa-apa-iv" oninput="saBuildApa()" value="الجنس (ذكور / إناث)" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+          <div><label class="block font-bold mb-1">قيمة الإحصائي (t / F / r)</label><input id="sa-apa-stat" oninput="saBuildApa()" value="2.84" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-mono" /></div>
+          <div><label class="block font-bold mb-1">درجات الحرية (df)</label><input id="sa-apa-df" oninput="saBuildApa()" value="198" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-mono" /></div>
+          <div><label class="block font-bold mb-1">قيمة الدلالة (Sig. / p-value)</label><input id="sa-apa-p" oninput="saBuildApa()" value="0.005" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50 font-mono" /></div>
+        </div>
+        <div id="sa-apa-preview" class="p-4 rounded-2xl bg-slate-50 border border-slate-300 text-sm leading-loose text-slate-900 font-medium"></div>
+      </div>
+
+      <!-- Sub-panel 5: Offline Statistical & SPSS Glossary -->
+      <div id="sa-pane-glossary" class="sa-pane hidden bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <h3 class="text-base font-extrabold text-slate-900">📖 قاموس المصطلحات الإحصائية ورموز SPSS (أوفلاين)</h3>
+          <input id="sa-glossary-search" oninput="saRenderGlossary()" placeholder="ابحث: p-value، VIF، كرونباخ، التباين..." class="sm:w-72 rounded-xl border border-slate-300 px-3 py-2 text-xs bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div id="sa-glossary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 11: External & Internal Scholarships + Document Studio      -->
+    <!-- ============================================================== -->
+    <section id="tab-scholarships" class="tab-section space-y-6">
+      <div class="bg-gradient-to-l from-amber-950 via-amber-900 to-slate-900 text-white rounded-3xl p-6 shadow-md border border-amber-700/60">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-800/80 border border-amber-500/50 text-[11px] font-bold text-amber-100">
+              <span>🌍 v29 • دليل المنح + استوديو صياغة الملفات</span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-extrabold">بوابة المنح الدراسية الخارجية والداخلية واستوديو صياغة ملفات التقديم</h2>
+            <p class="text-xs md:text-sm text-amber-100/90 max-w-3xl leading-relaxed">
+              تصفّح أبرز المنح الدولية والمحلية المتاحة للطلبة الفلسطينيين، واستخدم منشئ الملفات الذكي لصياغة خطاب الغرض من الدراسة (SOP)، رسالة الدافع، خطابات التوصية، خطة الدراسة، مقالات القيادة، وإيميل المشرف الأكاديمي بالعربية أو الإنجليزية.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="scSwitchSub('directory')" class="sc-sub-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-white text-amber-950 shadow-sm cursor-pointer">🎓 دليل المنح (18)</button>
+            <button type="button" onclick="scSwitchSub('builder')" class="sc-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-800/80 text-white border border-amber-500/60 hover:bg-amber-700 cursor-pointer">✍️ صياغة ملفات المنح</button>
+            <button type="button" onclick="scSwitchSub('checklist')" class="sc-sub-btn px-3 py-2 rounded-xl text-xs font-bold bg-amber-800/80 text-white border border-amber-500/60 hover:bg-amber-700 cursor-pointer">✅ قائمة التدقيق والنصائح</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel 1: Scholarships Directory -->
+      <div id="sc-pane-directory" class="sc-pane space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+          <div class="flex flex-wrap gap-1.5" id="sc-type-filters">
+            <button type="button" data-sc-type="all" class="sc-type-btn px-3 py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white cursor-pointer">الكل (18)</button>
+            <button type="button" data-sc-type="external" class="sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-50 text-blue-900 border border-blue-200 hover:bg-blue-100 cursor-pointer">🌍 منح خارجية (11)</button>
+            <button type="button" data-sc-type="internal" class="sc-type-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100 cursor-pointer">🇵🇸 منح داخلية بفلسطين (7)</button>
+          </div>
+          <div class="flex gap-2 flex-1 md:flex-none">
+            <select id="sc-degree-filter" onchange="scRenderList()" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-slate-50">
+              <option value="all">جميع الدرجات</option>
+              <option value="BA">بكالوريوس</option>
+              <option value="MA">ماجستير</option>
+              <option value="PhD">دكتوراه / أبحاث</option>
+            </select>
+            <input id="sc-search" oninput="scRenderList()" placeholder="ابحث عن منحة أو دولة..." class="flex-1 md:w-56 rounded-xl border border-slate-300 px-3 py-1.5 text-xs bg-slate-50" />
+          </div>
+        </div>
+        <div id="sc-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Sub-panel 2: Interactive External Scholarship Document Builder -->
+      <div id="sc-pane-builder" class="sc-pane hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
+        <!-- Left: Applicant Profile -->
+        <div class="xl:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-base font-extrabold text-slate-900">1. بياناتك الأساسية (تُحفظ تلقائياً أوفلاين)</h3>
+            <button type="button" onclick="scFillDemo()" class="text-[11px] font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg hover:bg-amber-100 cursor-pointer">تعبئة مثال</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div><label class="block font-bold mb-0.5">الاسم الكامل (عربي/إنجليزي)</label><input id="sc-f-name" oninput="scSaveAndGen()" placeholder="مثال: Ahmad Al-Masri" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div><label class="block font-bold mb-0.5">البريد الإلكتروني</label><input id="sc-f-email" oninput="scSaveAndGen()" placeholder="name@email.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div><label class="block font-bold mb-0.5">الدرجة الحالية والتخصص</label><input id="sc-f-degree" oninput="scSaveAndGen()" placeholder="BSc in Public Health" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div><label class="block font-bold mb-0.5">الجامعة والمعدل</label><input id="sc-f-uni" oninput="scSaveAndGen()" placeholder="Islamic Univ. of Gaza (89%)" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div><label class="block font-bold mb-0.5">اسم المنحة المستهدفة</label><input id="sc-f-schol" oninput="scSaveAndGen()" placeholder="Chevening / Erasmus Mundus" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div><label class="block font-bold mb-0.5">الدولة والبرنامج المطلوب</label><input id="sc-f-target" oninput="scSaveAndGen()" placeholder="MSc Project Management, UK" class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50" /></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-0.5">أبرز خبرة عمل / قيادة / تطوع</label><textarea id="sc-f-exp" rows="2" oninput="scSaveAndGen()" placeholder="3 years in humanitarian project monitoring (MEAL), leading community youth initiatives..." class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></textarea></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-0.5">الاهتمام البحثي أو موضوع الرسالة المقترح</label><textarea id="sc-f-topic" rows="2" oninput="scSaveAndGen()" placeholder="Sustainable water governance and post-crisis recovery systems..." class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></textarea></div>
+            <div class="sm:col-span-2"><label class="block font-bold mb-0.5">الأثر المستقبلي عند عودتك لفلسطين</label><textarea id="sc-f-impact" rows="2" oninput="scSaveAndGen()" placeholder="Building resilient local institutional frameworks and training young researchers..." class="w-full rounded-xl border border-slate-300 px-3 py-2 bg-slate-50"></textarea></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 text-xs">
+            <div>
+              <label class="block font-bold mb-1">نوع الملف المطلوب</label>
+              <select id="sc-doc-type" onchange="scSaveAndGen()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 bg-amber-50 font-bold text-amber-950">
+                <option value="sop">1. خطاب الغرض من الدراسة (SOP)</option>
+                <option value="motivation">2. رسالة الدافع (Motivation Letter)</option>
+                <option value="rec_academic">3. مسودة توصية أكاديمية (أستاذ جامعي)</option>
+                <option value="rec_work">4. مسودة توصية مهنية (مدير عمل)</option>
+                <option value="study_plan">5. خطة الدراسة / المقترح البحثي المختصر</option>
+                <option value="chevening_4">6. هيكل مقالات القيادة والتشبيك (4 Essays)</option>
+                <option value="supervisor_email">7. إيميل التواصل مع مشرف أكاديمي</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold mb-1">لغة الصياغة</label>
+              <select id="sc-doc-lang" onchange="scSaveAndGen()" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 bg-slate-50 font-bold">
+                <option value="en" selected>English (للمنح الدولية)</option>
+                <option value="ar">العربية (للمنح العربية والمحلية)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Generated Document Preview & Export -->
+        <div class="xl:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">2. المسودة الجاهزة (قابلة للتعديل المباشر)</h3>
+              <p class="text-[11px] text-slate-500">راجع الأقواس [ ... ] وخصّص الأرقام والقصص الحقيقية قبل الإرسال.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="scCopyDoc()" class="px-3 py-1.5 rounded-xl bg-emerald-800 text-white text-xs font-bold hover:bg-emerald-900 cursor-pointer">📋 نسخ النص</button>
+              <button type="button" onclick="scDownloadWord()" class="px-3 py-1.5 rounded-xl bg-blue-800 text-white text-xs font-bold hover:bg-blue-900 cursor-pointer">📥 تنزيل Word (.doc)</button>
+              <button type="button" onclick="scPrintDoc()" class="px-3 py-1.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900 cursor-pointer">🖨️ طباعة / PDF</button>
+            </div>
+          </div>
+          <textarea id="sc-doc-output" rows="18" class="w-full flex-1 rounded-2xl border border-slate-300 p-4 text-xs md:text-sm leading-relaxed bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-600" dir="ltr"></textarea>
+        </div>
+      </div>
+
+      <!-- Sub-panel 3: Checklist & Golden Tips -->
+      <div id="sc-pane-checklist" class="sc-pane hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">✅ قائمة جاهزية ملف المنحة الخارجية (10 بنود)</h3>
+            <span id="sc-ck-pct" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden"><div id="sc-ck-bar" class="h-full bg-emerald-600 transition-all" style="width:0%"></div></div>
+          <div id="sc-ck-list" class="space-y-2 pt-1"></div>
+        </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-amber-50 rounded-2xl p-5 border border-amber-200 space-y-2 text-xs text-amber-950">
+            <h4 class="text-sm font-extrabold">🌟 5 أسرار لقبول ملفك في المنح التنافسية</h4>
+            <ul class="list-disc pr-4 space-y-1.5 leading-relaxed">
+              <li>اربط **مشكلتك البحثية** باحتياج تنموي حقيقي في فلسطين وأثر قابل للقياس بعد التخرج.</li>
+              <li>لا ترسل نفس خطاب الـ SOP لجميع المنح؛ غيّر فقرة السبب لاختيار الجامعة والبرنامج بدقة.</li>
+              <li>استخدم أرقاماً محددة في خبراتك (مثلاً: درّبت 45 شاباً، أدرت مشروعاً بـ 50 مستفيداً).</li>
+              <li>اطلب خطابات التوصية قبل الموعد النهائي بـ **3 أسابيع على الأقل** وأرسل للمُوصي سيرتك الذاتية.</li>
+              <li>تأكد من تسمية الملفات بصيغة احترافية: <code>Firstname_Lastname_SOP.pdf</code>.</li>
+            </ul>
+          </div>
+          <div class="bg-rose-50 rounded-2xl p-5 border border-rose-200 space-y-2 text-xs text-rose-950">
+            <h4 class="text-sm font-extrabold">⚠️ أخطاء شائعة تسبّب الرفض الفوري</h4>
+            <ul class="list-disc pr-4 space-y-1.5 leading-relaxed">
+              <li>النسخ الحرفي من قوالب الإنترنت أو الاعتماد الأعمى على الذكاء الاصطناعي بدون قصصك الشخصية.</li>
+              <li>نسيان تصديق الشهادات أو إرفاق كشف علامات غير مترجم للإنجليزية.</li>
+              <li>تجاوز حد الكلمات المطلوب في مقالات المنحة أو التأخر في التقديم للساعة الأخيرة.</li>
+              <li>خطابات توصية عامة لا تذكر إنجازاً محدداً أو فترة العمل مع الطالب.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer with Copyright, Professional Title & Photo -->
@@ -3132,7 +3542,9 @@ function initDesignCustomizer(){const presets={a4:[21,29.7,'cm'],a3:[29.7,42,'cm
         navBank: 'اختيار العناوين والمشكلات',
         navProofread: 'التنقيح والتنسيق',
         navAi: 'الذكاء الاصطناعي',
-        navSolutions: 'حلول مشاكل الطلبة'
+        navSolutions: 'حلول مشاكل الطلبة',
+        navStatsAssistant: 'مساعد البحث الإحصائي',
+        navScholarships: 'المنح الدراسية وملفاتها'
       },
       en: {
         advisoryBanner: 'Academic Notice: This platform and its templates are advisory guides to assist graduate students; please verify final formatting with your university’s official Graduate Studies Guide.',
@@ -3155,7 +3567,9 @@ function initDesignCustomizer(){const presets={a4:[21,29.7,'cm'],a3:[29.7,42,'cm
         navBank: 'Titles & Guide',
         navProofread: 'Proofreading',
         navAi: 'AI Tools',
-        navSolutions: 'Student Solutions'
+        navSolutions: 'Student Solutions',
+        navStatsAssistant: 'Statistical Assistant',
+        navScholarships: 'Scholarships & Docs'
       }
     };
 
@@ -5620,6 +6034,9 @@ ${document.getElementById('dk-invite-msg').value}
     <span>🔊</span><span id="ms-voice-lbl">ناطق</span>
   </button>
   <button id="ms-tools-pill" type="button" class="ms-pill" title="أدوات إضافية ذكية"><span>✨</span><span>أدوات</span></button><button id="ms-articles-pill" type="button" class="ms-pill" title="مقالات عملية وقصص نجاح"><span>📖</span><span>مقالات</span></button><button id="ms-share-pill" type="button" class="ms-pill" title="مشاركة المنصة عبر واتساب"><span>📤</span><span>مشاركة</span></button><button id="ms-backup-pill" type="button" class="ms-pill" title="نسخ احتياطي واستعادة بياناتك"><span>💾</span></button>
+  <button id="ms-v29-pill" type="button" class="ms-pill" style="background:linear-gradient(135deg,#0f4c3a,#059669);border-color:#10b981;color:#fff;" title="أدوات v29 وحالة الأوفلاين والوضع الخفيف والمواعيد النهائية">
+    <span>⚡</span><span>أدوات v29 + أوفلاين</span>
+  </button>
   <button id="ms-pwa-pill" type="button" class="ms-pill" title="حالة العمل بدون إنترنت وتثبيت التطبيق" style="display:none;">
     <span>📲</span><span id="ms-pwa-lbl">تثبيت بدون نت</span>
   </button>
@@ -6386,6 +6803,871 @@ ${document.getElementById('dk-invite-msg').value}
 })();
 </script>
 <!-- END MOSTAFA ARTICLES HUB v1 -->
+
+
+<!-- === v29 Toolkit + Offline Manager + Daily Analytics Modal === -->
+<div id="ms-v29-modal" class="ms-modal-bg ms-no-print">
+  <div class="ms-modal" style="max-width:740px;">
+    <div class="ms-modal-head">
+      <h3 class="ms-modal-title">⚡ أدوات v29 + أوفلاين — منصة الباحث الفلسطيني</h3>
+      <button type="button" class="ms-close" id="ms-v29-close">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="ms-v29-tab ms-pt-tab ms-pt-active" data-v29="offline">📶 الأوفلاين والذاكرة</button>
+      <button type="button" class="ms-v29-tab ms-pt-tab" data-v29="checklist">✅ جاهزية الرسالة (12)</button>
+      <button type="button" class="ms-v29-tab ms-pt-tab" data-v29="deadlines">⏳ المواعيد النهائية</button>
+      <button type="button" class="ms-v29-tab ms-pt-tab" data-v29="notes">📝 ملاحظات سريعة</button>
+      <button type="button" class="ms-v29-tab ms-pt-tab" data-v29="daily">📊 إحصائيات الزيارات</button>
+    </div>
+
+    <!-- Offline Pane -->
+    <div id="v29-pane-offline" class="ms-v29-pane" style="font-size:12.5px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);margin-bottom:10px;">
+        <div>
+          <strong id="v29-net-label">جاري التحقق من الاتصال...</strong>
+          <div style="font-size:11px;opacity:.85;" id="v29-sw-label">Service Worker: قيد الفحص</div>
+        </div>
+        <button type="button" id="v29-force-cache" class="ms-btn" style="padding:7px 12px;font-size:11.5px;">📥 حفظ كامل بدون إنترنت</button>
+      </div>
+      <div id="v29-cache-files" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin-bottom:10px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:12px;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.25);">
+        <div>
+          <strong>⚡ الوضع الخفيف (Lite Mode)</strong>
+          <div style="font-size:11px;opacity:.8;">يقلّل المؤثرات والظلال لتسريع التصفح على الأجهزة الضعيفة وتوفير البطارية.</div>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;">
+          <input type="checkbox" id="v29-lite-toggle" style="width:17px;height:17px;" />
+          تفعيل
+        </label>
+      </div>
+    </div>
+
+    <!-- Checklist Pane -->
+    <div id="v29-pane-checklist" class="ms-v29-pane" style="display:none;font-size:12px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <strong>قائمة جاهزية تسليم الرسالة والمناقشة</strong>
+        <span id="v29-ck-pct" style="font-weight:800;color:#10b981;">0%</span>
+      </div>
+      <div style="height:8px;border-radius:999px;background:rgba(148,163,184,.25);overflow:hidden;margin-bottom:10px;">
+        <div id="v29-ck-bar" style="height:100%;background:#10b981;width:0%;"></div>
+      </div>
+      <div id="v29-ck-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;"></div>
+    </div>
+
+    <!-- Deadlines Pane -->
+    <div id="v29-pane-deadlines" class="ms-v29-pane" style="display:none;font-size:12px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <input id="v29-dl-title" placeholder="اسم الموعد (مثال: تسليم الفصل الرابع / منحة Chevening)" style="flex:2;min-width:170px;padding:7px 10px;border-radius:9px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.5);color:#fff;" />
+        <input id="v29-dl-date" type="date" style="flex:1;min-width:130px;padding:7px 10px;border-radius:9px;border:1px solid rgba(148,163,184,.4);background:rgba(15,23,42,.5);color:#fff;" />
+        <button type="button" id="v29-dl-add" class="ms-btn" style="padding:7px 12px;">+ إضافة</button>
+      </div>
+      <div id="v29-dl-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+
+    <!-- Quick Notes Pane -->
+    <div id="v29-pane-notes" class="ms-v29-pane" style="display:none;font-size:12px;">
+      <textarea id="v29-notes-ta" rows="7" placeholder="اكتب ملاحظاتك البحثية، أسماء المراجع، أو تعديلات المشرف هنا (تُحفظ تلقائياً في جهازك)..." style="width:100%;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.5);color:#fff;resize:vertical;"></textarea>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+        <button type="button" id="v29-notes-copy" class="ms-btn" style="padding:6px 12px;font-size:11.5px;">📋 نسخ</button>
+        <button type="button" id="v29-notes-dl" class="ms-btn-sec" style="padding:6px 12px;font-size:11.5px;">📥 تنزيل .txt</button>
+        <button type="button" id="v29-notes-clr" class="ms-btn-sec" style="padding:6px 12px;font-size:11.5px;">🗑️ مسح</button>
+      </div>
+    </div>
+
+    <!-- Daily Stats Pane -->
+    <div id="v29-pane-daily" class="ms-v29-pane" style="display:none;font-size:12px;">
+      <div id="v29-daily-kpis" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:10px;"></div>
+      <div id="v29-daily-table" style="max-height:220px;overflow-y:auto;border:1px solid rgba(148,163,184,.25);border-radius:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<script id="ms-daily-tracker-script">
+(function(){
+  if (window.__MS_GRAD_DAILY_TRACKER__) return;
+  window.__MS_GRAD_DAILY_TRACKER__ = true;
+  const STATS_KEY = 'ms_daily_stats_grad_v1';
+  const QUEUE_KEY = 'ms_offline_sync_queue_grad_v1';
+  const SES_KEY = 'ms_grad_ses_' + new Date().toISOString().slice(0,10);
+  const DEV_KEY = 'ms_grad_dev_id';
+  const FB_KEY = 'mostafa_firebase_url';
+
+  const today = new Date().toISOString().slice(0,10);
+  const hour = String(new Date().getHours()).padStart(2,'0');
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  let stats = {};
+  try { stats = JSON.parse(localStorage.getItem(STATS_KEY) || '{}'); } catch(e) { stats = {}; }
+  if (!stats[today]) stats[today] = { visits: 0, clicks: 0, mobile: 0, desktop: 0, hours: {} };
+
+  let visitedToday = false;
+  try { visitedToday = sessionStorage.getItem(SES_KEY) === '1'; } catch(e) {}
+  if (!visitedToday) {
+    stats[today].visits += 1;
+    if (isMobile) stats[today].mobile += 1; else stats[today].desktop += 1;
+    stats[today].hours[hour] = (stats[today].hours[hour] || 0) + 1;
+    try { sessionStorage.setItem(SES_KEY, '1'); } catch(e) {}
+    try { if (!localStorage.getItem(DEV_KEY)) localStorage.setItem(DEV_KEY, 'd_' + Math.random().toString(36).slice(2,10)); } catch(e) {}
+  }
+
+  function save() {
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch(e) {}
+  }
+  function queueSync() {
+    try {
+      const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]');
+      if (!q.includes(today)) { q.push(today); localStorage.setItem(QUEUE_KEY, JSON.stringify(q)); }
+    } catch(e) {}
+  }
+  async function flushSync() {
+    if (!navigator.onLine) return;
+    let fb = '';
+    try { fb = (localStorage.getItem(FB_KEY) || '').replace(/\/+$/, ''); } catch(e) {}
+    if (!fb) return;
+    let q = [];
+    try { q = JSON.parse(localStorage.getItem(QUEUE_KEY) || '[]'); } catch(e) {}
+    const left = [];
+    for (const d of q) {
+      if (!stats[d]) continue;
+      try {
+        await fetch(fb + '/dailyStatsGrad/' + d + '.json', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(stats[d])
+        });
+      } catch(e) { left.push(d); }
+    }
+    try { localStorage.setItem(QUEUE_KEY, JSON.stringify(left)); } catch(e) {}
+  }
+
+  save(); queueSync(); flushSync();
+  window.addEventListener('online', flushSync);
+  document.addEventListener('click', () => {
+    stats[today].clicks = (stats[today].clicks || 0) + 1;
+    save();
+  }, { passive: true });
+  window.__MS_GRAD_STATS_GET__ = () => stats;
+})();
+</script>
+
+<script id="ms-v29-features-script">
+(function(){
+  if (window.__MS_GRAD_V29__) return;
+  window.__MS_GRAD_V29__ = true;
+
+  function toast(msg) {
+    const t = document.getElementById('ms-pt-toast');
+    if (t) { t.textContent = msg; t.style.display = 'block'; clearTimeout(t._id); t._id = setTimeout(() => t.style.display = 'none', 2600); }
+    else { alert(msg); }
+  }
+  function copyText(txt, msg) {
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast(msg || 'تم النسخ!')).catch(() => fbCopy(txt, msg));
+    } else fbCopy(txt, msg);
+  }
+  function fbCopy(txt, msg) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(msg || 'تم النسخ!'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function downloadWord(filename, title, bodyText, isRtl) {
+    const dir = isRtl ? 'rtl' : 'ltr';
+    const align = isRtl ? 'right' : 'left';
+    const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>${title}</title><style>body{font-family:Cairo,Arial,sans-serif;direction:${dir};text-align:${align};line-height:1.8;font-size:12pt;padding:24px;}</style></head><body><h2 style="color:#0f4c3a;margin-bottom:12px;">${title}</h2><div style="white-space:pre-wrap;">${bodyText.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div></body></html>`;
+    const blob = new Blob(['\ufeff', htmlDoc], { type: 'application/msword' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+    toast('تم تنزيل ملف Word بنجاح!');
+  }
+
+  // ---- Hash route support for manifest shortcuts ----
+  function checkHashTab() {
+    const h = (location.hash || '').replace('#','').trim();
+    if (h && document.getElementById('tab-' + h) && typeof switchTab === 'function') {
+      switchTab(h);
+    }
+  }
+  window.addEventListener('hashchange', checkHashTab);
+  setTimeout(checkHashTab, 250);
+
+  // ---- v29 Toolkit Modal ----
+  const v29Modal = document.getElementById('ms-v29-modal');
+  const v29Pill = document.getElementById('ms-v29-pill');
+  const v29Close = document.getElementById('ms-v29-close');
+  if (v29Pill && v29Modal) v29Pill.addEventListener('click', () => { v29Modal.classList.add('ms-open'); renderCacheStatus(); renderV29Daily(); });
+  if (v29Close && v29Modal) v29Close.addEventListener('click', () => v29Modal.classList.remove('ms-open'));
+  if (v29Modal) v29Modal.addEventListener('click', (e) => { if (e.target === v29Modal) v29Modal.classList.remove('ms-open'); });
+
+  document.querySelectorAll('.ms-v29-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.ms-v29-tab').forEach(b => b.classList.remove('ms-pt-active'));
+      btn.classList.add('ms-pt-active');
+      document.querySelectorAll('.ms-v29-pane').forEach(p => p.style.display = 'none');
+      const p = document.getElementById('v29-pane-' + btn.dataset.v29);
+      if (p) p.style.display = 'block';
+      if (btn.dataset.v29 === 'offline') renderCacheStatus();
+      if (btn.dataset.v29 === 'daily') renderV29Daily();
+    });
+  });
+
+  // Lite Mode
+  const LITE_KEY = 'ms_grad_lite_mode';
+  const liteToggle = document.getElementById('v29-lite-toggle');
+  function applyLite(on) {
+    document.body.classList.toggle('lite-mode', !!on);
+    if (liteToggle) liteToggle.checked = !!on;
+  }
+  try { applyLite(localStorage.getItem(LITE_KEY) === '1'); } catch(e) {}
+  if (liteToggle) liteToggle.addEventListener('change', () => {
+    applyLite(liteToggle.checked);
+    try { localStorage.setItem(LITE_KEY, liteToggle.checked ? '1' : '0'); } catch(e) {}
+    toast(liteToggle.checked ? 'تم تفعيل الوضع الخفيف!' : 'تم إيقاف الوضع الخفيف.');
+  });
+
+  // Cache Storage Live Status
+  const EXPECTED_FILES = [
+    { key: 'index.html', label: 'index.html (الرئيسية)' },
+    { key: 'ngo.html', label: 'ngo.html (المؤسسات)' },
+    { key: 'app.js', label: 'app.js (المحرك)' },
+    { key: 'manifest.json', label: 'manifest.json (التطبيق)' },
+    { key: 'tailwindcss', label: 'Tailwind CSS' },
+    { key: 'jszip', label: 'JSZip (تصدير الملفات)' }
+  ];
+  async function renderCacheStatus() {
+    const netEl = document.getElementById('v29-net-label');
+    const swEl = document.getElementById('v29-sw-label');
+    const box = document.getElementById('v29-cache-files');
+    if (netEl) netEl.textContent = navigator.onLine ? '🟢 متصل بالإنترنت (يعمل أوفلاين عند الانقطاع)' : '🟠 وضع عدم الاتصال (Offline Mode نشط)';
+    if (swEl) {
+      if ('serviceWorker' in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration().catch(() => null);
+        swEl.textContent = reg && reg.active ? 'Service Worker نشط: pal-grad-hub-v29' : 'Service Worker: قيد التثبيت...';
+      } else swEl.textContent = 'المتصفح لا يدعم Service Worker';
+    }
+    if (!box) return;
+    if (!('caches' in window)) { box.innerHTML = '<div>الذاكرة المؤقتة غير متاحة في هذا المتصفح.</div>'; return; }
+    const keys = await caches.keys().catch(() => []);
+    const allUrls = [];
+    for (const k of keys) {
+      const c = await caches.open(k).catch(() => null);
+      if (c) {
+        const reqs = await c.keys().catch(() => []);
+        reqs.forEach(r => allUrls.push(r.url));
+      }
+    }
+    box.innerHTML = EXPECTED_FILES.map(f => {
+      const ok = allUrls.some(u => u.includes(f.key));
+      return `<div style="padding:7px 9px;border-radius:9px;border:1px solid ${ok ? 'rgba(16,185,129,.45)' : 'rgba(245,158,11,.45)'};background:${ok ? 'rgba(16,185,129,.12)' : 'rgba(245,158,11,.10)'};display:flex;justify-content:space-between;align-items:center;"><span>${f.label}</span><strong>${ok ? '✅ محفوظ' : '⏳'}</strong></div>`;
+    }).join('');
+  }
+  const forceBtn = document.getElementById('v29-force-cache');
+  if (forceBtn) forceBtn.addEventListener('click', () => {
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: 'FORCE_CACHE_ALL' });
+      toast('جارٍ حفظ جميع الملفات للعمل بدون إنترنت...');
+      setTimeout(renderCacheStatus, 1800);
+    } else {
+      renderCacheStatus();
+      toast('تأكد من فتح المنصة عبر رابط GitHub Pages لحفظ الأوفلاين.');
+    }
+  });
+
+  // 12-point Thesis Readiness Checklist
+  const CK_KEY = 'ms_grad_v29_checklist';
+  const CK_ITEMS = [
+    'تطابق عنوان الرسالة مع المشكلة والأهداف والأسئلة',
+    'تحديث صفحات الغلاف (عربي/إنجليزي) وشعار الجامعة',
+    'مراجعة الإهداء والشكر والتقدير والإقرار العلمي',
+    'إضافة نموذج اعتماد لجنة المناقشة والتوقيعات',
+    'التحقق من صدق المحكمين وثبات ألفا كرونباخ (> 0.70)',
+    'فحص جميع جداول الفصل الرابع بصيغة APA 7',
+    'مراجعة التوثيق الداخلي وقائمة المراجع (APA 7)',
+    'التدقيق اللغوي والنحوي والتنقيط وعلامات الترقيم',
+    'فحص الفهارس (المحتويات، الجداول، الأشكال، الملاحق)',
+    'تجهيز عرض البوربوينت (10–14 شريحة) وتدريب 15 دقيقة',
+    'طباعة نسخ المناقشة وشهادات الشكر والتقدير',
+    'حفظ نسخة احتياطية كاملة (Word + PDF + SPSS)'
+  ];
+  let ckState = {};
+  try { ckState = JSON.parse(localStorage.getItem(CK_KEY) || '{}'); } catch(e) {}
+  function renderV29Checklist() {
+    const el = document.getElementById('v29-ck-list');
+    if (!el) return;
+    let done = 0;
+    el.innerHTML = CK_ITEMS.map((txt, i) => {
+      const checked = !!ckState[i];
+      if (checked) done++;
+      return `<label style="display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:9px;border:1px solid rgba(148,163,184,.25);background:${checked ? 'rgba(16,185,129,.12)' : 'rgba(15,23,42,.3)'};cursor:pointer;"><input type="checkbox" data-v29-ck="${i}" ${checked ? 'checked' : ''} style="margin-top:2px;"/><span>${txt}</span></label>`;
+    }).join('');
+    const pct = Math.round((done / CK_ITEMS.length) * 100);
+    const pctEl = document.getElementById('v29-ck-pct');
+    const barEl = document.getElementById('v29-ck-bar');
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (barEl) barEl.style.width = pct + '%';
+    el.querySelectorAll('[data-v29-ck]').forEach(cb => cb.addEventListener('change', () => {
+      ckState[cb.dataset.v29Ck] = cb.checked;
+      try { localStorage.setItem(CK_KEY, JSON.stringify(ckState)); } catch(e) {}
+      renderV29Checklist();
+    }));
+  }
+  renderV29Checklist();
+
+  // Deadlines Tracker
+  const DL_KEY = 'ms_grad_v29_deadlines';
+  let dlList = [];
+  try { dlList = JSON.parse(localStorage.getItem(DL_KEY) || '[]'); } catch(e) {}
+  function renderDeadlines() {
+    const box = document.getElementById('v29-dl-list');
+    if (!box) return;
+    if (!dlList.length) { box.innerHTML = '<div style="opacity:.75;padding:10px;text-align:center;">لا توجد مواعيد مضافة بعد. أضف موعد تسليم الرسالة أو منحة دراسية!</div>'; return; }
+    const now = new Date(); now.setHours(0,0,0,0);
+    dlList.sort((a,b) => a.date.localeCompare(b.date));
+    box.innerHTML = dlList.map((d, i) => {
+      const target = new Date(d.date + 'T00:00:00');
+      const diff = Math.round((target - now) / 86400000);
+      const badge = diff < 0 ? `انتهى منذ ${Math.abs(diff)} يوم` : diff === 0 ? 'اليوم!' : `متبقي ${diff} يوم`;
+      const col = diff <= 3 ? '#f43f5e' : diff <= 14 ? '#f59e0b' : '#10b981';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.35);"><div><strong>${d.title}</strong><div style="font-size:11px;opacity:.75;">${d.date}</div></div><div style="display:flex;align-items:center;gap:8px;"><span style="background:${col};color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">${badge}</span><button type="button" data-dl-del="${i}" style="background:transparent;border:none;color:#fda4af;cursor:pointer;font-weight:800;">✕</button></div></div>`;
+    }).join('');
+    box.querySelectorAll('[data-dl-del]').forEach(b => b.addEventListener('click', () => {
+      dlList.splice(Number(b.dataset.dlDel), 1);
+      try { localStorage.setItem(DL_KEY, JSON.stringify(dlList)); } catch(e) {}
+      renderDeadlines();
+    }));
+  }
+  const dlAdd = document.getElementById('v29-dl-add');
+  if (dlAdd) dlAdd.addEventListener('click', () => {
+    const t = (document.getElementById('v29-dl-title').value || '').trim();
+    const dt = (document.getElementById('v29-dl-date').value || '').trim();
+    if (!t || !dt) { toast('أدخل عنوان الموعد والتاريخ أولاً.'); return; }
+    dlList.push({ title: t, date: dt });
+    try { localStorage.setItem(DL_KEY, JSON.stringify(dlList)); } catch(e) {}
+    document.getElementById('v29-dl-title').value = '';
+    renderDeadlines();
+    toast('تمت إضافة الموعد!');
+  });
+  renderDeadlines();
+
+  // Quick Notes
+  const NOTE_KEY = 'ms_grad_v29_notes';
+  const notesTa = document.getElementById('v29-notes-ta');
+  try { if (notesTa) notesTa.value = localStorage.getItem(NOTE_KEY) || ''; } catch(e) {}
+  if (notesTa) notesTa.addEventListener('input', () => { try { localStorage.setItem(NOTE_KEY, notesTa.value); } catch(e) {} });
+  const nc = document.getElementById('v29-notes-copy');
+  if (nc) nc.addEventListener('click', () => copyText(notesTa.value, 'تم نسخ الملاحظات!'));
+  const nd = document.getElementById('v29-notes-dl');
+  if (nd) nd.addEventListener('click', () => {
+    const blob = new Blob([notesTa.value || ''], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'research_notes.txt'; a.click();
+  });
+  const ncl = document.getElementById('v29-notes-clr');
+  if (ncl) ncl.addEventListener('click', () => { notesTa.value = ''; try { localStorage.removeItem(NOTE_KEY); } catch(e) {} toast('تم مسح الملاحظات.'); });
+
+  // Daily Analytics View
+  function renderV29Daily() {
+    const stats = window.__MS_GRAD_STATS_GET__ ? window.__MS_GRAD_STATS_GET__() : {};
+    const days = Object.keys(stats).sort().reverse();
+    const today = new Date().toISOString().slice(0,10);
+    const tObj = stats[today] || { visits: 1, clicks: 0, mobile: 0, desktop: 0 };
+    const totalV = days.reduce((s, d) => s + (stats[d].visits || 0), 0);
+    const totalC = days.reduce((s, d) => s + (stats[d].clicks || 0), 0);
+    const kpi = document.getElementById('v29-daily-kpis');
+    if (kpi) {
+      kpi.innerHTML = [
+        ['زيارات اليوم', tObj.visits || 1],
+        ['نقرات اليوم', tObj.clicks || 0],
+        ['إجمالي الزيارات', totalV],
+        ['إجمالي النقرات', totalC]
+      ].map(([l,v]) => `<div style="padding:9px;border-radius:10px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);text-align:center;"><div style="font-size:11px;opacity:.8;">${l}</div><div style="font-size:18px;font-weight:800;">${v}</div></div>`).join('');
+    }
+    const tbl = document.getElementById('v29-daily-table');
+    if (tbl) {
+      tbl.innerHTML = `<table style="width:100%;font-size:11.5px;border-collapse:collapse;text-align:center;"><thead><tr style="background:rgba(15,23,42,.7);"><th style="padding:6px;">التاريخ</th><th>الزيارات</th><th>النقرات</th><th>جوال</th><th>حاسوب</th></tr></thead><tbody>${days.slice(0,14).map(d => {
+        const r = stats[d];
+        return `<tr style="border-top:1px solid rgba(148,163,184,.2);"><td style="padding:6px;">${d}</td><td>${r.visits||0}</td><td>${r.clicks||0}</td><td>${r.mobile||0}</td><td>${r.desktop||0}</td></tr>`;
+      }).join('')}</tbody></table>`;
+    }
+  }
+
+  // =====================================================================
+  // STATISTICAL RESEARCH ASSISTANT LOGIC
+  // =====================================================================
+  window.saSwitchSub = function(name) {
+    document.querySelectorAll('.sa-pane').forEach(p => p.classList.add('hidden'));
+    const t = document.getElementById('sa-pane-' + name);
+    if (t) t.classList.remove('hidden');
+    document.querySelectorAll('.sa-sub-btn').forEach(b => {
+      const active = b.getAttribute('onclick').includes("'" + name + "'");
+      b.className = 'sa-sub-btn px-3 py-2 rounded-xl text-xs cursor-pointer ' + (active ? 'font-extrabold bg-white text-emerald-950 shadow-sm' : 'font-bold bg-emerald-800/80 text-white border border-emerald-600/60 hover:bg-emerald-700');
+    });
+  };
+  window.saCopyEl = function(id, msg) {
+    const el = document.getElementById(id);
+    if (el) copyText(el.innerText || el.value || el.textContent, msg);
+  };
+
+  window.saRunWizard = function() {
+    const goal = document.getElementById('sa-goal').value;
+    const scale = document.getElementById('sa-scale').value;
+    const groups = document.getElementById('sa-groups').value;
+    const dist = document.getElementById('sa-dist').value;
+
+    let name = '', spss = '', assume = '', apa = '', mistakes = '';
+    if (goal === 'desc') {
+      if (scale === 'nominal') {
+        name = 'التكرارات والنسب المئوية (Frequencies & Percentages)';
+        spss = 'Analyze → Descriptive Statistics → Frequencies';
+        assume = 'تأكد من ترميز الفئات وعدم وجود قيم مفقودة غير معالجة.';
+        apa = 'أظهرت نتائج التوزيع التكراري أن فئة (ذكور) مثّلت النسبة الأعلى بواقع n = 112 (56.0%)، مقارنة بفئة (إناث) بواقع n = 88 (44.0%).';
+      } else {
+        name = 'المتوسط الحسابي والانحراف المعياري والوزن النسبي (Mean, SD, Relative Weight)';
+        spss = 'Analyze → Descriptive Statistics → Descriptives';
+        assume = 'إذا كان التوزيع ملتوياً بشدة، أرفق الوسيط والمدى الربيعي (Median & IQR).';
+        apa = 'حصل المحور الأول على متوسط حسابي بلغ (M = 4.12, SD = 0.61) وبوزن نسبي مقداره (82.4%)، ما يشير إلى درجة موافقة مرتفعة.';
+      }
+      mistakes = 'تجنب الاكتفاء بالمتوسط الحسابي للبيانات الفئوية أو تجاهل عرض الانحراف المعياري.';
+    } else if (goal === 'rel') {
+      name = scale === 'nominal' ? 'ثبات كودير-ريتشاردسون (KR-20) أو معامل كابا (Cohen\'s Kappa)' : 'معامل ألفا كرونباخ (Cronbach\'s Alpha) والصدق البنائي (Pearson / KMO)';
+      spss = 'Analyze → Scale → Reliability Analysis → Model: Alpha';
+      assume = 'القيمة المقبولة أكاديمياً α ≥ 0.70 (و≥ 0.60 مقبولة في الدراسات الاستكشافية الأولية).';
+      apa = 'بلغ معامل الثبات الكلي لأداة الدراسة باستخدام ألفا كرونباخ (α = 0.89)، وهي قيمة مرتفعة تدل على تمتع الأداة بدرجة عالية من الاتساق الداخلي.';
+      mistakes = 'لا تحسب ألفا كرونباخ للمتغيرات الديموغرافية (الجنس/العمر)، بل احسبه لفقرات المقاييس فقط.';
+    } else if (goal === 'corr') {
+      if (scale === 'nominal') {
+        name = 'اختبار مربع كاي للاستقلالية (Chi-Square Test) ومعامل Cramer\'s V';
+        spss = 'Analyze → Descriptive Statistics → Crosstabs → Statistics: Chi-square';
+        assume = 'يجب ألا يزيد عدد الخلايا ذات التكرار المتوقع < 5 عن 20%.';
+        apa = 'أظهرت نتائج اختبار مربع كاي وجود ارتباط ذي دلالة إحصائية بين المتغيرين، χ²(2, N = 200) = 14.32, p = .001, V = .27.';
+      } else if (dist === 'param' && scale === 'scale') {
+        name = 'معامل ارتباط بيرسون (Pearson Product-Moment Correlation, r)';
+        spss = 'Analyze → Correlate → Bivariate → Pearson';
+        assume = 'علاقة خطية، متغيران كميان، وتوزيع طبيعي خالٍ من القيم المتطرفة.';
+        apa = 'أظهرت نتائج معامل ارتباط بيرسون وجود علاقة طردية موجبة وذات دلالة إحصائية قوية، r(198) = .64, p < .001.';
+      } else {
+        name = 'معامل ارتباط سبيرمان للرتب (Spearman\'s Rho, ρ)';
+        spss = 'Analyze → Correlate → Bivariate → Spearman';
+        assume = 'مناسب للبيانات الرتبية أو غير الطبيعية أو عند وجود قيم شاذة.';
+        apa = 'أظهر اختبار سبيرمان للرتب وجود علاقة طردية دالة إحصائياً، rₛ(198) = .58, p < .001.';
+      }
+      mistakes = 'الارتباط الإحصائي القوي لا يثبت السببية وحده؛ فسّره كـ "علاقة" وليس "أثراً سببياً".';
+    } else if (goal === 'reg') {
+      if (scale === 'nominal') {
+        name = 'الانحدار اللوجستي الثنائي أو المتعدد (Logistic Regression)';
+        spss = 'Analyze → Regression → Binary Logistic';
+        assume = 'متغير تابع ثنائي (0/1)، وعدم وجود تعددية خطية عالية (Multicollinearity).';
+        apa = 'أظهر نموذج الانحدار اللوجستي دلالة إحصائية، χ²(3) = 28.4, p < .001، وفسّر 31% من التباين (Nagelkerke R² = .31).';
+      } else {
+        name = 'الانحدار الخطي البسيط أو المتعدد (Multiple Linear Regression)';
+        spss = 'Analyze → Regression → Linear';
+        assume = 'اعتدالية البواقي، VIF < 5 (أو < 10)، وDurbin-Watson قريب من 2.';
+        apa = 'أظهرت نتائج الانحدار أن النموذج دال إحصائياً، F(3, 196) = 34.2, p < .001، ويفسّر ما نسبته 34.4% من التباين (R² = .344).';
+      }
+      mistakes = 'يجب فحص معامل تضخم التباين (VIF) واعتدالية البواقي قبل اعتماد نتائج الانحدار.';
+    } else { // diff
+      if (scale === 'nominal') {
+        name = 'اختبار مربع كاي (Chi-Square) أو اختبار ماكنيمار (McNemar للقبلي/البعدي)';
+        spss = 'Analyze → Descriptive Statistics → Crosstabs → Statistics';
+        assume = 'البيانات فئوية مستقلة (أو مرتبطة في حالة McNemar).';
+        apa = 'توجد فروق ذات دلالة إحصائية في التوزيع التكراري بين المجموعتين، χ²(1, N = 200) = 9.85, p = .002.';
+      } else if (groups === '1') {
+        name = dist === 'param' ? 'اختبار T لعينة واحدة (One-Sample t-test)' : 'اختبار ويلكوكسون لعينة واحدة (One-Sample Wilcoxon)';
+        spss = 'Analyze → Compare Means → One-Sample T Test';
+        assume = 'مقارنة متوسط العينة بقيمة محكية معروفة (مثل 3 في مقياس ليكرت الخماسي).';
+        apa = 'أظهر اختبار T لعينة واحدة أن متوسط العينة (M = 3.82) أعلى بدلالة إحصائية من المحك (3.00)، t(199) = 12.40, p < .001.';
+      } else if (groups === '2ind') {
+        name = dist === 'param' ? 'اختبار T لعينتين مستقلتين (Independent-Samples t-test)' : 'اختبار مان-ويتني (Mann-Whitney U Test)';
+        spss = dist === 'param' ? 'Analyze → Compare Means → Independent-Samples T Test' : 'Analyze → Nonparametric Tests → Legacy Dialogs → 2 Independent Samples';
+        assume = dist === 'param' ? 'تجانس التباين (Levene\'s Test p > 0.05) واعتدالية التوزيع.' : 'بديل ممتاز عندما تفشل فرضية التوزيع الطبيعي.';
+        apa = dist === 'param'
+          ? 'توجد فروق ذات دلالة إحصائية لصالح المجموعة الأولى (M = 4.12, SD = 0.61) مقارنة بالثانية (M = 3.65, SD = 0.70)، t(198) = 4.92, p < .001.'
+          : 'أظهر اختبار مان-ويتني وجود فروق دالة إحصائياً بين المجموعتين (U = 3120.5, z = -3.41, p = .001).';
+      } else if (groups === '2pair') {
+        name = dist === 'param' ? 'اختبار T لعينتين مرتبطتين (Paired-Samples t-test)' : 'اختبار ويلكوكسون للرتب المؤشرة (Wilcoxon Signed-Rank)';
+        spss = 'Analyze → Compare Means → Paired-Samples T Test';
+        assume = 'نفس الأفراد خضعوا للقياس مرتين (قبلي وبعدي).';
+        apa = 'كشفت النتائج عن تحسن دال إحصائياً في القياس البعدي (M = 4.25) مقارنة بالقبلي (M = 3.10)، t(49) = 9.15, p < .001.';
+      } else {
+        name = dist === 'param' ? 'تحليل التباين الأحادي (One-Way ANOVA) + اختبار بعدي (Tukey/Scheffé)' : 'اختبار كروسكال-واليس (Kruskal-Wallis H Test)';
+        spss = dist === 'param' ? 'Analyze → Compare Means → One-Way ANOVA' : 'Analyze → Nonparametric Tests → Legacy Dialogs → K Independent Samples';
+        assume = 'عند دلالة F (p < 0.05)، يجب إجراء المقارنات البعدية لمعرفة لصالح أي مجموعة توجد الفروق.';
+        apa = 'أظهر تحليل التباين الأحادي فروقاً ذات دلالة إحصائية بين المجموعات، F(2, 197) = 6.45, p = .002, η² = .06.';
+      }
+      mistakes = 'إذا استخدمت ANOVA وكانت النتيجة دالة، لا تتوقف قبل عرض جدول المقارنات البعدية (Post-Hoc).';
+    }
+
+    document.getElementById('sa-wizard-result').innerHTML = `
+      <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+        <span class="inline-block text-[10.5px] font-extrabold bg-emerald-800 text-white px-2.5 py-0.5 rounded-full">الاختبار الموصى به</span>
+        <h4 class="text-lg font-extrabold text-emerald-950">${name}</h4>
+        <div class="text-xs font-mono bg-white border border-emerald-200 rounded-xl px-3 py-2 text-emerald-900">مسار SPSS: ${spss}</div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200"><strong class="text-blue-950 block mb-1">✅ أهم الافتراضات:</strong>${assume}</div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><strong class="text-rose-950 block mb-1">⚠️ خطأ شائع يجب تجنّبه:</strong>${mistakes}</div>
+      </div>
+      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
+        <strong class="text-slate-900 block">📝 نموذج صياغة جاهز للفصل الرابع (APA 7):</strong>
+        <p id="sa-wizard-apa-text" class="text-slate-800 leading-relaxed font-medium">${apa}</p>
+      </div>`;
+  };
+  saRunWizard();
+
+  // Descriptive Stats Calculator
+  window.saLoadDescSample = function() {
+    document.getElementById('sa-desc-input').value = '4, 5, 4, 4, 3, 5, 4, 2, 5, 4, 3, 4, 5, 4, 4, 3, 5, 4, 4, 5';
+    saCalcDesc();
+  };
+  window.saCalcDesc = function() {
+    const raw = (document.getElementById('sa-desc-input').value || '').trim();
+    const nums = raw.split(/[\s,;،]+/).map(Number).filter(n => !isNaN(n) && isFinite(n));
+    const out = document.getElementById('sa-desc-output');
+    const interp = document.getElementById('sa-desc-interp');
+    if (nums.length < 2) { out.innerHTML = '<div class="col-span-4 text-xs text-rose-700 font-bold">أدخل رقمين على الأقل لحساب المؤشرات الإحصائية.</div>'; interp.classList.add('hidden'); return; }
+    const n = nums.length;
+    const sorted = [...nums].sort((a,b) => a - b);
+    const sum = nums.reduce((a,b) => a + b, 0);
+    const mean = sum / n;
+    const median = n % 2 === 0 ? (sorted[n/2 - 1] + sorted[n/2]) / 2 : sorted[Math.floor(n/2)];
+    const freq = {}; let mode = sorted[0], maxF = 0;
+    nums.forEach(v => { freq[v] = (freq[v] || 0) + 1; if (freq[v] > maxF) { maxF = freq[v]; mode = v; } });
+    const varS = nums.reduce((s,v) => s + Math.pow(v - mean, 2), 0) / (n - 1);
+    const sdS = Math.sqrt(varS);
+    const min = sorted[0], max = sorted[n - 1];
+    const maxScale = Number(document.getElementById('sa-likert-max').value) || 5;
+    const relWeight = (mean / maxScale) * 100;
+    out.innerHTML = [
+      ['العدد (n)', n], ['المتوسط (Mean)', mean.toFixed(3)], ['الانحراف المعياري (SD)', sdS.toFixed(3)],
+      ['الوسيط (Median)', median.toFixed(2)], ['المنوال (Mode)', mode], ['التباين (Variance)', varS.toFixed(3)],
+      ['أدنى / أعلى قيمة', `${min} / ${max}`], ['الوزن النسبي (%)', relWeight.toFixed(1) + '%']
+    ].map(([l,v]) => `<div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-center"><div class="text-[10.5px] text-emerald-900 font-bold">${l}</div><div class="text-sm font-extrabold text-emerald-950">${v}</div></div>`).join('');
+    let deg = relWeight >= 84.2 ? 'مرتفعة جداً' : relWeight >= 68.2 ? 'مرتفعة' : relWeight >= 52.2 ? 'متوسطة' : relWeight >= 36.2 ? 'منخفضة' : 'منخفضة جداً';
+    interp.classList.remove('hidden');
+    interp.innerHTML = `<strong>جملة جاهزة للتقرير:</strong> بلغ المتوسط الحسابي (${mean.toFixed(2)}) بانحراف معياري (${sdS.toFixed(2)}) ووزن نسبي (${relWeight.toFixed(1)}%) لعينة قوامها (n = ${n})، وهو ما يعكس درجة تقدير <strong>${deg}</strong> وفقاً لمقياس من ${maxScale}.`;
+  };
+
+  // Cronbach's Alpha
+  window.saLoadAlphaSample = function() {
+    document.getElementById('sa-alpha-input').value =
+`4,4,5,4,4
+3,3,4,3,3
+5,5,5,4,5
+4,3,4,4,4
+2,3,2,3,2
+4,5,4,4,5
+5,4,5,5,5
+3,4,3,4,3
+4,4,4,5,4
+3,3,3,2,3`;
+    saCalcAlpha();
+  };
+  window.saCalcAlpha = function() {
+    const lines = (document.getElementById('sa-alpha-input').value || '').trim().split(/\n+/).map(l => l.trim()).filter(Boolean);
+    const matrix = lines.map(l => l.split(/[\s,;،\t]+/).map(Number).filter(n => !isNaN(n)));
+    const out = document.getElementById('sa-alpha-output');
+    const sent = document.getElementById('sa-alpha-sentence');
+    if (matrix.length < 2 || matrix[0].length < 2) {
+      out.classList.remove('hidden');
+      out.innerHTML = '<strong class="text-rose-700">أدخل صفّين وعمودين على الأقل (كل سطر مستجيب، وكل عمود فقرة).</strong>';
+      return;
+    }
+    const k = matrix[0].length;
+    const valid = matrix.filter(r => r.length === k);
+    const n = valid.length;
+    if (n < 2) { out.classList.remove('hidden'); out.innerHTML = '<strong class="text-rose-700">تأكد من تساوي عدد الفقرات في جميع السطور.</strong>'; return; }
+    let sumItemVars = 0;
+    for (let j = 0; j < k; j++) {
+      const col = valid.map(r => r[j]);
+      const m = col.reduce((a,b) => a+b, 0) / n;
+      const v = col.reduce((s,x) => s + Math.pow(x - m, 2), 0) / (n - 1);
+      sumItemVars += v;
+    }
+    const totals = valid.map(r => r.reduce((a,b) => a+b, 0));
+    const mT = totals.reduce((a,b) => a+b, 0) / n;
+    const varT = totals.reduce((s,x) => s + Math.pow(x - mT, 2), 0) / (n - 1);
+    const alpha = varT === 0 ? 0 : (k / (k - 1)) * (1 - (sumItemVars / varT));
+    const lbl = alpha >= 0.9 ? 'ممتاز' : alpha >= 0.8 ? 'جيد جداً' : alpha >= 0.7 ? 'مقبول أكاديمياً' : alpha >= 0.6 ? 'مقبول استكشافياً (يحتاج تحسيناً)' : 'ضعيف (يُرجى مراجعة الفقرات أو حذف الفقرة الضعيفة)';
+    const txt = `بلغ معامل الثبات ألفا كرونباخ (${alpha.toFixed(3)}) لعدد (${k}) فقرات وعينة (${n}) مستجيباً، مما يدل على اتساق داخلي بمستوى (${lbl}).`;
+    sent.textContent = txt;
+    out.classList.remove('hidden');
+    out.innerHTML = `<div class="text-lg font-extrabold">α = ${alpha.toFixed(3)} — ${lbl}</div><div>عدد المستجيبين (n): <strong>${n}</strong> | عدد الفقرات (k): <strong>${k}</strong></div><div class="pt-1 text-slate-700">${txt}</div>`;
+  };
+
+  // Sample Size & Cohen's d
+  window.saCalcSample = function() {
+    const N = Number(document.getElementById('sa-N').value) || 0;
+    const Z = Number(document.getElementById('sa-conf').value) || 1.96;
+    const d = Number(document.getElementById('sa-err').value) || 0.05;
+    const drop = Math.min(50, Math.max(0, Number(document.getElementById('sa-drop').value) || 0));
+    const p = 0.5;
+    let n = 0, method = '';
+    if (N > 0) {
+      n = Math.ceil((N * p * (1 - p)) / (((N - 1) * (d * d / (Z * Z))) + (p * (1 - p))));
+      method = 'معادلة ستيفن ثومبسون (Steven Thompson) للمجتمع المحدّد';
+    } else {
+      n = Math.ceil((Z * Z * p * (1 - p)) / (d * d));
+      method = 'معادلة كوكران (Cochran) للمجتمع غير المحدّد';
+    }
+    const distN = Math.ceil(n / (1 - drop / 100));
+    const out = document.getElementById('sa-sample-out');
+    out.classList.remove('hidden');
+    out.innerHTML = `<div class="text-base font-extrabold">الحد الأدنى للعينة الصالحة: ${n} مستجيباً</div><div>العدد الموصى بتوزيعه (بعد إضافة فاقد ${drop}%): <strong>${distN} استبانة</strong></div><div class="text-[11px] opacity-80">المعادلة المستخدمة: ${method}</div><div class="p-2.5 bg-white rounded-xl border border-emerald-200 mt-1">تم تحديد حجم العينة باستخدام ${method} عند مستوى ثقة (${Z===1.96?'95%':Z===2.576?'99%':'90%'}) وهامش خطأ (${(d*100).toFixed(0)}%)، فبلغ الحد الأدنى (${n}) مستجيباً${N>0?' من مجتمع قدره ('+N+')':''}، وتم توزيع (${distN}) استبانة لتعويض الفاقد المحتمل.</div>`;
+  };
+  window.saCalcCohen = function() {
+    const m1 = Number(document.getElementById('sa-m1').value) || 0;
+    const s1 = Number(document.getElementById('sa-s1').value) || 1;
+    const m2 = Number(document.getElementById('sa-m2').value) || 0;
+    const s2 = Number(document.getElementById('sa-s2').value) || 1;
+    const sp = Math.sqrt((s1*s1 + s2*s2) / 2);
+    const d = sp === 0 ? 0 : Math.abs(m1 - m2) / sp;
+    const lvl = d >= 0.8 ? 'كبير (Large Effect)' : d >= 0.5 ? 'متوسط (Medium Effect)' : d >= 0.2 ? 'صغير (Small Effect)' : 'ضئيل جداً (Negligible)';
+    const out = document.getElementById('sa-cohen-out');
+    out.classList.remove('hidden');
+    out.innerHTML = `<div class="text-lg font-extrabold">Cohen's d = ${d.toFixed(3)}</div><div>التفسير العملي لحجم الأثر: <strong>${lvl}</strong></div><div class="text-[11px] opacity-80">المعايير القياسية لـ Cohen (1988): 0.2 صغير • 0.5 متوسط • 0.8 كبير</div>`;
+  };
+
+  // APA 7 Builder
+  window.saBuildApa = function() {
+    const type = document.getElementById('sa-apa-type').value;
+    const v = document.getElementById('sa-apa-var').value || 'المتغير التابع';
+    const iv = document.getElementById('sa-apa-iv').value || 'المتغير المستقل';
+    const st = document.getElementById('sa-apa-stat').value || '0.00';
+    const df = document.getElementById('sa-apa-df').value || '100';
+    const p = Number(document.getElementById('sa-apa-p').value);
+    const sig = !isNaN(p) && p < 0.05;
+    const pTxt = !isNaN(p) ? (p < 0.001 ? 'p < .001' : 'p = .' + String(p.toFixed(3)).replace('0.','')) : 'p = .050';
+    let s = '';
+    if (type === 'ttest') s = `أظهرت نتائج اختبار (t) لعينتين مستقلتين ${sig ? 'وجود فروق ذات دلالة إحصائية' : 'عدم وجود فروق ذات دلالة إحصائية'} في "${v}" تُعزى إلى متغير "${iv}"، حيث بلغت قيمة t(${df}) = ${st}, ${pTxt} (عند مستوى دلالة α = 0.05).`;
+    else if (type === 'paired') s = `أظهرت نتائج اختبار (t) لعينتين مرتبطتين ${sig ? 'وجود فروق ذات دلالة إحصائية' : 'عدم وجود فروق دالة إحصائياً'} بين القياسين القبلي والبعدي في "${v}"، t(${df}) = ${st}, ${pTxt}.`;
+    else if (type === 'anova') s = `بيّنت نتائج تحليل التباين الأحادي (One-Way ANOVA) ${sig ? 'وجود فروق ذات دلالة إحصائية' : 'عدم وجود فروق ذات دلالة إحصائية'} في "${v}" وفقاً لمتغير "${iv}"، F(${df}) = ${st}, ${pTxt}.`;
+    else if (type === 'pearson') s = `كشفت نتائج معامل ارتباط بيرسون عن ${sig ? 'وجود علاقة ارتباطية ذات دلالة إحصائية' : 'عدم وجود علاقة ارتباطية دالة إحصائياً'} بين "${v}" و"${iv}"، r(${df}) = ${st}, ${pTxt}.`;
+    else s = `أظهرت نتائج تحليل الانحدار الخطي أن النموذج المقترح لمتغير "${iv}" ${sig ? 'دال إحصائياً في التنبؤ بـ' : 'غير دال إحصائياً في التنبؤ بـ'} "${v}"، F(${df}) = ${st}, ${pTxt}.`;
+    document.getElementById('sa-apa-preview').textContent = s;
+  };
+  saBuildApa();
+  window.saExportApaWord = function() {
+    downloadWord('APA7_Chapter4_Result.doc', 'صياغة نتيجة إحصائية — الفصل الرابع (APA 7)', document.getElementById('sa-apa-preview').textContent, true);
+  };
+
+  // Glossary
+  const SA_GLOSSARY = [
+    { t: 'p-value / Sig.', d: 'قيمة الدلالة الإحصائية؛ إذا كانت أقل من 0.05 نرفض الفرضية الصفرية ونقبل وجود فرق أو علاقة دالة.' },
+    { t: 'Cronbach\'s Alpha (α)', d: 'مؤشر الاتساق الداخلي وثبات أداة الدراسة (الاستبيان). المقبول عادة ≥ 0.70.' },
+    { t: 'R² (Coefficient of Determination)', d: 'معامل التحديد؛ يوضّح النسبة المئوية من تباين المتغير التابع التي يفسّرها النموذج.' },
+    { t: 'VIF (Variance Inflation Factor)', d: 'معامل تضخم التباين لكشف التعددية الخطية بين المتغيرات المستقلة؛ يجب أن يكون < 5 (أو < 10).' },
+    { t: 'Levene\'s Test', d: 'اختبار تجانس التباين قبل قراءة صف اختبار T لعينتين مستقلتين. إذا كان p > 0.05 نقرأ الصف الأول.' },
+    { t: 'KMO & Bartlett\'s Test', d: 'مؤشر كفاية العينة للتحليل العاملي. القيمة المقبولة لـ KMO ≥ 0.60.' },
+    { t: 'Cohen\'s d', d: 'حجم الأثر العملي للفرق بين متوسطين: 0.2 صغير، 0.5 متوسط، 0.8 كبير.' },
+    { t: 'Shapiro-Wilk / K-S', d: 'اختبار اعتدالية التوزيع الطبيعي للبيانات. إذا كان p > 0.05 فالتوزيع طبيعي (بارامتري).' },
+    { t: 'IQR (المدى الربيعي)', d: 'مقياس تشتت مصاحب للوسيط للبيانات غير الطبيعية (Q3 - Q1).' },
+    { t: 'Post-Hoc (Tukey / Scheffé)', d: 'اختبارات المقارنات البعدية المستخدمة بعد دلالة ANOVA لتحديد أي مجموعتين تختلفان.' },
+    { t: 'Standardized Beta (β)', d: 'معامل الانحدار المعياري؛ يُستخدم لمقارنة قوة تأثير المتغيرات المستقلة داخل النموذج.' },
+    { t: 'Mann-Whitney U', d: 'البديل اللابارامتري لاختبار T لعينتين مستقلتين عند عدم اعتدالية التوزيع.' }
+  ];
+  window.saRenderGlossary = function() {
+    const q = (document.getElementById('sa-glossary-search').value || '').toLowerCase().trim();
+    const list = SA_GLOSSARY.filter(g => !q || g.t.toLowerCase().includes(q) || g.d.toLowerCase().includes(q));
+    document.getElementById('sa-glossary-list').innerHTML = list.map(g => `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs font-extrabold text-emerald-900 mb-1" dir="ltr" style="text-align:right;">${g.t}</div><p class="text-xs text-slate-700 leading-relaxed">${g.d}</p></div>`).join('');
+  };
+  saRenderGlossary();
+
+  // =====================================================================
+  // SCHOLARSHIPS HUB & DOCUMENT BUILDER LOGIC
+  // =====================================================================
+  const SCHOLARSHIPS = [
+    { name: 'منحة شيفنينج البريطانية (Chevening)', type: 'external', country: 'المملكة المتحدة', deg: ['MA'], cover: 'تمويل كامل (رسوم + معيشة + تذاكر)', window: 'أغسطس – نوفمبر سنوياً', docs: '4 مقالات قيادة + 3 جامعات + 2 توصية + خبرة سنتين', url: 'https://www.chevening.org/' },
+    { name: 'منحة إيراسموس موندوس (Erasmus Mundus)', type: 'external', country: 'الاتحاد الأوروبي', deg: ['MA'], cover: 'تمويل كامل + راتب شهري سخي', window: 'أكتوبر – يناير غالباً', docs: 'SOP + توصيتان + CV أوروبي + IELTS/TOEFL', url: 'https://erasmus-plus.ec.europa.eu/' },
+    { name: 'منحة فولبرايت الأمريكية (Fulbright Palestine)', type: 'external', country: 'الولايات المتحدة', deg: ['MA'], cover: 'تمويل كامل شامل التأمين والسفر', window: 'فبراير – مايو سنوياً', docs: 'Study Objective + Personal Statement + 3 توصيات + TOEFL', url: 'https://www.amideast.org/west-bank-gaza' },
+    { name: 'منحة داد الألمانية (DAAD EPOS)', type: 'external', country: 'ألمانيا', deg: ['MA','PhD'], cover: 'راتب شهري + تأمين + سفر + دورات لغة', window: 'أغسطس – أكتوبر حسب البرنامج', docs: 'Motivation Letter + CV + خبرة سنتين + توصيتان', url: 'https://www.daad.de/en/' },
+    { name: 'المنح التركية (Türkiye Bursları)', type: 'external', country: 'تركيا', deg: ['BA','MA','PhD'], cover: 'تمويل كامل + سكن + لغة تركية سنة', window: 'يناير – فبراير سنوياً', docs: 'خطاب نوايا + شهادات + توصيتان + مقترح بحثي (ماجستير/دكتوراه)', url: 'https://www.turkiyeburslari.gov.tr/' },
+    { name: 'منحة HESPAL للجامعات الفلسطينية', type: 'external', country: 'المملكة المتحدة', deg: ['MA','PhD'], cover: 'مخصصة لكوادر وموظفي الجامعات الفلسطينية', window: 'حسب إعلان المجلس الثقافي البريطاني', docs: 'ترشيح الجامعة + مقترح بحثي + IELTS', url: 'https://www.britishcouncil.ps/' },
+    { name: 'منحة الحكومة الهنغارية (Stipendium Hungaricum)', type: 'external', country: 'هنغاريا', deg: ['BA','MA','PhD'], cover: 'رسوم + سكن + راتب + تأمين', window: 'نوفمبر – يناير سنوياً', docs: 'Motivation Letter + ترشيح وزارة التعليم العالي الفلسطينية', url: 'https://stipendiumhungaricum.hu/' },
+    { name: 'منحة الحكومة اليابانية (MEXT)', type: 'external', country: 'اليابان', deg: ['BA','MA','PhD'], cover: 'تمويل كامل + سنة لغة يابانية', window: 'أبريل – يونيو سنوياً', docs: 'خطة بحثية + شهادة صحية + خطابات توصية', url: 'https://www.studyinjapan.go.jp/' },
+    { name: 'منح معهد الدوحة للدراسات العليا', type: 'external', country: 'قطر', deg: ['MA'], cover: 'تمويل كامل للطلبة الدوليين والعرب', window: 'سبتمبر – يناير سنوياً', docs: 'بيان شخصي + عينة كتابة + توصيتان', url: 'https://www.dohainstitute.edu.qa/' },
+    { name: 'منح جامعة قطر للدراسات العليا', type: 'external', country: 'قطر', deg: ['MA','PhD'], cover: 'إعفاء رسوم + سكن + راتب شهري', window: 'فصل الخريف والربيع', docs: 'SOP + توصيتان + IELTS/TOEFL + كشف علامات', url: 'https://www.qu.edu.qa/' },
+    { name: 'برامج AMIDEAST & ANERA للمنح والتدريب', type: 'external', country: 'دولي / فلسطين', deg: ['BA','MA'], cover: 'منح دراسية وبرامج قيادة وتبادل', window: 'على مدار العام', docs: 'نموذج تقديم + مقالات قصيرة + كشف علامات', url: 'https://www.anera.org/' },
+    { name: 'منح وزارة التربية والتعليم العالي الفلسطينية', type: 'internal', country: 'فلسطين / دول صديقة', deg: ['BA','MA','PhD'], cover: 'مقاعد ومنح سنوية وفق المعدل والتنافس', window: 'أبريل – يوليو سنوياً', docs: 'كشف الثانوية/البكالوريوس + هوية + تصديق الوزارة', url: 'https://www.mohe.pna.ps/' },
+    { name: 'منح التفوق الأكاديمي بالجامعات الفلسطينية', type: 'internal', country: 'فلسطين (جميع الجامعات)', deg: ['BA','MA'], cover: 'إعفاء جزئي أو كامل (25% – 100%)', window: 'بداية كل فصل دراسي', docs: 'المعدل الفصلي/التوجيهي (عادة ≥ 90%)', url: 'https://www.mohe.pna.ps/' },
+    { name: 'صندوق إقراض الطلبة الفلسطينيين', type: 'internal', country: 'فلسطين', deg: ['BA','MA'], cover: 'قرض حسن ميسّر يُسدّد بعد التخرج', window: 'بداية العام الجامعي', docs: 'إثبات دراسة + بيانات الدخل والأسرة', url: 'https://www.iqrad.edu.ps/' },
+    { name: 'مؤسسة التعاون (Taawon) — دعم الطلبة', type: 'internal', country: 'فلسطين (غزة والضفة)', deg: ['BA'], cover: 'منح جزئية لتغطية الأقساط الجامعية', window: 'حسب الحملات السنوية', docs: 'بحث اجتماعي + كشف علامات + شهادة قيد', url: 'https://www.taawon.org/' },
+    { name: 'مؤسسة منيب رشيد المصري للمنح الدراسية', type: 'internal', country: 'فلسطين', deg: ['BA','MA'], cover: 'دعم رسوم للمتفوقين والمحتاجين', window: 'يُعلن عبر الجامعات الشريكة', docs: 'طلب عمادة شؤون الطلبة + تفوق أكاديمي', url: 'https://www.munib-masri.org/' },
+    { name: 'منح الإخوة وأبناء العاملين وحفظة القرآن', type: 'internal', country: 'الجامعات الفلسطينية', deg: ['BA','MA'], cover: 'خصومات ثابتة بين 10% و50%', window: 'عند التسجيل الفصلي', docs: 'شهادة قيد الإخوة / شهادة حفظ القرآن المصدقة', url: 'https://www.mohe.pna.ps/' },
+    { name: 'منح ذوي الإعاقة والحالات الإنسانية والاجتماعية', type: 'internal', country: 'فلسطين', deg: ['BA','MA'], cover: 'إعفاءات مالية مخصصة حسب البحث الاجتماعي', window: 'مفتوح كل فصل عبر عمادة الشؤون', docs: 'تقرير طبي معتمد / بحث اجتماعي رسمي', url: 'https://www.mohe.pna.ps/' }
+  ];
+  let scTypeFilter = 'all';
+  window.scSwitchSub = function(name) {
+    document.querySelectorAll('.sc-pane').forEach(p => p.classList.add('hidden'));
+    const t = document.getElementById('sc-pane-' + name);
+    if (t) t.classList.remove('hidden');
+    document.querySelectorAll('.sc-sub-btn').forEach(b => {
+      const active = b.getAttribute('onclick').includes("'" + name + "'");
+      b.className = 'sc-sub-btn px-3 py-2 rounded-xl text-xs cursor-pointer ' + (active ? 'font-extrabold bg-white text-amber-950 shadow-sm' : 'font-bold bg-amber-800/80 text-white border border-amber-500/60 hover:bg-amber-700');
+    });
+  };
+  document.querySelectorAll('.sc-type-btn').forEach(b => b.addEventListener('click', () => {
+    scTypeFilter = b.dataset.scType;
+    document.querySelectorAll('.sc-type-btn').forEach(x => {
+      const act = x.dataset.scType === scTypeFilter;
+      x.className = 'sc-type-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer ' + (act ? 'font-extrabold bg-slate-900 text-white' : 'font-bold bg-slate-100 text-slate-800 border border-slate-200');
+    });
+    scRenderList();
+  }));
+  window.scRenderList = function() {
+    const q = (document.getElementById('sc-search').value || '').toLowerCase().trim();
+    const deg = document.getElementById('sc-degree-filter').value;
+    const filtered = SCHOLARSHIPS.filter(s => {
+      if (scTypeFilter !== 'all' && s.type !== scTypeFilter) return false;
+      if (deg !== 'all' && !s.deg.includes(deg)) return false;
+      if (q && !(s.name + ' ' + s.country + ' ' + s.docs).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const grid = document.getElementById('sc-cards-grid');
+    if (!filtered.length) { grid.innerHTML = '<div class="col-span-3 text-center text-xs text-slate-500 p-8 bg-white rounded-2xl border">لا توجد منح مطابقة للبحث.</div>'; return; }
+    grid.innerHTML = filtered.map(s => `
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col justify-between gap-3">
+        <div class="space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${s.type==='external' ? 'bg-blue-100 text-blue-900' : 'bg-emerald-100 text-emerald-900'}">${s.type==='external' ? '🌍 خارجية' : '🇵🇸 داخلية'}</span>
+            <span class="text-[11px] font-bold text-slate-500">${s.country}</span>
+          </div>
+          <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${s.name}</h4>
+          <div class="text-[11.5px] text-slate-700 space-y-1">
+            <div><strong>التمويل:</strong> ${s.cover}</div>
+            <div><strong>موعد التقديم:</strong> ${s.window}</div>
+            <div><strong>أهم الملفات:</strong> ${s.docs}</div>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="scJumpToBuilder('${s.name.replace(/'/g,'')}')" class="flex-1 py-1.5 rounded-xl bg-amber-100 text-amber-950 text-[11px] font-extrabold hover:bg-amber-200 cursor-pointer">✍️ صياغة ملفها</button>
+          <a href="${s.url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-[11px] font-bold hover:bg-slate-800">الموقع ↗</a>
+        </div>
+      </div>`).join('');
+  };
+  scRenderList();
+
+  window.scJumpToBuilder = function(name) {
+    document.getElementById('sc-f-schol').value = name;
+    scSaveAndGen();
+    scSwitchSub('builder');
+  };
+
+  // Document Builder
+  const SC_FORM_KEY = 'ms_grad_sc_profile_v1';
+  const SC_FIELDS = ['name','email','degree','uni','schol','target','exp','topic','impact'];
+  function loadScProfile() {
+    try {
+      const d = JSON.parse(localStorage.getItem(SC_FORM_KEY) || '{}');
+      SC_FIELDS.forEach(k => { if (d[k] && document.getElementById('sc-f-' + k)) document.getElementById('sc-f-' + k).value = d[k]; });
+    } catch(e) {}
+  }
+  window.scFillDemo = function() {
+    document.getElementById('sc-f-name').value = 'Mostafa Alshafie';
+    document.getElementById('sc-f-email').value = 'applicant@example.com';
+    document.getElementById('sc-f-degree').value = 'BSc in Business Administration';
+    document.getElementById('sc-f-uni').value = 'Islamic University of Gaza (GPA: 88.5%)';
+    document.getElementById('sc-f-schol').value = 'Chevening Scholarship';
+    document.getElementById('sc-f-target').value = 'MSc in Project Management & Monitoring, UK';
+    document.getElementById('sc-f-exp').value = 'Led MEAL reporting and data quality for humanitarian community projects serving over 1,200 households in Gaza.';
+    document.getElementById('sc-f-topic').value = 'Building resilient digital monitoring frameworks for post-crisis recovery institutions in Palestine.';
+    document.getElementById('sc-f-impact').value = 'Strengthening transparency and evidence-based decision making across Palestinian NGOs and local municipalities.';
+    scSaveAndGen();
+  };
+  window.scSaveAndGen = function() {
+    const p = {};
+    SC_FIELDS.forEach(k => { p[k] = (document.getElementById('sc-f-' + k).value || '').trim(); });
+    try { localStorage.setItem(SC_FORM_KEY, JSON.stringify(p)); } catch(e) {}
+    const type = document.getElementById('sc-doc-type').value;
+    const lang = document.getElementById('sc-doc-lang').value;
+    const out = document.getElementById('sc-doc-output');
+    out.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    const n = p.name || (lang==='ar' ? '[اسمك الكامل]' : '[Your Full Name]');
+    const em = p.email || '[your.email@example.com]';
+    const deg = p.degree || (lang==='ar' ? '[تخصصك الحالي]' : '[Your Current Degree]');
+    const uni = p.uni || (lang==='ar' ? '[جامعتك ومعدلك]' : '[Your University & GPA]');
+    const sch = p.schol || (lang==='ar' ? '[اسم المنحة]' : '[Scholarship Name]');
+    const tgt = p.target || (lang==='ar' ? '[البرنامج والدولة]' : '[Target Program & Country]');
+    const exp = p.exp || (lang==='ar' ? '[خبرتك القيادية والمهنية]' : '[Your leadership/work experience]');
+    const top = p.topic || (lang==='ar' ? '[اهتمامك البحثي]' : '[Your research focus]');
+    const imp = p.impact || (lang==='ar' ? '[أثرك المستقبلي في فلسطين]' : '[Your future impact in Palestine]');
+
+    let txt = '';
+    if (lang === 'en') {
+      if (type === 'sop') {
+        txt = `Statement of Purpose — ${sch}\nApplicant: ${n} | Email: ${em}\n\n1. Introduction & Academic Background\nI am writing to express my strong motivation to apply for ${sch} to pursue ${tgt}. I hold a ${deg} from ${uni}, where I developed a solid analytical foundation and a deep commitment to applying evidence-based solutions to real-world challenges facing my community in Palestine.\n\n2. Professional & Leadership Experience\nOver the past years, ${exp} These experiences taught me how to lead under complex constraints, collaborate across multidisciplinary teams, and translate data into measurable outcomes.\n\n3. Why This Program & Research Focus\nMy academic interest centers on ${top} The curriculum and research ecosystem of ${tgt} directly align with this mission by combining rigorous methodology with practical field application.\n\n4. Future Impact & Return Plan\nUpon completing my degree, I intend to return and contribute to ${imp} I am confident that ${sch} will equip me with the global perspective, network, and technical mastery needed to deliver lasting impact.\n\nSincerely,\n${n}`;
+      } else if (type === 'motivation') {
+        txt = `Dear ${sch} Selection Committee,\n\nI am honored to submit my application for ${tgt}. As a graduate in ${deg} from ${uni}, I have witnessed firsthand how resilient professionals and data-driven leadership transform communities.\n\nMy practical journey includes: ${exp} This experience inspired my decision to specialize further in ${top}\n\nChoosing ${sch} is a deliberate step toward achieving my long-term vision: ${imp} Thank you for considering my application. I would welcome the opportunity to contribute both my academic dedication and field perspective to your cohort.\n\nWarm regards,\n${n}\n${em}`;
+      } else if (type === 'rec_academic') {
+        txt = `[Official University Letterhead]\nDate: [DD/MM/YYYY]\nTo: ${sch} Selection Committee\n\nSubject: Academic Recommendation for ${n}\n\nI am pleased to strongly recommend ${n} for admission and funding under ${sch} for ${tgt}. I taught and supervised ${n} during their ${deg} studies at ${uni}.\n\nThroughout their coursework, ${n} consistently demonstrated intellectual curiosity, academic rigor, and strong analytical writing. In particular, their work on ${top} reflected maturity beyond their peers.\n\nBeyond academics, ${n} showed remarkable initiative: ${exp} I am confident that they will thrive in an international graduate program and return to fulfill their vision of ${imp}\n\nSincerely,\n[Professor Name], [Academic Title]\n[Department & University]\n[Official Email & Phone]`;
+      } else if (type === 'rec_work') {
+        txt = `[Organization Letterhead]\nDate: [DD/MM/YYYY]\nTo: ${sch} Selection Committee\n\nSubject: Professional Recommendation for ${n}\n\nI am writing to endorse ${n} for ${sch} (${tgt}). Having supervised ${n} directly, I can attest to their exceptional professionalism, leadership, and problem-solving skills.\n\nKey contributions include: ${exp} Under high-pressure conditions, ${n} consistently delivered accurate results and inspired teamwork.\n\nI strongly believe this graduate opportunity focused on ${top} will amplify their ability to achieve ${imp}\n\nSincerely,\n[Supervisor Name], [Job Title]\n[Organization Name]\n[Official Email & Phone]`;
+      } else if (type === 'study_plan') {
+        txt = `Study Plan & Research Proposal Outline\nApplicant: ${n} | Target: ${tgt} | Scholarship: ${sch}\n\n1. Proposed Topic:\n${top}\n\n2. Problem Statement & Rationale:\nLocal institutions face persistent operational and data gaps. Addressing this requires context-sensitive, evidence-based frameworks tested through rigorous graduate research.\n\n3. Objectives:\n- Review international best practices relevant to ${top}.\n- Design and validate a practical framework tailored to Palestine.\n- Produce actionable policy and operational recommendations.\n\n4. Proposed Methodology:\nMixed-methods design combining quantitative surveys (analyzed via SPSS/R) and semi-structured key informant interviews.\n\n5. Expected Impact:\n${imp}`;
+      } else if (type === 'chevening_4') {
+        txt = `=== 4-Essay Competitive Scholarship Framework (${sch}) ===\nApplicant: ${n}\n\n[Essay 1: Leadership & Influence (~400–500 words)]\nContext: ${exp}\nAction: Describe ONE specific decision you made, obstacles overcome, and measurable results (use numbers!).\n\n[Essay 2: Relationship Building & Networking (~400–500 words)]\nShow how you connected stakeholders, donors, teams, or academia to solve a shared challenge.\n\n[Essay 3: Studying in the Target Country (~400–500 words)]\nWhy ${tgt}? Explain 3 specific modules/courses and how they bridge the gap from ${deg} (${uni}) to ${top}.\n\n[Essay 4: Career Plan (~400–500 words)]\nShort-term (1–2 yrs): Immediate role after graduation.\nMedium-term (3–5 yrs): ${imp}\nLong-term (5–10 yrs): Strategic policy/institutional leadership in Palestine.`;
+      } else {
+        txt = `Subject: Prospective Graduate Student Inquiry — ${top}\n\nDear Professor [Last Name],\n\nI hope this email finds you well. My name is ${n}, a ${deg} graduate from ${uni}. I am preparing an application for ${tgt} through ${sch} and have been closely reading your work on [mention 1 paper/topic of the professor].\n\nMy background includes: ${exp} I am particularly interested in exploring: ${top}\n\nWould you be open to supervising a student with this focus, or briefly discussing how my research idea aligns with your group? I have attached my CV and a one-page research outline for your review.\n\nThank you very much for your time and consideration.\n\nBest regards,\n${n}\n${em}`;
+      }
+    } else {
+      if (type === 'sop') {
+        txt = `خطاب الغرض من الدراسة (Statement of Purpose) — ${sch}\nالاسم: ${n} | البريد: ${em}\n\nأولاً: الخلفية الأكاديمية والهدف\nأتقدم بطلبي هذا للحصول على ${sch} لدراسة ${tgt}. أحمل شهادة ${deg} من ${uni}، حيث طورت شغفي بتطبيق البحث العلمي والمنهجيات الحديثة لحل التحديات الفعلية التي يواجهها مجتمعنا في فلسطين.\n\nثانياً: الخبرة العملية والقيادية\nخلال مسيرتي، ${exp} وقد صقلت هذه التجربة مهاراتي في القيادة تحت الضغط والعمل ضمن فرق متعددة التخصصات.\n\nثالثاً: الاهتمام البحثي وأسباب اختيار البرنامج\nيرتكز اهتمامي البحثي على: ${top} ويُعد برنامج ${tgt} الخيار الأمثل لما يقدمه من تكامل بين النظرية والتطبيق العملي.\n\nرابعاً: الأثر المستقبلي عند العودة\nأطمح بعد إتمام دراستي إلى المساهمة المباشرة في ${imp}\n\nمع خالص التقدير،\n${n}`;
+      } else {
+        txt = `السادة لجنة اختيار ${sch} المحترمين،\nتحية طيبة وبعد،\n\nأتقدم إليكم بخطاب الدافع/الملف الخاص بالترشح لبرنامج ${tgt}.\n\nنبذة أكاديمية: خريج/ة ${deg} من ${uni}.\nأبرز الخبرات: ${exp}\nالمحور البحثي المقترح: ${top}\nالرؤية والأثر في فلسطين: ${imp}\n\nأشكركم على كريم اهتمامكم ومراجعتكم لملفي، وأتطلع لإتاحة الفرصة لتمثيل بلدي ومجتمعي بأفضل صورة.\n\nوتفضلوا بقبول فائق الاحترام،\n${n}\n${em}`;
+      }
+    }
+    out.value = txt;
+  };
+  loadScProfile();
+  scSaveAndGen();
+
+  window.scCopyDoc = function() { copyText(document.getElementById('sc-doc-output').value, 'تم نسخ مسودة الملف بالكامل!'); };
+  window.scDownloadWord = function() {
+    const lang = document.getElementById('sc-doc-lang').value;
+    const type = document.getElementById('sc-doc-type').value;
+    downloadWord(`Scholarship_${type}_${lang}.doc`, document.getElementById('sc-doc-type').selectedOptions[0].text, document.getElementById('sc-doc-output').value, lang === 'ar');
+  };
+  window.scPrintDoc = function() {
+    const w = window.open('', '_blank');
+    const lang = document.getElementById('sc-doc-lang').value;
+    w.document.write(`<html dir="${lang==='ar'?'rtl':'ltr'}"><head><title>Print Document</title><style>body{font-family:Cairo,Arial,sans-serif;padding:40px;line-height:1.8;white-space:pre-wrap;font-size:12pt;}</style></head><body>${document.getElementById('sc-doc-output').value.replace(/</g,'&lt;')}</body></html>`);
+    w.document.close(); w.focus(); w.print();
+  };
+
+  // Scholarship Readiness Checklist
+  const SC_CK_KEY = 'ms_grad_sc_checklist_v1';
+  const SC_CK_ITEMS = [
+    'جواز سفر ساري المفعول لمدة كافية (سنة على الأقل)',
+    'كشف العلامات الجامعي الرسمي ومصدق بالإنجليزية',
+    'شهادة التخرج / الإفادة الجامعية المصدقة',
+    'شهادة اللغة الإنجليزية (IELTS / TOEFL / Duolingo)',
+    'سيرة ذاتية أكاديمية احترافية (Academic CV / Europass)',
+    'خطاب الغرض من الدراسة (SOP) مخصص للمنحة',
+    'رسالة الدافع (Motivation Letter) أو مقالات القيادة',
+    'خطابا توصية أو 3 موقعة على ورق رسمي (أكاديمي ومهني)',
+    'خطة الدراسة / المقترح البحثي المختصر (Study Plan)',
+    'تجهيز ملفات PDF موحدة التسمية ومراجعة الموعد النهائي'
+  ];
+  let scCkState = {};
+  try { scCkState = JSON.parse(localStorage.getItem(SC_CK_KEY) || '{}'); } catch(e) {}
+  function renderScChecklist() {
+    const el = document.getElementById('sc-ck-list');
+    if (!el) return;
+    let done = 0;
+    el.innerHTML = SC_CK_ITEMS.map((txt, i) => {
+      const checked = !!scCkState[i];
+      if (checked) done++;
+      return `<label class="flex items-center gap-2.5 p-2.5 rounded-xl border text-xs cursor-pointer ${checked ? 'bg-emerald-50 border-emerald-200 text-emerald-950 font-bold' : 'bg-slate-50 border-slate-200 text-slate-700'}"><input type="checkbox" data-sc-ck="${i}" ${checked ? 'checked' : ''} class="w-4 h-4 accent-emerald-700" /><span>${txt}</span></label>`;
+    }).join('');
+    const pct = Math.round((done / SC_CK_ITEMS.length) * 100);
+    document.getElementById('sc-ck-pct').textContent = pct + '%';
+    document.getElementById('sc-ck-bar').style.width = pct + '%';
+    el.querySelectorAll('[data-sc-ck]').forEach(cb => cb.addEventListener('change', () => {
+      scCkState[cb.dataset.scCk] = cb.checked;
+      try { localStorage.setItem(SC_CK_KEY, JSON.stringify(scCkState)); } catch(e) {}
+      renderScChecklist();
+    }));
+  }
+  renderScChecklist();
+})();
+</script>
 
 </body>
 </html>

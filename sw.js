@@ -1,7 +1,10 @@
-const CACHE_NAME = 'pal-grad-hub-v16';
+const CACHE_NAME = 'pal-grad-hub-v29';
 const REQUIRED_FILES = ['index.html'];
-const OPTIONAL_FILES = ['ngo.html', 'app.js', 'manifest.json'];
-const EXTERNAL_OPTIONAL = ['https://cdn.tailwindcss.com/3.4.17', 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'];
+const OPTIONAL_FILES = ['ngo.html', 'app.js', 'manifest.json', 'palestinian_graduate_research_hub.html'];
+const EXTERNAL_OPTIONAL = [
+  'https://cdn.tailwindcss.com/3.4.17',
+  'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'
+];
 
 function scopeUrl(rel) {
   return new URL(rel, self.registration.scope).href;
@@ -10,25 +13,21 @@ function scopeUrl(rel) {
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    // 1) Guarantee primary pages are cached (if offline/failed, abort install so old working cache is NOT wiped)
     for (const rel of REQUIRED_FILES) {
       const u = scopeUrl(rel);
       const resp = await fetch(u);
       if (!resp || !resp.ok) throw new Error('Failed to cache ' + rel);
       await cache.put(u, resp.clone());
     }
-    // Also alias root scope URL -> index.html so both "/" and "/index.html" always match offline
     const idxResp = await cache.match(scopeUrl('index.html'));
     if (idxResp) {
       await cache.put(scopeUrl('./'), idxResp.clone());
     }
-    // 2) Best-effort cache secondary local assets
     await Promise.allSettled(OPTIONAL_FILES.map(async (rel) => {
       const u = scopeUrl(rel);
       const r = await fetch(u);
       if (r && r.ok) await cache.put(u, r.clone());
     }));
-    // 3) Best-effort cache CDN scripts/fonts for offline styling
     await Promise.allSettled(EXTERNAL_OPTIONAL.map(async (u) => {
       const r = await fetch(u, { mode: 'no-cors' });
       if (r) await cache.put(u, r.clone());
@@ -45,11 +44,40 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+  if (event.data && event.data.type === 'FORCE_CACHE_ALL') {
+    event.waitUntil((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const all = [...REQUIRED_FILES, ...OPTIONAL_FILES];
+      await Promise.allSettled(all.map(async (rel) => {
+        try {
+          const u = scopeUrl(rel);
+          const r = await fetch(u, { cache: 'reload' });
+          if (r && r.ok) {
+            await cache.put(u, r.clone());
+            if (rel === 'index.html') await cache.put(scopeUrl('./'), r.clone());
+          }
+        } catch (e) {}
+      }));
+      await Promise.allSettled(EXTERNAL_OPTIONAL.map(async (u) => {
+        try {
+          const r = await fetch(u, { mode: 'no-cors' });
+          if (r) await cache.put(u, r.clone());
+        } catch (e) {}
+      }));
+      const clients = await self.clients.matchAll();
+      clients.forEach(c => c.postMessage({ type: 'CACHE_COMPLETE', cacheName: CACHE_NAME }));
+    })());
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
 
-  // Never intercept live APIs
   if (
     url.hostname.includes('firebaseio.com') ||
     url.hostname.includes('firebasedatabase.app') ||
@@ -60,12 +88,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation requests (HTML pages): Cache-First for instant 100% offline opening + background update
   if (event.request.mode === 'navigate' || (event.request.headers.get('accept') || '').includes('text/html')) {
     const relTarget = url.pathname.endsWith('ngo.html')
       ? 'ngo.html'
-      : url.pathname.endsWith('admin.html')
-      ? 'admin.html'
+      : url.pathname.endsWith('palestinian_graduate_research_hub.html')
+      ? 'palestinian_graduate_research_hub.html'
       : 'index.html';
     const targetUrl = scopeUrl(relTarget);
 
@@ -91,15 +118,14 @@ self.addEventListener('fetch', (event) => {
       }
       const netResp = await netPromise;
       if (netResp) return netResp;
-      return (await caches.match(scopeUrl('index.html'))) || new Response('Offline', { status: 503 });
+      return (await caches.match(scopeUrl('index.html'))) || new Response('Offline — افتح المنصة مرة واحدة مع اتصال الإنترنت للحفظ الكامل.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     })());
     return;
   }
 
-  // Other assets (JS, CSS, icons, CDN): Cache-First with background refresh
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    const cached = (await cache.match(event.request, { ignoreSearch: true })) || (await caches.match(event.request, { ignoreSearch: true }));
+    const cached = await cache.match(event.request, { ignoreSearch: true });
     const netPromise = fetch(event.request).then((resp) => {
       if (resp && (resp.status === 200 || resp.type === 'opaque')) {
         cache.put(event.request, resp.clone()).catch(() => {});
