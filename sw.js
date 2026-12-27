@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pal-grad-hub-v29-1';
+const CACHE_NAME = 'pal-grad-hub-v29-2';
 const REQUIRED_FILES = ['index.html'];
 const OPTIONAL_FILES = ['ngo.html', 'app.js', 'manifest.json', 'palestinian_graduate_research_hub.html'];
 const EXTERNAL_OPTIONAL = [
