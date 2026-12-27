@@ -225,6 +225,7 @@
     }
     .nav-pill-new {
       position: relative;
+      overflow: visible !important;
     }
     .nav-pill-new::after {
       content: 'جديد';
@@ -401,7 +402,7 @@
       </div>
 
       <!-- Navigation Pills (8 Modules) -->
-      <nav class="mt-3 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="main-nav">
+      <nav class="mt-3 flex flex-wrap items-center gap-1.5 pb-1" id="main-nav">
         <button type="button" data-tab="studio" class="nav-pill active whitespace-nowrap px-3 py-2 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
           🎓 <span data-i18n="navStudio">استوديو الرسالة</span>
         </button>
